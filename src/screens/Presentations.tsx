@@ -239,6 +239,7 @@ const KIND_TYPES: Record<string, string[]> = {
 function AddSheet({ onClose }: { onClose: () => void }) {
   const [kind, setKind] = useState('Paper')
   const [q, setQ] = useState('')
+  const [picked, setPicked] = useState<{ s: Session; t: Talk } | null>(null)
   const manual = useStore((s) => s.contribs.manual)
   const have = manual.map((m) => m.title)
   const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean)
@@ -251,7 +252,9 @@ function AddSheet({ onClose }: { onClose: () => void }) {
           .filter(({ t }) => words.every((w) => t.title.toLowerCase().includes(w)))
           .slice(0, 8)
 
-  const choose = (s: Session, t: Talk) => {
+  const submit = () => {
+    if (!picked) return
+    const { s, t } = picked
     setState((st) => ({
       ...st,
       contribs: {
@@ -289,7 +292,7 @@ function AddSheet({ onClose }: { onClose: () => void }) {
               className="input"
               type="search"
               value={q}
-              onChange={(e) => setQ(e.target.value)}
+              onChange={(e) => (setQ(e.target.value), setPicked(null))}
               placeholder="A few words from the title"
               autoComplete="off"
               aria-controls="c-results"
@@ -306,12 +309,17 @@ function AddSheet({ onClose }: { onClose: () => void }) {
               const added = have.includes(t.title)
               return (
                 <li key={s.id + t.title}>
-                  <button className="search-hit" onClick={() => choose(s, t)} disabled={added}>
+                  <button className="search-hit" aria-pressed={picked?.t === t} onClick={() => setPicked(picked?.t === t ? null : { s, t })} disabled={added}>
                     <strong>{t.title}</strong>
                     <span className="meta">
                       {s.title} · Day {days.findIndex((d) => d.id === s.day) + 1}, {t.time} · {s.room}
                     </span>
                     {added && <span className="meta">Already added</span>}
+                    {picked?.t === t && (
+                      <span className="hit-picked">
+                        <Check size={14} aria-hidden="true" /> Selected
+                      </span>
+                    )}
                   </button>
                 </li>
               )
@@ -327,6 +335,15 @@ function AddSheet({ onClose }: { onClose: () => void }) {
         <p className="meta" style={{ fontSize: '0.875rem' }}>
           Not in the programme yet? It updates as CHI confirms sessions. <a href={OFFICIAL_PROGRAMME} target="_blank" rel="noopener noreferrer">Check the official programme</a>.
         </p>
+        <div className="sheet-actions">
+          <button type="button" className="btn btn-soft" onClick={onClose}>
+            Cancel
+          </button>
+          <button type="button" className="btn btn-dark" onClick={submit} disabled={!picked}>
+            Submit
+          </button>
+        </div>
+        {!picked && <p className="meta" style={{ fontSize: '0.8125rem', textAlign: 'center' }}>Pick a title above to submit.</p>}
       </div>
     </Sheet>
   )

@@ -779,6 +779,8 @@ button.tile { border: 0; cursor: pointer; }
 .search-hit:hover, .search-hit:focus-visible { background: var(--surface-2); }
 .search-hit:disabled { opacity: 0.6; cursor: default; }
 .search-hit .meta { font-size: 0.8125rem; }
+.search-hit[aria-pressed="true"] { background: var(--surface-2); box-shadow: inset 4px 0 0 var(--ink); }
+.hit-picked { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8125rem; font-weight: 600; }
 .search-none { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; }
 
 /* ---------- Stories ---------- */
