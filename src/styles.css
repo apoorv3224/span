@@ -534,7 +534,8 @@ textarea.input { min-height: 88px; resize: vertical; }
 .scanner-bottom { position: relative; z-index: 2; margin-top: auto; padding: 0 var(--s5) calc(env(safe-area-inset-bottom) + 20px); display: flex; flex-direction: column; align-items: center; gap: var(--s3); }
 .scanner-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 5px; border-radius: var(--pill); background: rgba(255,255,255,0.1); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); width: 100%; max-width: 300px; }
 .scanner-switch a { min-height: 48px; border-radius: var(--pill); display: flex; align-items: center; justify-content: center; gap: 8px; color: #d4d6de; text-decoration: none; font-weight: 600; font-size: 0.9375rem; }
-.scanner-switch a[aria-current='page'] { background: var(--accent); color: #fff; }
+.scanner-switch a[aria-current='page'], .scanner-switch a.on { background: var(--accent); color: #fff; }
+.home-switch { max-width: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .scanner .sheet { color: var(--ink); }
 .scanner .sheet h2:focus { outline: none; }
 .found-card { display: flex; gap: var(--s3); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s4); }

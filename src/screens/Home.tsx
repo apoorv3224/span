@@ -60,16 +60,14 @@ function ScanHero() {
         </span>
         Scan to network
       </h2>
-      <div className="scan-actions">
-        <a className="btn btn-light" href="#/scan/code">
-          <QrCode size={18} aria-hidden="true" />
-          My code
+      <nav className="scanner-switch home-switch" aria-label="Scan to network">
+        <a href="#/scan/camera" className="on">
+          <ScanLine size={18} aria-hidden="true" /> Scan
         </a>
-        <a className="btn btn-ghost-dark" href="#/scan/camera">
-          <ScanLine size={18} aria-hidden="true" />
-          Scan
+        <a href="#/scan/code">
+          <QrCode size={18} aria-hidden="true" /> My code
         </a>
-      </div>
+      </nav>
     </section>
   )
 }
