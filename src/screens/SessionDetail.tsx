@@ -1,4 +1,4 @@
-import { ArmchairIcon, CalendarDays, ChevronLeft, ChevronRight, Clock, Footprints, Lightbulb, Mail, Map, MapPin, Sparkles, Video } from 'lucide-react'
+import { ArmchairIcon, CalendarDays, ChevronLeft, ChevronRight, Clock, Lightbulb, Mail, Map, MapPin, Sparkles, Video } from 'lucide-react'
 import { isSmall, sessionById, toMin, type Session, type Talk } from '../lib/data'
 import { dayById, ordinal, planDay } from '../lib/planner'
 import { go, usePage } from '../lib/router'
@@ -27,7 +27,7 @@ const emailFor = (name: string) =>
     .trim()
     .replace(/\s+/g, '.')}@example.org`
 
-/** A plain hint about the room, built from its size and walk. */
+/** A plain hint about the room, built from its size. */
 function roomInsight(s: Session) {
   const seats = s.seats.toLocaleString('en-US')
   if (isSmall(s)) return `Small room with ${seats} seats. It fills fast, so arrive 10 minutes early and sit near the door if you plan to leave between talks.`
@@ -244,11 +244,6 @@ function TalkDetail({ s, i }: { s: Session; i: number }) {
             <ArmchairIcon size={18} aria-hidden="true" />
             <strong>{s.seats.toLocaleString('en-US')} seats</strong>
             <span className="meta">{isSmall(s) ? 'Small room' : s.seats >= 400 ? 'Big room' : 'Medium room'}</span>
-          </span>
-          <span>
-            <Footprints size={18} aria-hidden="true" />
-            <strong>{s.walkMin} min</strong>
-            <span className="meta">walk</span>
           </span>
         </div>
         <p className="insight">

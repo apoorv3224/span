@@ -212,7 +212,7 @@ function PeopleStep({ people, setPeople }: { people: string[]; setPeople: Dispat
   )
 }
 
-const LINES = ['Reading your interests', 'Finding the right sessions', 'Checking rooms and walks', 'Fitting in breaks']
+const LINES = ['Reading your interests', 'Finding the right sessions', 'Checking rooms and seats', 'Fitting in breaks']
 
 /** Span builds the plan: a short animation over a skeleton agenda, then the real agenda. */
 function Magic({ firstDay }: { firstDay: string }) {

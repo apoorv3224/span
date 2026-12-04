@@ -1,4 +1,4 @@
-import { AlertTriangle, Armchair, Briefcase, Footprints, MapPin, Sprout, Star, Mic, UserRound } from 'lucide-react'
+import { AlertTriangle, Armchair, Briefcase, MapPin, Sprout, Star, Mic, UserRound } from 'lucide-react'
 import { isSmall, type Session } from '../lib/data'
 import { useStore } from '../lib/store'
 
@@ -36,7 +36,7 @@ export function Tags({ s }: { s: Session }) {
   )
 }
 
-/** Room, walk time and seats. */
+/** Room and seats. */
 export function VenueChips({ s, compact, noWarn }: { s: Session; compact?: boolean; noWarn?: boolean }) {
   const small = isSmall(s) && !noWarn
   return (
@@ -45,10 +45,6 @@ export function VenueChips({ s, compact, noWarn }: { s: Session; compact?: boole
         <MapPin size={14} aria-hidden="true" />
         {s.room}
         {!compact && `, ${s.level}`}
-      </span>
-      <span className="chip">
-        <Footprints size={14} aria-hidden="true" />
-        {s.walkMin} min walk
       </span>
       <span className={`chip${small ? ' warn' : ''}`}>
         {small ? <AlertTriangle size={14} aria-hidden="true" /> : <Armchair size={14} aria-hidden="true" />}
@@ -62,7 +58,7 @@ export function SmallRoomWarning() {
   return (
     <p className="warning" role="note">
       <AlertTriangle size={18} aria-hidden="true" />
-      <span>Small room, fills fast. Arrive 10 minutes early. If it&rsquo;s full, your 2nd choice is 2 minutes away.</span>
+      <span>Small room, fills fast. Arrive 10 minutes early. If it&rsquo;s full, head to your 2nd choice.</span>
     </p>
   )
 }
@@ -86,7 +82,7 @@ export function VenueLine({ s }: { s: Session }) {
   return (
     <span className="venue-facts">
       <span className="meta">
-        {s.room} · {s.seats.toLocaleString('en-US')} seats · {s.walkMin} min walk
+        {s.room} · {s.seats.toLocaleString('en-US')} seats
       </span>
       {isSmall(s) && (
         <span className="chip warn">

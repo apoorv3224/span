@@ -1,16 +1,16 @@
-import { X, Award, CalendarRange, Map, MessagesSquare, RotateCcw, UserRound, UsersRound, ScanLine, QrCode, ArrowRight, Coffee, Sparkles, Utensils, ChevronRight } from 'lucide-react'
-import { days, isSmall, lunch, sessions, type Session, type Day } from '../lib/data'
+import { CalendarCheck, Moon, Sprout, Star, X, Award, CalendarRange, Map, MessagesSquare, RotateCcw, UserRound, UsersRound, ScanLine, QrCode, ArrowRight, Coffee, Sparkles, Utensils, ChevronRight } from 'lucide-react'
+import { days, isSmall, lunch, sessions, type Session } from '../lib/data'
 import { dayById, firstChoice, planDay } from '../lib/planner'
 import { usePage } from '../lib/router'
 import { resetAll, setState, useStore } from '../lib/store'
-import { useCallback, useState } from 'react'
+import { useCallback, useState, type ReactNode } from 'react'
 import { Sheet } from '../components/Sheet'
 import { inLabel, prettyDate, resolveNow, type Now } from '../lib/time'
 import { DemoClock } from '../components/DemoClock'
 import BeforeChi, { DiscordSheet } from './HomeBefore'
 import { Stories } from '../components/Stories'
 import { SCANNED_ME } from './Saved'
-import { Avatar, BigTag, NewcomerTag, SmallRoomWarning, Tags, VenueChips } from '../components/ui'
+import { Avatar, SmallRoomWarning, Tags, VenueChips } from '../components/ui'
 
 const blockOf = (s: Session) => dayById(s.day).blocks.find((b) => b.id === s.block)!
 
@@ -228,97 +228,108 @@ function DuringChi({ now }: { now: Now }) {
   const plan = useStore((s) => s.plan)
   const day = days[now.dayIndex]
   const blocks = planDay(day, prefs, plan)
+  const sessionBlocks = blocks.filter((b) => b.block.kind === 'session')
 
-  // Next session block that hasn't started, with something in it
-  const next = blocks.find((b) => b.block.kind === 'session' && toMin(b.block.start) > now.minutes - 5 && firstChoice(b))
-  const nextSession = next && firstChoice(next)
-  const restNext = blocks.find((b) => b.block.kind === 'session' && toMin(b.block.start) > now.minutes - 5)
-
-  const big = sessions.find((s) => s.day === day.id && s.bigMoment && toMin(blockOf(s).end) > now.minutes)
-  const newcomer = findNewcomer(day, now)
-  const showLunch = now.minutes < toMin('14:15')
-  // Each day's highlights describe the day before
+  // The hero: the block on now, or else the next one. Skip blocks that are almost over.
+  const hero = sessionBlocks.find((b) => toMin(b.block.end) - 10 > now.minutes)
+  const heroSession = hero && firstChoice(hero)
+  const onNow = hero && toMin(hero.block.start) <= now.minutes
   const yesterday = now.dayIndex > 0 ? day : undefined
+
+  // Everything else worth knowing today, as short rows.
+  type Row = { key: string; time: string; title: string; href: string; icon: ReactNode; label?: string }
+  const rows: Row[] = []
+  for (const b of sessionBlocks) {
+    if (b === hero || toMin(b.block.end) <= now.minutes) continue
+    const s = firstChoice(b)
+    if (s) rows.push({ key: b.key, time: b.block.start, title: s.title, href: `#/session/${s.id}`, icon: s.bigMoment ? <Star size={18} /> : <CalendarCheck size={18} />, label: s.bigMoment ? 'Big moment' : 'Your 1st choice' })
+    else if (b.rest) rows.push({ key: b.key, time: b.block.start, title: 'Free block, time to rest', href: `#/agenda/${day.id}`, icon: <Moon size={18} />, label: 'Rest' })
+  }
+  for (const s of sessions) {
+    if (s.day !== day.id) continue
+    const blk = blockOf(s)
+    if (toMin(blk.end) <= now.minutes || rows.some((r) => r.href === `#/session/${s.id}`) || heroSession?.id === s.id) continue
+    if (s.bigMoment || (s.newcomer && prefs.firstChi) || blk.kind === 'evening')
+      rows.push({ key: s.id, time: blk.start, title: s.title, href: `#/session/${s.id}`, icon: s.newcomer ? <Sprout size={18} /> : <Star size={18} />, label: s.newcomer ? 'For newcomers' : 'Big moment' })
+  }
+  for (const b of blocks) {
+    if (toMin(b.block.end) <= now.minutes) continue
+    if (b.block.kind === 'lunch') rows.push({ key: b.key, time: b.block.start, title: `Lunch at the ${lunch.where.split(',')[0]}`, href: '#/map/lunch', icon: <Utensils size={18} />, label: 'Lunch' })
+    if (b.block.kind === 'break') rows.push({ key: b.key, time: b.block.start, title: 'Coffee break', href: '#/map/coffee', icon: <Coffee size={18} />, label: 'Break' })
+  }
+  rows.sort((x, y) => toMin(x.time) - toMin(y.time))
 
   return (
     <>
-      {restNext?.rest && restNext !== next && (
+      {hero && heroSession && (
+        <section className="card hero-next" aria-labelledby="soon-title">
+          <div className="card-head">
+            <span className={`kicker${onNow ? ' kicker-now' : ''}`} id="soon-title">
+              {onNow ? `On now, until ${hero.block.end}` : `Up next, ${inLabel(toMin(hero.block.start) - now.minutes)}`}
+            </span>
+            <span className="meta" style={{ fontWeight: 600, color: 'var(--ink)' }}>
+              {hero.block.start} to {hero.block.end}
+            </span>
+          </div>
+          <Tags s={heroSession} />
+          <a className="opt-title hero-title" href={`#/session/${heroSession.id}`}>
+            {heroSession.title}
+          </a>
+          <VenueChips s={heroSession} noWarn={isSmall(heroSession)} />
+          {isSmall(heroSession) && <SmallRoomWarning />}
+          {hero.options[0] && (
+            <p className="reason">
+              <Sparkles size={15} aria-hidden="true" /> Your 1st choice. {hero.options[0].reason}
+            </p>
+          )}
+          <div className="hero-actions">
+            <a className="btn btn-dark" href={`#/session/${heroSession.id}`}>
+              Open session <ArrowRight size={18} aria-hidden="true" />
+            </a>
+            <a className="btn btn-soft" href={`#/agenda/${day.id}`}>
+              My plan
+            </a>
+          </div>
+        </section>
+      )}
+
+      {hero && !heroSession && (
         <section className="rest-card">
-          <h2>Free block at {restNext.block.start}</h2>
+          <h2>Free block at {hero.block.start}</h2>
           <p className="meta">Resting is part of CHI. We&rsquo;ll send you a 2-minute summary of what you skip.</p>
         </section>
       )}
 
-      {next && nextSession && (
-        <section className="card" aria-labelledby="soon-title">
-          <div className="card-head">
-            <span className="kicker" id="soon-title">
-              Starts {inLabel(toMin(next.block.start) - now.minutes)}
-            </span>
-            <span className="meta" style={{ fontWeight: 600, color: 'var(--ink)' }}>
-              {next.block.start} to {next.block.end}
-            </span>
-          </div>
-          <Tags s={nextSession} />
-          <a className="opt-title" href={`#/session/${nextSession.id}`} style={{ fontSize: '1.25rem', letterSpacing: '-0.015em' }}>
-            {nextSession.title}
-          </a>
-          <VenueChips s={nextSession} noWarn={isSmall(nextSession)} />
-          {isSmall(nextSession) && <SmallRoomWarning />}
-          {next.options[0] && (
-            <p className="reason">
-              <Sparkles size={15} aria-hidden="true" /> Your 1st choice. {next.options[0].reason}
-            </p>
-          )}
-          <a className="btn btn-dark btn-block" href={`#/agenda/${day.id}`}>
-            See today&rsquo;s plan <ArrowRight size={18} aria-hidden="true" />
-          </a>
+      {rows.length > 0 && (
+        <section className="section" aria-labelledby="today-h">
+          <h2 id="today-h">Also today</h2>
+          <ul className="info-list card">
+            {rows.map((r) => (
+              <li key={r.key}>
+                <a className="info-row" href={r.href}>
+                  <span className="tile-icon" aria-hidden="true">
+                    {r.icon}
+                  </span>
+                  <span className="info-text">
+                    <strong>{r.title}</strong>
+                    <span className="meta">
+                      {toMin(r.time) <= now.minutes ? 'On now' : r.time}
+                      {r.label && ` · ${r.label}`}
+                    </span>
+                  </span>
+                  <ChevronRight size={20} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
-      {big && (
-        <section className="card card-big" aria-labelledby="big-title">
-          <div className="card-head">
-            <span className="kicker" id="big-title">
-              Today, {blockOf(big).start}
-            </span>
-            <BigTag />
-          </div>
-          <a className="opt-title" href={`#/session/${big.id}`} style={{ fontSize: '1.125rem' }}>
-            {big.title}
-          </a>
-          <p className="meta">{big.room}</p>
-        </section>
-      )}
-
-      {newcomer && (
-        <section className="card card-new" aria-labelledby="new-title">
-          <div className="card-head">
-            <span className="kicker" id="new-title">
-              {newcomer.s.day === day.id ? 'Today' : dayById(newcomer.s.day).short}, {blockOf(newcomer.s).start}
-            </span>
-            <NewcomerTag />
-          </div>
-          <a className="opt-title" href={`#/session/${newcomer.s.id}`} style={{ fontSize: '1.125rem' }}>
-            {newcomer.s.title}
-          </a>
-          <p className="meta">{newcomer.s.room}. {newcomer.s.summary}</p>
-        </section>
-      )}
-
-      {showLunch && (
-        <section className="card" aria-labelledby="lunch-title">
-          <div className="card-head">
-            <span className="kicker" id="lunch-title">
-              Lunch, 12:45
-            </span>
-            <Utensils size={20} aria-hidden="true" color="var(--ink-3)" />
-          </div>
-          <p className="opt-title" style={{ fontSize: '1.125rem' }}>
-            Lunch boxes at the {lunch.where}
-          </p>
-          <p className="meta">Buy one there on the day.</p>
-          <p className="meta">Or eat out: {lunch.nearby.join(', or ')}.</p>
+      {!hero && rows.length === 0 && (
+        <section className="card">
+          <Coffee size={22} aria-hidden="true" />
+          <h2>That&rsquo;s it for today</h2>
+          <p className="meta">See tomorrow in your agenda, {prettyDate(day.date)}.</p>
         </section>
       )}
 
@@ -328,39 +339,21 @@ function DuringChi({ now }: { now: Now }) {
         <section className="section" aria-labelledby="hl-title">
           <h2 id="hl-title">Yesterday&rsquo;s highlights</h2>
           <div className="card">
-          <ol className="hl-list">
-            {yesterday.highlights.map((h, i) => (
-              <li key={h}>
-                <span className="hl-num" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <span>{h}</span>
-              </li>
-            ))}
-          </ol>
+            <ol className="hl-list">
+              {yesterday.highlights.map((h, i) => (
+                <li key={h}>
+                  <span className="hl-num" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ol>
           </div>
-        </section>
-      )}
-
-      {!next && !big && (
-        <section className="card">
-          <Coffee size={22} aria-hidden="true" />
-          <h2>That&rsquo;s it for today</h2>
-          <p className="meta">See tomorrow in your agenda, {prettyDate(day.date)}.</p>
         </section>
       )}
     </>
   )
-}
-
-function findNewcomer(day: Day, now: Now) {
-  const later = sessions
-    .filter((s) => s.newcomer)
-    .map((s) => ({ s, di: days.findIndex((d) => d.id === s.day), t: toMin(blockOf(s).start) }))
-    .filter((x) => x.di > now.dayIndex || (x.di === now.dayIndex && x.t > now.minutes - 10))
-    .sort((a, b) => a.di - b.di || a.t - b.t)
-  void day
-  return later[0]
 }
 
 function toMin(hhmm: string) {

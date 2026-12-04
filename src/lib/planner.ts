@@ -23,7 +23,7 @@ function score(s: Session, p: Prefs): number {
   if (s.newcomer && p.firstChi && p.newcomerSessions) return 900
   let n = s.topics.filter((t) => p.topics.includes(t)).length * 10
   if (presenterMatch(s, p)) n += 15
-  if (p.energy === 'low') n += (s.walkMin <= 4 ? 3 : 0) + (s.seats >= 300 ? 2 : 0)
+  if (p.energy === 'low') n += s.seats >= 300 ? 3 : 0
   if (p.energy === 'high') n += s.seats < 150 ? 1 : 0
   // stable tiebreak: bigger rooms first, easier to get a seat
   return n + s.seats / 10000
@@ -47,7 +47,6 @@ export function reasonFor(s: Session, p: Prefs): { reason: string; locked: boole
   const hits = s.topics.filter((t) => p.topics.includes(t))
   if (hits.length >= 2) return { reason: `Matches ${hits.length} of your topics`, locked: false }
   if (hits.length === 1) return { reason: `Matches your topic: ${topicName(hits[0])}`, locked: false }
-  if (p.energy === 'low' && s.walkMin <= 4) return { reason: 'Short walk, easy on your energy', locked: false }
   if (s.seats >= 400) return { reason: 'Big room, easy to get a seat', locked: false }
   return { reason: 'Something new to explore', locked: false }
 }

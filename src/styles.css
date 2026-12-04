@@ -575,7 +575,7 @@ textarea.input { min-height: 88px; resize: vertical; }
 .me-link { width: 44px; height: 44px; }
 .me-icon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); }
 .home-head h1 { font-size: 1.0625rem; font-weight: 600; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); }
+.grid-3 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s2); }
 .tile-sm { min-height: 96px; padding: var(--s3); gap: var(--s2); text-align: left; font: inherit; color: inherit; }
 .tile-sm strong { font-size: 0.875rem; display: inline-flex; align-items: center; gap: 2px; }
 .reward-head { display: flex; gap: var(--s3); align-items: flex-start; }
@@ -851,7 +851,7 @@ button.back { background: none; border: 0; padding: 0 6px 0 0; font: inherit; cu
 .card .person-row { padding: 0; }
 .info-list.card .person-row + .person-row { border-top: 1px solid var(--line); }
 .email-link { display: inline-flex; align-items: center; gap: 5px; font-size: 0.875rem; color: var(--accent-ink); word-break: break-all; min-height: 32px; }
-.fact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); }
+.fact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s2); }
 .fact-grid > span { display: flex; flex-direction: column; gap: 2px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: var(--s3); }
 .fact-grid svg { color: var(--ink-3); margin-bottom: 2px; }
 .fact-grid strong { font-size: 0.9375rem; }
@@ -932,3 +932,10 @@ textarea.input { min-height: 84px; padding-top: 10px; resize: vertical; font: in
 .sum-item:first-child { border-left-color: var(--ink); }
 .sum-item .rank { align-self: flex-start; }
 .sum-item p { font-size: 0.9375rem; color: var(--ink-2); }
+.hero-next { border: 2px solid var(--ink); box-shadow: 0 10px 28px rgba(20,22,27,0.12); }
+.hero-title { font-size: 1.375rem; letter-spacing: -0.015em; }
+.hero-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s2); }
+.kicker-now { color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
+.kicker-now::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+a.info-row { color: var(--ink); text-decoration: none; }
+a.info-row:hover strong { text-decoration: underline; }
