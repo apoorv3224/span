@@ -126,7 +126,7 @@ function QuickLinks({ onVenue, onDiscord }: { onVenue: () => void; onDiscord: ()
         <span className="tile-icon" aria-hidden="true">
           <MessagesSquare size={20} />
         </span>
-        <strong>Discord groups</strong>
+        <strong>Find community</strong>
       </button>
       <a className="tile tile-sm" href="#/schedule">
         <span className="tile-icon" aria-hidden="true">
