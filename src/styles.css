@@ -946,3 +946,6 @@ a.info-row:hover strong { text-decoration: underline; }
 .day-welcome h2 { font-size: 1.625rem; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
 .day-welcome-line { font-size: 0.9375rem; color: #3d3000; margin-top: 4px; }
 .day-title { font-size: 1.625rem; line-height: 1.2; letter-spacing: -0.02em; margin-top: var(--s1); }
+.day-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 1rem; }
+.day-title-small { font-size: 1.0625rem; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
+.day-title-big { font-size: 2.75rem; font-weight: 750; letter-spacing: -0.04em; line-height: 1; color: var(--ink); background: linear-gradient(transparent 62%, var(--chi-yellow) 62%, var(--chi-yellow) 92%, transparent 92%); padding: 0 4px; }

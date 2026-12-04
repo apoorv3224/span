@@ -117,7 +117,13 @@ function BadgeAlert() {
 
 /** A plain welcome title for each conference day. */
 function DayTitle({ now }: { now: Now }) {
-  return <h2 className="day-title">Welcome to Day {now.dayIndex + 1} of CHI 2027</h2>
+  return (
+    <h2 className="day-title">
+      <span className="day-title-small">Welcome to</span>
+      <span className="day-title-big">Day {now.dayIndex + 1}</span>
+      <span className="day-title-small">of CHI 2027</span>
+    </h2>
+  )
 }
 
 type Mini = 'awards' | 'discord' | null
