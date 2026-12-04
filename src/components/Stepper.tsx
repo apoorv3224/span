@@ -26,7 +26,7 @@ export function StepperShell({
         <button className="btn btn-dark btn-block" onClick={onNext}>
           {nextLabel}
         </button>
-        <p className="meta">You can change this later</p>
+        <p className="meta">You can change this anytime</p>
       </footer>
     </main>
   )

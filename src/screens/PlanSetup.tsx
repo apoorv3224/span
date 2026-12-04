@@ -32,7 +32,7 @@ export default function PlanSetup() {
   const [here, setHere] = useState<string[]>(prefs.days)
   const [error, setError] = useState('')
   const [building, setBuilding] = useState(false)
-  const flow = firstChi ? (['topics', 'people', 'first', 'newcomer', 'days'] as const) : (['topics', 'people', 'first', 'days'] as const)
+  const flow = ['topics', 'people', 'first', 'days'] as const
   const TOTAL = flow.length
   const id = flow[Math.min(step, TOTAL - 1)]
   usePage(building ? 'Building your agenda' : `Plan your agenda, step ${step + 1} of ${TOTAL}`)
@@ -66,7 +66,7 @@ export default function PlanSetup() {
       nextLabel={step === TOTAL - 1 ? 'Build my agenda' : 'Continue'}
     >
       {id === 'topics' && (
-        <Step title="Your interests" hint={`Pick up to ${MAX_TOPICS}`}>
+        <Step title="What are you interested in?" hint={`Pick up to ${MAX_TOPICS}. We rank sessions by these.`}>
           <div className="chips setup-chips" role="group" aria-label="Interests">
             {topics
               .filter((t) => !t.hidden)
@@ -96,33 +96,34 @@ export default function PlanSetup() {
       {id === 'people' && <PeopleStep people={people} setPeople={setPeople} />}
 
       {id === 'first' && (
-        <Step title="First CHI?">
-          <div className="option-list" role="radiogroup" aria-label="First CHI?">
+        <Step title="Is this your first CHI?" hint="We can add sessions made for newcomers.">
+          <div className="option-list" role="radiogroup" aria-label="Is this your first CHI?">
             <Option on={firstChi} onClick={() => setFirstChi(true)} icon={<Sprout size={18} />}>
-              Yes, first time
+              Yes, it&rsquo;s my first time
             </Option>
             <Option on={!firstChi} onClick={() => setFirstChi(false)} icon={<History size={18} />}>
-              No, been before
+              No, I&rsquo;ve been before
             </Option>
           </div>
-        </Step>
-      )}
-
-      {id === 'newcomer' && (
-        <Step title="Newcomer sessions?" hint="Welcome talk and meet-up">
-          <div className="option-list" role="radiogroup" aria-label="Newcomer sessions?">
-            <Option on={newcomer} onClick={() => setNewcomer(true)} icon={<Check size={18} />}>
-              Yes, add them
-            </Option>
-            <Option on={!newcomer} onClick={() => setNewcomer(false)} icon={<X size={18} />}>
-              No, thanks
-            </Option>
-          </div>
+          {firstChi && (
+            <div className="setup-q setup-sub" role="group" aria-labelledby="nc-q">
+              <p className="setup-label" id="nc-q">Add newcomer sessions to your plan?</p>
+              <p className="meta">A welcome talk, a newcomer meet-up and tips from regulars.</p>
+              <div className="option-list" role="radiogroup" aria-label="Add newcomer sessions to your plan?">
+                <Option on={newcomer} onClick={() => setNewcomer(true)} icon={<Check size={18} />}>
+                  Yes, add them
+                </Option>
+                <Option on={!newcomer} onClick={() => setNewcomer(false)} icon={<X size={18} />}>
+                  No, thanks
+                </Option>
+              </div>
+            </div>
+          )}
         </Step>
       )}
 
       {id === 'days' && (
-        <Step title="Your days">
+        <Step title="Which days will you be there?" hint="We’ll only plan those days.">
           <div className="day-picks" role="group" aria-label="Days at CHI">
             {days.map((d, i) => {
               const on = here.includes(d.id)
@@ -165,7 +166,7 @@ function PeopleStep({ people, setPeople }: { people: string[]; setPeople: Dispat
     setText('')
   }
   return (
-    <Step title="People to see" hint="People or labs">
+    <Step title="Anyone you want to see?" hint="Add people or labs. Their sessions go first.">
       <form
         className="add-row"
         onSubmit={(e) => {
@@ -196,7 +197,7 @@ function PeopleStep({ people, setPeople }: { people: string[]; setPeople: Dispat
         </ul>
       )}
       <div className="setup-q">
-        <p className="setup-label">Suggestions</p>
+        <p className="setup-label">Suggestions from the programme</p>
         <div className="chips setup-chips">
           {ideas
             .filter((i) => !people.includes(i))

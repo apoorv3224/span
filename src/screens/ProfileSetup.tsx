@@ -6,7 +6,7 @@ import { cleanLinkedIn, getState, KENJI, RESUME_KEY, setState, useStore, type Ca
 import { MyAvatar, shrinkPhoto } from '../components/ui'
 import { Field, focusTitle, Option, Step, StepperShell, Success } from '../components/Stepper'
 
-const TOTAL = 4
+const TOTAL = 5
 const MAX_RESUME = 2 * 1024 * 1024
 const FIELDS = ['Accessibility', 'UX research', 'Interaction design', 'AI and LLMs', 'Health tech', 'Visualisation', 'Learning sciences', 'Games']
 
@@ -58,8 +58,7 @@ export default function ProfileSetup() {
         nextLabel={step === TOTAL - 1 ? 'Finish' : 'Continue'}
       >
         {step === 0 && (
-          <Step title="About you">
-            <PhotoPicker />
+          <Step title="Tell people who you are" hint="Shown on your card when someone scans your code.">
             <Field id="s-name" label="Name">
               <input id="s-name" className="input" value={card.name} onChange={set('name')} autoComplete="name" placeholder="Your full name" />
             </Field>
@@ -87,7 +86,13 @@ export default function ProfileSetup() {
         )}
 
         {step === 1 && (
-          <Step title="Your field">
+          <Step title="Add a profile photo" hint="Optional. Helps people spot you at CHI.">
+            <PhotoPicker />
+          </Step>
+        )}
+
+        {step === 2 && (
+          <Step title="What’s your field?" hint="Helps people know what to talk to you about.">
             <Field id="s-field" label="Specialisation">
               <input id="s-field" className="input" value={card.field ?? ''} onChange={set('field')} placeholder="Accessible navigation, health tech…" />
             </Field>
@@ -101,23 +106,23 @@ export default function ProfileSetup() {
           </Step>
         )}
 
-        {step === 2 && (
-          <Step title="First CHI?">
+        {step === 3 && (
+          <Step title="Is this your first CHI?" hint="We’ll suggest newcomer sessions and meet-ups.">
             <fieldset className="setup-q">
-              <legend className="sr-only">First CHI?</legend>
+              <legend className="sr-only">Is this your first CHI?</legend>
               <div className="option-list" role="radiogroup">
                 <Option on={firstChi === true} onClick={() => setFirstChi(true)} icon={<Sprout size={18} />}>
-                  Yes, first time
+                  Yes, it&rsquo;s my first time
                 </Option>
                 <Option on={firstChi === false} onClick={() => setFirstChi(false)} icon={<History size={18} />}>
-                  No, been before
+                  No, I&rsquo;ve been before
                 </Option>
               </div>
             </fieldset>
           </Step>
         )}
 
-        {step === 3 && <WorkStep card={card} setCard={setCard} resume={resume} />}
+        {step === 4 && <WorkStep card={card} setCard={setCard} resume={resume} />}
 
         {error && (
           <p className="warning" role="alert">
@@ -166,7 +171,7 @@ function WorkStep({ card, setCard, resume }: { card: Card; setCard: (c: Card) =>
     setNote('Resume removed.')
   }
   return (
-    <Step title="Open to work?">
+    <Step title="Are you open to work?" hint="Recruiters at CHI see a badge on your card.">
       <div className="option-list" role="radiogroup" aria-label="Open to work">
         <Option on={card.openToWork === true} onClick={() => setCard({ ...card, openToWork: true })} icon={<Briefcase size={18} />}>
           Yes, I&rsquo;m open to work
@@ -248,8 +253,8 @@ function PhotoPicker() {
         <span className="sr-only">{photo ? 'Change photo' : 'Add a photo (optional)'}</span>
       </label>
       <div className="photo-text">
-        <strong>{photo ? 'Looking good' : 'Add a photo'}</strong>
-        <span className="meta">Optional</span>
+        <strong>{photo ? 'Looking good' : 'Tap the circle to pick a photo'}</strong>
+        <span className="meta">{photo ? 'Tap it again to change' : 'Stays on your phone'}</span>
         {photo && (
           <button className="link-btn" onClick={() => { setState((s) => ({ ...s, photo: undefined })); setNote('Photo removed.') }}>
             Remove

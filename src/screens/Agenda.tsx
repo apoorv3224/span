@@ -1,5 +1,5 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
-import { CalendarCheck, CalendarX, X, ArrowDown, ArrowUp, BatteryMedium, Coffee, GripVertical, Lock, Moon, ArrowUpDown, Check, Share2, SlidersHorizontal, Sparkles, Trash2, Undo2, Utensils } from 'lucide-react'
+import { RotateCcw, CalendarCheck, CalendarX, X, ArrowDown, ArrowUp, BatteryMedium, Coffee, GripVertical, Lock, Moon, ArrowUpDown, Check, Share2, SlidersHorizontal, Sparkles, Trash2, Undo2, Utensils } from 'lucide-react'
 import { days, durationLabel, lunch, toMin, type Session } from '../lib/data'
 import { dayById, ordinal, planDay, type PlannedBlock } from '../lib/planner'
 import { go, usePage } from '../lib/router'
@@ -72,6 +72,10 @@ export default function Agenda({ dayId }: { dayId?: string }) {
       </header>
 
       <div className="toolbar">
+        <a className="pref-pill pref-redo" href="#/plan">
+          <RotateCcw size={16} aria-hidden="true" />
+          Redo my plan
+        </a>
         <a className="pref-pill" href="#/plan">
           <SlidersHorizontal size={16} aria-hidden="true" />
           {prefs.topics.length} topics
@@ -118,7 +122,7 @@ export default function Agenda({ dayId }: { dayId?: string }) {
         <div className="fresh-note" role="status">
           <Sparkles size={18} aria-hidden="true" />
           <p>
-            <strong>Here&rsquo;s your tentative plan.</strong> Reorder, swap or remove anything.
+            <strong>Here&rsquo;s your tentative plan.</strong> Reorder, swap or remove anything, or redo it from the top.
           </p>
           <button className="icon-btn" onClick={() => setState((s) => ({ ...s, planFresh: false }))} aria-label="Dismiss">
             <X size={18} aria-hidden="true" />

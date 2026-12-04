@@ -744,3 +744,12 @@ button.tile { border: 0; cursor: pointer; }
 .photo-text .meta { font-size: 0.875rem; }
 .photo-text .link-btn { min-height: 32px; padding: 0; }
 .photo-warn { width: 100%; }
+.setup-sub { padding-top: var(--s4); border-top: 1px solid var(--line); margin-top: var(--s2); }
+.setup-sub legend { margin-bottom: 4px; }
+.setup-sub > .meta { font-size: 0.875rem; margin-top: -2px; }
+.pref-redo { background: var(--ink); color: #fff; border-color: var(--ink); }
+.setup-sub .setup-label { margin: 0; }
+.photo-pick { flex-direction: column; text-align: center; padding-top: var(--s4); }
+.photo-pick .photo-ring .avatar { width: 128px; height: 128px; font-size: 2.25rem; }
+.photo-pick .photo-badge { width: 40px; height: 40px; right: 2px; bottom: 2px; }
+.photo-text { align-items: center; }
