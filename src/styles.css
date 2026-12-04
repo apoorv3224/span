@@ -949,3 +949,7 @@ a.info-row:hover strong { text-decoration: underline; }
 .day-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 1rem; }
 .day-title-small { font-size: 1.0625rem; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
 .day-title-big { font-size: 2.75rem; font-weight: 750; letter-spacing: -0.04em; line-height: 1; color: var(--ink); background: linear-gradient(transparent 62%, var(--chi-yellow) 62%, var(--chi-yellow) 92%, transparent 92%); padding: 0 4px; }
+.scan-row { display: grid; grid-template-columns: auto 1fr; gap: var(--s2) var(--s3); align-items: center; padding: var(--s3) 0; border-top: 1px solid var(--line); }
+.scan-text { display: flex; flex-direction: column; min-width: 0; }
+.scan-text .meta { font-size: 0.875rem; }
+.scan-actions { grid-column: 2; display: flex; gap: var(--s2); }

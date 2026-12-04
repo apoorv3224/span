@@ -46,6 +46,8 @@ export type State = {
   storiesSeen: string[]
   /** The user closed the "people scanned your badge" note on Home. */
   badgeAlertClosed?: boolean
+  /** Names of people who scanned my badge that I chose not to save. */
+  dismissedScans?: string[]
   /** Profile photo, shrunk to 256 px, as a data URL. Never leaves the phone. */
   photo?: string
   /** What the user presents: programme talks they confirmed, and ones they added by hand. */

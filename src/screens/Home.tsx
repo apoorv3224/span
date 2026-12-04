@@ -9,7 +9,7 @@ import { inLabel, prettyDate, resolveNow, type Now } from '../lib/time'
 import { DemoClock } from '../components/DemoClock'
 import BeforeChi, { DiscordSheet } from './HomeBefore'
 import { Stories } from '../components/Stories'
-import { SCANNED_ME } from './Saved'
+import { usePendingScans } from './Saved'
 import { bigLabel, Avatar, SmallRoomWarning, Tags, VenueChips } from '../components/ui'
 
 const blockOf = (s: Session) => dayById(s.day).blocks.find((b) => b.id === s.block)!
@@ -90,8 +90,7 @@ function ScanHero() {
 
 function BadgeAlert() {
   const closed = useStore((s) => s.badgeAlertClosed)
-  const people = useStore((s) => s.people)
-  const pending = SCANNED_ME.filter((c) => !people.some((p) => p.name === c.name))
+  const pending = usePendingScans()
   if (closed || pending.length === 0) return null
   return (
     <div className="alert">

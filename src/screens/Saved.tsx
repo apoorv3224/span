@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { Check, ChevronRight, ExternalLink, Languages, MapPin, MessageCircle, NotebookPen, ScanLine, Search, Sparkles, Trash2, UserPlus, UsersRound } from 'lucide-react'
+import { Check, ChevronRight, ExternalLink, Languages, MapPin, MessageCircle, NotebookPen, ScanLine, Search, Sparkles, Trash2, UserPlus, UsersRound, X } from 'lucide-react'
 import { Sheet } from '../components/Sheet'
 import { go, usePage } from '../lib/router'
 import { days } from '../lib/data'
@@ -15,11 +15,19 @@ export const SCANNED_ME: Card[] = [
   { name: 'Mei Chen', role: 'Recruiter', org: 'Microsoft Research', from: 'USA', field: 'Hiring', languages: ['English', 'Mandarin'], askMeAbout: 'Internships in accessibility research' },
 ]
 
+/** People who scanned my badge that I haven't saved or dismissed yet. */
+export function usePendingScans() {
+  const people = useStore((s) => s.people)
+  const dismissed = useStore((s) => s.dismissedScans)
+  return SCANNED_ME.filter((c) => !people.some((p) => p.name === c.name) && !(dismissed ?? []).includes(c.name))
+}
+
 const SOURCE = { span: 'Scanned their code', badge: 'Scanned their badge', theyScanned: 'Scanned your badge' }
 
 function PeopleView() {
   const people = useStore((s) => s.people)
-  const pending = SCANNED_ME.filter((c) => !people.some((p) => p.name === c.name))
+  const pending = usePendingScans()
+  const dismiss = (c: Card) => setState((s) => ({ ...s, dismissedScans: [...(s.dismissedScans ?? []), c.name] }))
 
   const save = (c: Card) => savePerson({ ...c, source: 'theyScanned', metAt: 'Scanned your badge at CHI 2027' })
   const [q, setQ] = useState('')
@@ -44,17 +52,20 @@ function PeopleView() {
           <p className="meta">Save the ones you want to remember. They already have your card.</p>
           <ul className="people-list">
             {pending.map((c, i) => (
-              <li key={c.name} className="person-row">
+              <li key={c.name} className="scan-row">
                 <Avatar name={c.name} i={i} />
-                <span style={{ flex: 1, minWidth: 0 }}>
-                  <strong style={{ display: 'block' }}>{c.name}</strong>
-                  <span className="meta" style={{ display: 'block', fontSize: '0.875rem' }}>
-                    {[c.role, c.org].filter(Boolean).join(', ')}
-                  </span>
+                <span className="scan-text">
+                  <strong>{c.name}</strong>
+                  <span className="meta">{[c.role, c.org].filter(Boolean).join(', ')}</span>
                 </span>
-                <button className="btn btn-dark btn-sm" onClick={() => save(c)} aria-label={`Save ${c.name}`}>
-                  <UserPlus size={16} aria-hidden="true" /> Save
-                </button>
+                <span className="scan-actions">
+                  <button className="btn btn-dark btn-sm" onClick={() => save(c)} aria-label={`Save ${c.name}`}>
+                    <UserPlus size={16} aria-hidden="true" /> Save
+                  </button>
+                  <button className="btn btn-soft btn-sm" onClick={() => dismiss(c)} aria-label={`Dismiss ${c.name}`}>
+                    <X size={16} aria-hidden="true" /> Dismiss
+                  </button>
+                </span>
               </li>
             ))}
           </ul>
