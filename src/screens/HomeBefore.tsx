@@ -144,7 +144,7 @@ function RewardTasks() {
   const all = count === items.length
 
   return (
-    <section className="section" aria-labelledby="reward-title">
+    <section className="section reward-panel" aria-labelledby="reward-title">
       <div className="reward-head">
         <span className="reward-icon" aria-hidden="true">
           <Gift size={22} />
