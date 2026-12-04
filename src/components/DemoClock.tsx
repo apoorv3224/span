@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 import { Clock } from 'lucide-react'
 import { demoTimes, prettyDate, type Now } from '../lib/time'
-import { setState, useStore } from '../lib/store'
+import { resetAll, setState, useStore } from '../lib/store'
 import { Sheet } from './Sheet'
 
 /** CHI is in May 2027, so the app runs on a demo clock until then. */
@@ -44,6 +44,17 @@ export function DemoClock({ now }: { now: Now }) {
               </button>
             ))}
           </div>
+          <button
+            className="link-btn"
+            onClick={() => {
+              if (window.confirm('Clear everything Span saved on this phone and start with an empty profile?')) {
+                resetAll()
+                close()
+              }
+            }}
+          >
+            Start over with an empty profile
+          </button>
         </Sheet>
       )}
     </>

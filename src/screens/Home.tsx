@@ -17,12 +17,12 @@ export default function Home() {
   const demoTime = useStore((s) => s.demoTime)
   const card = useStore((s) => s.card)
   const now = resolveNow(demoTime)
-  const firstName = card.name.split(' ')[0]
+  const firstName = card.name.trim().split(' ')[0] || 'there'
 
   return (
     <main id="main" className="page">
       <header className="home-head">
-        <a className="me-link" href="#/me" aria-label={`My profile, ${card.name}`}>
+        <a className="me-link" href="#/me" aria-label={card.name ? `My profile, ${card.name}` : 'My profile'}>
           <span className="me-icon" aria-hidden="true">
             <UserRound size={20} />
           </span>

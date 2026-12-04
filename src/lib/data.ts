@@ -25,7 +25,7 @@ export type Session = {
 export type BlockKind = 'session' | 'break' | 'lunch' | 'evening'
 export type Block = { id: string; start: string; end: string; kind: BlockKind; title?: string }
 export type Day = { id: string; date: string; short: string; label: string; highlights: string[]; blocks: Block[] }
-export type Topic = { id: string; name: string }
+export type Topic = { id: string; name: string; hidden?: boolean }
 
 export const topics: Topic[] = programme.topics
 export const days: Day[] = programme.days as Day[]

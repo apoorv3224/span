@@ -15,7 +15,7 @@ export type Prefs = {
   planBreak: boolean
 }
 /** role is the position, org the university or company. */
-export type Card = { name: string; role: string; org?: string; from: string; askMeAbout: string }
+export type Card = { name: string; role: string; org?: string; from: string; askMeAbout: string; linkedin?: string; openToWork?: boolean }
 export type SavedPerson = Card & {
   id: string
   /** How we met: scanned their Span code, scanned their CHI badge, or they scanned mine. */
@@ -33,6 +33,8 @@ export type State = {
   people: SavedPerson[]
   /** The user pressed "I'm ready" on the arrival checklist. */
   ready: boolean
+  /** Resume file name and size. The file itself is kept in its own storage key on this phone. */
+  resume?: { name: string; size: number }
   /** Before-CHI tasks the user has finished: profile, talks. */
   tasks: string[]
   demoTime: string
@@ -44,11 +46,15 @@ export const KENJI: Card = {
   org: 'Seoul National University',
   from: 'Seoul, South Korea',
   askMeAbout: 'Accessible maps, blind navigation, Korean food in Pittsburgh',
+  linkedin: 'https://www.linkedin.com/in/kenji-park-demo',
+  openToWork: true,
 }
 
+export const EMPTY_CARD: Card = { name: '', role: '', org: '', from: '', askMeAbout: '' }
+
 const defaults: State = {
-  card: KENJI,
-  prefs: { topics: ['access', 'ai', 'health'], people: [], firstChi: true, meetups: [], energy: 'medium', planBreak: true },
+  card: EMPTY_CARD,
+  prefs: { topics: [], people: [], firstChi: true, meetups: [], energy: 'medium', planBreak: true },
   plan: {},
   checklist: [],
   people: [],
@@ -57,7 +63,7 @@ const defaults: State = {
   demoTime: 'before',
 }
 
-const KEY = 'span.v2'
+const KEY = 'span.v3'
 let state: State = load()
 const listeners = new Set<() => void>()
 
@@ -66,8 +72,6 @@ function load(): State {
     const raw = localStorage.getItem(KEY)
     if (raw) {
       const saved = { ...defaults, ...JSON.parse(raw) } as State
-      // Older demo card had position and organisation in one field
-      if (saved.card.role === 'PhD student, Seoul National University' && !saved.card.org) saved.card = KENJI
       return saved
     }
   } catch {
@@ -111,3 +115,33 @@ export function savePerson(p: Omit<SavedPerson, 'id' | 'savedAt' | 'note'> & { n
 }
 
 export const markTask = (id: string) => setState((s) => (s.tasks.includes(id) ? s : { ...s, tasks: [...s.tasks, id] }))
+
+/** Start over: clears everything Span saved on this phone. */
+export function resetAll() {
+  try {
+    localStorage.removeItem(KEY)
+    localStorage.removeItem(RESUME_KEY)
+  } catch {
+    /* ignore */
+  }
+  setState(() => ({ ...defaults, demoTime: state.demoTime }))
+}
+
+export const RESUME_KEY = 'span.resume'
+
+/** A LinkedIn link we are happy to show and open: https and linkedin.com only. */
+export function cleanLinkedIn(v?: string): string {
+  if (!v) return ''
+  let u = v.trim()
+  if (!u) return ''
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u
+  try {
+    const url = new URL(u)
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return ''
+    if (!/(^|\.)linkedin\.com$/i.test(url.hostname)) return ''
+    url.protocol = 'https:'
+    return url.toString()
+  } catch {
+    return ''
+  }
+}

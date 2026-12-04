@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Check, MapPin, MessageCircle, Sparkles } from 'lucide-react'
+import { Check, ExternalLink, MapPin, MessageCircle, Sparkles } from 'lucide-react'
 import jsQR from 'jsqr'
 import { decodeCode, demoBadgePerson } from '../lib/card-code'
 import { usePage } from '../lib/router'
 import { ScanBar } from '../components/ScanSwitch'
 import { savePerson, type SavedPerson } from '../lib/store'
-import { Avatar } from '../components/ui'
+import { Avatar, OpenToWork } from '../components/ui'
 
 type BarcodeDetectorLike = { detect: (src: CanvasImageSource) => Promise<{ rawValue: string }[]> }
 type Status = 'starting' | 'scanning' | 'denied' | 'nocamera' | 'found'
@@ -162,6 +162,17 @@ export default function Scan() {
               <div>
                 <strong>{found.name}</strong>
                 <p className="meta">{[found.role, found.org].filter(Boolean).join(', ')}</p>
+                {(found.openToWork || found.linkedin) && (
+                  <div className="chips" style={{ marginTop: 6 }}>
+                    {found.openToWork && <OpenToWork />}
+                    {found.linkedin && (
+                      <a className="chip chip-link" href={found.linkedin} target="_blank" rel="noopener noreferrer">
+                        LinkedIn <ExternalLink size={13} aria-hidden="true" />
+                        <span className="sr-only">(opens in a new tab)</span>
+                      </a>
+                    )}
+                  </div>
+                )}
                 {found.from && (
                   <p className="meta" style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                     <MapPin size={14} aria-hidden="true" /> {found.from}

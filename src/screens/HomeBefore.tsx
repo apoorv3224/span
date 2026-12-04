@@ -3,7 +3,7 @@ import {
   ArrowUpRight, Bus, CalendarCheck, CalendarDays, CalendarRange, Check, ChevronRight, Coffee, Footprints, Gift, Globe, Landmark, ListChecks, MapPin, Mic, UserRoundPen, Utensils,
 } from 'lucide-react'
 import { OFFICIAL_ATTENDEES, OFFICIAL_SITE, VENUE } from '../lib/mine'
-import { useStore } from '../lib/store'
+import { useStore, type State } from '../lib/store'
 import { Sheet } from '../components/Sheet'
 import { Teaser } from '../components/Teaser'
 
@@ -129,13 +129,23 @@ function QuickLinks({ onVenue }: { onVenue: () => void }) {
 
 /* ---------- Four tasks for a surprise ---------- */
 
+/** How many of the 4 before-CHI tasks are done. */
+export function tasksDone(s: State) {
+  return [
+    s.tasks.includes('profile'),
+    Object.keys(s.plan).length > 0,
+    s.tasks.includes('talks'),
+    s.ready || CHECKLIST.every((c) => s.checklist.includes(c.id)),
+  ].filter(Boolean).length
+}
+
 function RewardTasks() {
   const tasks = useStore((s) => s.tasks)
   const plan = useStore((s) => s.plan)
   const checklist = useStore((s) => s.checklist)
   const ready = useStore((s) => s.ready)
   const items = [
-    { id: 'profile', href: '#/me', icon: <UserRoundPen size={20} />, title: 'Fill your profile', done: tasks.includes('profile') },
+    { id: 'profile', href: '#/setup', icon: <UserRoundPen size={20} />, title: 'Fill your profile', done: tasks.includes('profile') },
     { id: 'plan', href: '#/agenda/mon', icon: <CalendarCheck size={20} />, title: 'Plan your agenda', done: Object.keys(plan).length > 0 },
     { id: 'talks', href: '#/presentations', icon: <Mic size={20} />, title: 'Add your contributions', done: tasks.includes('talks') },
     {

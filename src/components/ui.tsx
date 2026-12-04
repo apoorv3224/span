@@ -1,4 +1,4 @@
-import { AlertTriangle, Armchair, Footprints, MapPin, Sprout, Star, Mic } from 'lucide-react'
+import { AlertTriangle, Armchair, Briefcase, Footprints, MapPin, Sprout, Star, Mic, UserRound } from 'lucide-react'
 import { isSmall, type Session } from '../lib/data'
 
 /** Newcomer marker: colour plus word plus icon, never colour alone. */
@@ -75,7 +75,7 @@ export function Avatar({ name, i = 0 }: { name: string; i?: number }) {
     .join('')
   return (
     <span className="avatar" style={{ background: avatarColours[i % avatarColours.length] }} aria-hidden="true">
-      {initials}
+      {initials || <UserRound size={20} />}
     </span>
   )
 }
@@ -96,3 +96,11 @@ export function VenueLine({ s }: { s: Session }) {
     </span>
   )
 }
+
+/** Open to work badge: icon plus words. */
+export const OpenToWork = () => (
+  <span className="tag tag-work">
+    <Briefcase size={14} aria-hidden="true" strokeWidth={2.2} />
+    Open to work
+  </span>
+)

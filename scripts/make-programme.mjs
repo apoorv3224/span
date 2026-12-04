@@ -9,18 +9,18 @@ const pick = (a) => a[Math.floor(rand() * a.length)]
 const take = (a, n) => { const c = [...a], out = []; while (out.length < n && c.length) out.push(c.splice(Math.floor(rand() * c.length), 1)[0]); return out }
 
 const topics = [
-  { id: 'access', name: 'Accessibility' },
-  { id: 'ai', name: 'Human-AI interaction' },
+  { id: 'ai', name: 'AI and LLMs' },
   { id: 'health', name: 'Health and wellbeing' },
-  { id: 'viz', name: 'Visualization' },
   { id: 'learn', name: 'Learning and education' },
-  { id: 'social', name: 'Social computing' },
-  { id: 'xr', name: 'AR, VR and XR' },
-  { id: 'privacy', name: 'Privacy and safety' },
-  { id: 'sustain', name: 'Sustainability' },
-  { id: 'design', name: 'Design methods' },
+  { id: 'sustain', name: 'Sustainability and climate' },
+  { id: 'privacy', name: 'Privacy, security, safety' },
+  { id: 'xr', name: 'VR, AR and XR' },
+  { id: 'access', name: 'Accessibility and disability' },
+  { id: 'fab', name: 'Haptics, wearables, making' },
   { id: 'games', name: 'Games and play' },
-  { id: 'fab', name: 'Fabrication and making' },
+  { id: 'viz', name: 'Data visualisation' },
+  { id: 'older', name: 'Older adults' },
+  { id: 'design', name: 'Design methods', hidden: true },
 ]
 
 const sessionTitles = {
@@ -29,7 +29,7 @@ const sessionTitles = {
   health: ['Mental health and support', 'Living with chronic illness', 'Sleep, stress and rest', 'Care work and caregivers', 'Digital health in the Global South', 'Wearables and the body', 'Clinicians and AI tools', 'Reproductive and family health'],
   viz: ['Charts people trust', 'Visual analytics at scale', 'Data stories and journalism', 'Uncertainty you can see', 'Personal data dashboards', 'Maps and spatial data'],
   learn: ['Learning to program', 'AI in the classroom', 'Children and families', 'Teaching HCI', 'Informal and museum learning', 'Language learning tools'],
-  social: ['Online communities', 'Misinformation and moderation', 'Creators and platforms', 'Remote and hybrid work', 'Civic tech and participation', 'Migration and connection'],
+  older: ['Ageing in place', 'Older adults and technology', 'Care and connection in later life', 'Memory and everyday tools', 'Designing with older adults', 'Grandparents online'],
   xr: ['Haptics in virtual reality', 'Mixed reality at work', 'Avatars and presence', 'Locomotion and motion sickness', 'AR in public space'],
   privacy: ['Privacy in the smart home', 'Online harassment and safety', 'Security that people use', 'Children and teen safety online', 'Data rights and consent'],
   sustain: ['Climate and energy at home', 'Repair, reuse and longevity', 'Food systems and farming', 'Designing for more than humans'],
@@ -44,7 +44,7 @@ const talkBits = {
   health: ['peer support apps for anxiety', 'tracking pain with a body map', 'a calm wind-down routine for sleep', 'tools for family caregivers', 'community health workers and phones', 'smart rings and stress', 'doctors reviewing AI notes', 'period tracking and privacy'],
   viz: ['charts that admit what they do not know', 'dashboards for city budgets', 'scrollytelling in the newsroom', 'error bars people read correctly', 'step counts that motivate', 'maps of flood risk'],
   learn: ['first-year students debugging', 'teachers grading with AI help', 'parents and kids coding together', 'studio teaching for HCI', 'museum guides on the phone', 'speaking practice with a tutor bot'],
-  social: ['moderators of large forums', 'community notes and corrections', 'small creators and burnout', 'hybrid meetings that feel fair', 'neighbours planning a park', 'migrants keeping in touch with home'],
+  older: ['smart speakers for people living alone', 'video calls with grandchildren', 'fall alerts people actually wear', 'memory aids for early dementia', 'older adults learning to spot scams', 'co-designing a tablet for care homes'],
   xr: ['feeling textures in VR', 'mixed reality for surgeons', 'avatars that look like you', 'walking in VR without feeling sick', 'AR signs in train stations'],
   privacy: ['smart speakers and guests', 'blocking tools for harassment', 'passkeys for older adults', 'teens and location sharing', 'consent screens people read'],
   sustain: ['home energy feedback', 'repair cafes and phones', 'farmers and weather apps', 'designing with bees and trees'],

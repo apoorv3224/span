@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Pencil, Share, ShieldCheck } from 'lucide-react'
+import { FileText, Pencil, Share, ShieldCheck } from 'lucide-react'
 import QRCode from 'qrcode'
 import { encodeCard } from '../lib/card-code'
 import { usePage } from '../lib/router'
 import { ScanBar } from '../components/ScanSwitch'
-import { useStore } from '../lib/store'
-import { Avatar } from '../components/ui'
+import { RESUME_KEY, useStore } from '../lib/store'
+import { Avatar, OpenToWork } from '../components/ui'
 
 /** My code: a QR that carries only my small card. Drawn on the phone, never uploaded. */
 export default function MyCode() {
@@ -13,6 +13,25 @@ export default function MyCode() {
   const card = useStore((s) => s.card)
   const [svg, setSvg] = useState('')
   const [note, setNote] = useState('')
+  const resume = useStore((s) => s.resume)
+
+  /** The resume lives only on this phone. Sharing hands it to the phone's share sheet, or downloads it. */
+  const shareResume = async () => {
+    const data = localStorage.getItem(RESUME_KEY)
+    if (!data || !resume) return setNote('Resume not found on this phone.')
+    const blob = await (await fetch(data)).blob()
+    const file = new File([blob], resume.name, { type: 'application/pdf' })
+    try {
+      if (navigator.canShare?.({ files: [file] })) return void (await navigator.share({ files: [file], title: `${card.name} resume` }))
+    } catch (e) {
+      if ((e as DOMException).name === 'AbortError') return
+    }
+    const a = document.createElement('a')
+    a.href = data
+    a.download = resume.name
+    a.click()
+    setNote('Resume downloaded.')
+  }
 
   useEffect(() => {
     QRCode.toString(encodeCard(card), { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#14161b', light: '#ffffff' } }).then(setSvg)
@@ -46,6 +65,18 @@ export default function MyCode() {
     <main id="main" className="scanner dark mycode">
       <ScanBar current="code" />
 
+      {!card.name ? (
+        <section className="code-sheet code-empty" aria-label="My card">
+          <p>
+            <strong>Add your name first</strong>
+          </p>
+          <p className="meta">Your code carries your name and work, so people can save you.</p>
+          <a className="btn btn-dark btn-block" href="#/setup">
+            Fill your profile
+          </a>
+        </section>
+      ) : (
+      <>
       <section className="code-sheet" aria-label="My card">
         <div className="code-who">
           <Avatar name={card.name} />
@@ -55,6 +86,7 @@ export default function MyCode() {
               <li key={f}>{f}</li>
             ))}
           </ul>
+          {card.openToWork && <OpenToWork />}
         </div>
         <div className="qr-box" role="img" aria-label={`QR code with your card, ${card.name}`} dangerouslySetInnerHTML={{ __html: svg }} />
         <p className="code-hint">
@@ -69,7 +101,14 @@ export default function MyCode() {
         <button className="link-btn code-share" onClick={share}>
           <Share size={16} aria-hidden="true" /> Share QR as image
         </button>
+        {card.openToWork && resume && (
+          <button className="link-btn code-share" onClick={shareResume}>
+            <FileText size={16} aria-hidden="true" /> Share my resume
+          </button>
+        )}
       </div>
+      </>
+      )}
       <p className="sr-only" role="status" aria-live="polite">
         {note}
       </p>

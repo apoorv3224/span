@@ -9,6 +9,7 @@ import Me from './screens/Me'
 import Scan from './screens/Scan'
 import MyCode from './screens/MyCode'
 import Checklist from './screens/Checklist'
+import ProfileSetup from './screens/ProfileSetup'
 
 export default function App() {
   const [page = '', arg] = useRoute()
@@ -21,6 +22,7 @@ export default function App() {
   else if (page === 'presentations') screen = <Presentations />
   else if (page === 'me') screen = <Me />
   else if (page === 'checklist') screen = <Checklist />
+  else if (page === 'setup') screen = <ProfileSetup />
   else if (page === 'scan') screen = arg === 'code' ? <MyCode /> : <Scan />
   else screen = <Soon page={page} />
 
@@ -30,7 +32,7 @@ export default function App() {
         Skip to content
       </a>
       {screen}
-      {page !== 'scan' && <Nav current={tab} />}
+      {page !== 'scan' && page !== 'setup' && <Nav current={tab} />}
     </div>
   )
 }

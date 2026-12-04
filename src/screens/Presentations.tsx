@@ -30,7 +30,9 @@ export default function Presentations() {
         <div className="card empty">
           <Mic size={28} aria-hidden="true" />
           <p>
-            We didn&rsquo;t find &ldquo;{card.name}&rdquo; on any paper, poster, demo or panel. Check that your profile name matches the programme.
+            {card.name
+              ? <>We didn&rsquo;t find &ldquo;{card.name}&rdquo; on any paper, poster, demo or panel. Check that your profile name matches the programme.</>
+              : 'Add your name to your profile, and we will find your papers, posters, demos and panels.'}
           </p>
           <a className="btn btn-dark" href="#/me">
             Edit my profile
