@@ -25,7 +25,7 @@ export function Teaser() {
           <button className="teaser-play" onClick={() => setPlaying(true)}>
             <img className="teaser-img" src="./img/teaser.jpg" alt="" width={597} height={335} loading="lazy" />
             <span className="glass-bar">
-              <span className="glass-text"><span className="sr-only">Play the </span>CHI 2027 teaser</span>
+              <span className="glass-text">Watch teaser<span className="sr-only">: CHI 2027</span></span>
               <span className="play-dot" aria-hidden="true">
                 <Play size={14} fill="currentColor" />
               </span>
