@@ -13,7 +13,7 @@ npm run dev
 
 ## Image credits
 
-- Venue photo: "The David L. Lawrence Convention Center in Pittsburgh" by TheZachMorrisExperience, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ConventionCenterfromNorthside.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0). Resized.
+- Venue photo: from the official site of the [David L. Lawrence Convention Center](https://www.pittsburghcc.com/). All rights remain with the venue. This image is not covered by the MIT licence.
 - Teaser thumbnail: a still from the official [CHI 2027 Teaser](https://www.youtube.com/watch?v=ZyKljdJ3CJ4) by ACM SIGCHI. The video plays from YouTube's privacy-enhanced player only after a tap.
 
 ## Licence

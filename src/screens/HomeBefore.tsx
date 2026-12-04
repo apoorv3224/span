@@ -142,7 +142,7 @@ function VenueCard({ onOpen }: { onOpen: () => void }) {
   return (
     <section className="card venue" aria-labelledby="venue-title">
       <div className="venue-art">
-        <img src="./img/venue.jpg" alt="The David L. Lawrence Convention Center, a long building with a sloping roof beside the river, downtown towers behind" width={1000} height={561} loading="lazy" />
+        <img src="./img/venue.jpg" alt="The David L. Lawrence Convention Center beside the river at sunset, downtown towers behind" width={1000} height={750} loading="lazy" />
       </div>
       <div className="venue-body">
         <span className="kicker">Venue</span>
@@ -163,9 +163,9 @@ function VenueCard({ onOpen }: { onOpen: () => void }) {
           </button>
         </div>
         <p className="credit">
-          Photo: TheZachMorrisExperience,{' '}
-          <a href="https://commons.wikimedia.org/wiki/File:ConventionCenterfromNorthside.jpg" target="_blank" rel="noopener noreferrer">
-            CC BY-SA 3.0
+          Photo:{' '}
+          <a href="https://www.pittsburghcc.com/" target="_blank" rel="noopener noreferrer">
+            David L. Lawrence Convention Center
           </a>
         </p>
       </div>
