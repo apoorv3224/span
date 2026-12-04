@@ -542,8 +542,10 @@ textarea.input { min-height: 88px; resize: vertical; }
 .found-card .avatar { width: 48px; height: 48px; flex: none; font-size: 0.9375rem; border: 0; }
 
 /* ---------- Scan pages top bar ---------- */
-.scanner-bar { position: relative; z-index: 2; display: flex; align-items: center; gap: var(--s3); padding: calc(env(safe-area-inset-top) + 16px) var(--s5) 0; }
-.scanner-bar .scanner-switch { flex: 1; max-width: none; }
+.scanner-bar { position: relative; z-index: 2; display: flex; flex-direction: column; gap: var(--s4); padding: calc(env(safe-area-inset-top) + 16px) var(--s5) 0; }
+.scanner-bar-row { display: flex; align-items: center; gap: var(--s3); }
+.scanner-bar-row h1 { font-size: 1.375rem; }
+.scanner-bar .scanner-switch { max-width: none; }
 .scanner-bar .scanner-close { flex: none; width: 48px; height: 48px; }
 .scanner-hint { position: relative; z-index: 2; text-align: center; color: var(--on-dark-2); font-size: 0.9375rem; padding-top: var(--s4); }
 
