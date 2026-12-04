@@ -28,6 +28,8 @@ export type SavedPerson = Card & {
   note: string
   savedAt: string
 }
+export type ManualContrib = { id: string; kind: string; title: string; day: string; time: string; room: string }
+export type Contribs = { confirmed: string[]; manual: ManualContrib[]; none?: boolean }
 export type BlockEdit = { order?: string[]; removed?: string[]; rest?: boolean }
 export type State = {
   card: Card
@@ -41,6 +43,8 @@ export type State = {
   resume?: { name: string; size: number }
   /** The plan was just built: show the tentative-plan note on the agenda. */
   planFresh?: boolean
+  /** What the user presents: programme talks they confirmed, and ones they added by hand. */
+  contribs: Contribs
   /** Before-CHI tasks the user has finished: profile, talks. */
   tasks: string[]
   demoTime: string
@@ -67,6 +71,7 @@ const defaults: State = {
   people: [],
   ready: false,
   tasks: [],
+  contribs: { confirmed: [], manual: [] },
   demoTime: 'before',
 }
 

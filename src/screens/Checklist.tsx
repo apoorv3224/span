@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import { Check, ChevronLeft } from 'lucide-react'
+import { Success } from '../components/Stepper'
 import { OFFICIAL_SITE } from '../lib/mine'
-import { usePage } from '../lib/router'
-import { setState, useStore } from '../lib/store'
-import { CHECKLIST, External } from './HomeBefore'
+import { go, usePage } from '../lib/router'
+import { getState, setState, useStore } from '../lib/store'
+import { CHECKLIST, External, tasksDone } from './HomeBefore'
 
 /** Checklist for Day 1: what to bring and do before the first morning. Saved on this phone. */
 export default function Checklist() {
@@ -11,6 +13,7 @@ export default function Checklist() {
   const ready = useStore((s) => s.ready)
   const count = CHECKLIST.filter((c) => done.includes(c.id)).length
   const all = count === CHECKLIST.length
+  const [success, setSuccess] = useState(false)
   const toggle = (id: string) =>
     setState((s) => ({ ...s, ready: false, checklist: s.checklist.includes(id) ? s.checklist.filter((x) => x !== id) : [...s.checklist, id] }))
 
@@ -61,12 +64,35 @@ export default function Checklist() {
             </p>
           </div>
         ) : (
-          <button className="btn btn-dark btn-block" onClick={() => setState((s) => ({ ...s, ready: true }))}>
+          <button
+            className="btn btn-dark btn-block"
+            onClick={() => {
+              setState((s) => ({ ...s, ready: true }))
+              setSuccess(true)
+            }}
+          >
             <Check size={18} aria-hidden="true" /> I&rsquo;m ready
           </button>
         ))}
 
+      {count === 0 && (
+        <p className="meta" style={{ fontSize: '0.875rem' }}>
+          Tick things off as you pack. Finish the list to count it toward your CHI surprise.
+        </p>
+      )}
+
       <External href={OFFICIAL_SITE}>More on the official site</External>
+
+      {success && (
+        <Success title="You’re ready for Day 1" body={`That’s ${tasksDone(getState())} of 4 done toward your surprise at CHI.`}>
+          <button className="btn btn-dark btn-block" onClick={() => go('/')}>
+            Back to Home
+          </button>
+          <button className="btn btn-soft btn-block" onClick={() => setSuccess(false)}>
+            Close
+          </button>
+        </Success>
+      )}
     </main>
   )
 }

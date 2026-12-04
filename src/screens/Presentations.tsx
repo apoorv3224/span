@@ -1,21 +1,40 @@
-import { CalendarDays, ChevronLeft, Clock, Mic } from 'lucide-react'
+import { useCallback, useState, type FormEvent } from 'react'
+import { CalendarDays, Check, ChevronLeft, Clock, Mic, Plus, Trash2 } from 'lucide-react'
 import { dayById } from '../lib/planner'
 import { myTalks, OFFICIAL_PROGRAMME } from '../lib/mine'
-import { usePage } from '../lib/router'
-import { markTask, useStore } from '../lib/store'
-import { useEffect } from 'react'
+import { go, usePage } from '../lib/router'
+import { getState, setState, useStore, type ManualContrib } from '../lib/store'
 import { prettyDate } from '../lib/time'
 import { VenueChips, SmallRoomWarning } from '../components/ui'
-import { isSmall } from '../lib/data'
-import { External } from './HomeBefore'
+import { days, isSmall } from '../lib/data'
+import { External, tasksDone } from './HomeBefore'
+import { Sheet } from '../components/Sheet'
+import { Success } from '../components/Stepper'
 
+const KINDS = ['Paper', 'Poster', 'Demo', 'Panel', 'Workshop', 'Journal', 'Student research', 'Other']
+
+const markDone = () => setState((s) => ({ ...s, tasks: s.tasks.includes('talks') ? s.tasks : [...s.tasks, 'talks'] }))
+
+/** My contributions: find what you present in the programme, confirm it, or add it by hand. */
 export default function Presentations() {
   usePage('My contributions')
   const card = useStore((s) => s.card)
-  const talks = myTalks(card.name)
-  useEffect(() => {
-    if (talks.length) markTask('talks')
-  }, [talks.length])
+  const contribs = useStore((s) => s.contribs)
+  const done = useStore((s) => s.tasks.includes('talks'))
+  const found = myTalks(card.name)
+  const [picked, setPicked] = useState<string[]>(found.map((f) => f.talk.title))
+  const [adding, setAdding] = useState(false)
+  const [success, setSuccess] = useState(false)
+  const close = useCallback(() => setAdding(false), [])
+
+  const confirmed = found.filter((f) => contribs.confirmed.includes(f.talk.title))
+  const total = confirmed.length + contribs.manual.length
+
+  const confirm = () => {
+    setState((s) => ({ ...s, contribs: { ...s.contribs, confirmed: picked, none: false } }))
+    markDone()
+    setSuccess(true)
+  }
 
   return (
     <main id="main" className="page">
@@ -24,50 +43,243 @@ export default function Presentations() {
           <ChevronLeft size={20} aria-hidden="true" /> Home
         </a>
         <h1 tabIndex={-1}>My contributions</h1>
+        <p className="meta">Papers, posters, demos, panels and anything else you present or host.</p>
       </div>
 
-      {talks.length === 0 ? (
-        <div className="card empty">
-          <Mic size={28} aria-hidden="true" />
-          <p>
-            {card.name
-              ? <>We didn&rsquo;t find &ldquo;{card.name}&rdquo; on any paper, poster, demo or panel. Check that your profile name matches the programme.</>
-              : 'Add your name to your profile, and we will find your papers, posters, demos and panels.'}
-          </p>
-          <a className="btn btn-dark" href="#/me">
-            Edit my profile
-          </a>
-        </div>
-      ) : (
-        talks.map(({ session: s, talk }) => {
-          const day = dayById(s.day)
-          const block = day.blocks.find((b) => b.id === s.block)!
-          return (
-            <section key={talk.title} className="card" aria-label={talk.title}>
-              <span className="kicker">You present</span>
-              <h2>{talk.title}</h2>
-              <div className="meta-row">
-                <span>
-                  <CalendarDays size={16} aria-hidden="true" /> {prettyDate(day.date)}
-                </span>
-                <span>
-                  <Clock size={16} aria-hidden="true" /> {talk.time}
-                </span>
-              </div>
-              <p className="meta">
-                In <a href={`#/session/${s.id}`}>{s.title}</a>, {block.start} to {block.end}. With {talk.presenters.filter((p) => p.name !== card.name).map((p) => p.name).join(', ') || 'no co-presenters'}.
-              </p>
-              <VenueChips s={s} />
-              {isSmall(s) && <SmallRoomWarning />}
-              <p className="meta">Arrive 15 minutes early to test your slides with the session chair, {s.chair.name}.</p>
-              <a className="btn btn-dark" href={`#/session/${s.id}`}>
-                Open session
-              </a>
+      {!done ? (
+        <>
+          {found.length > 0 ? (
+            <section className="card" aria-labelledby="found-h">
+              <span className="kicker">Found in the programme</span>
+              <h2 id="found-h">Are these yours?</h2>
+              <p className="meta">We matched &ldquo;{card.name}&rdquo; as a presenter. Untick anything that isn&rsquo;t you.</p>
+              <ul className="check-list pick-list">
+                {found.map(({ session: s, talk }) => {
+                  const on = picked.includes(talk.title)
+                  return (
+                    <li key={talk.title}>
+                      <button className="check" aria-pressed={on} onClick={() => setPicked((p) => (on ? p.filter((x) => x !== talk.title) : [...p, talk.title]))}>
+                        <span className="box" aria-hidden="true">
+                          {on && <Check size={16} strokeWidth={3} />}
+                        </span>
+                        <span className="label">
+                          <strong style={{ display: 'block' }}>{talk.title}</strong>
+                          <span className="meta" style={{ fontSize: '0.875rem' }}>
+                            {s.type} · {prettyDate(dayById(s.day).date)}, {talk.time} · {s.room}
+                          </span>
+                        </span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+              <button className="btn btn-dark btn-block" onClick={confirm}>
+                <Check size={18} aria-hidden="true" /> Confirm my contributions
+              </button>
             </section>
-          )
-        })
+          ) : (
+            <div className="card empty">
+              <span className="tile-icon" aria-hidden="true">
+                <Mic size={22} />
+              </span>
+              <p>
+                <strong>{card.name ? 'Nothing found under your name yet' : 'Add your name first'}</strong>
+              </p>
+              <p className="meta">
+                {card.name
+                  ? `We looked for “${card.name}” in the programme. Add your contributions by hand, and we’ll keep them in your agenda.`
+                  : 'We use your profile name to find your papers, posters, demos and panels.'}
+              </p>
+              {!card.name && (
+                <a className="btn btn-dark" href="#/setup">
+                  Fill your profile
+                </a>
+              )}
+            </div>
+          )}
+          {contribs.manual.length > 0 && <ManualList />}
+          <div className="contrib-actions">
+            <button className="btn btn-soft btn-block" onClick={() => setAdding(true)}>
+              <Plus size={18} aria-hidden="true" /> Add one by hand
+            </button>
+            {found.length === 0 && contribs.manual.length > 0 && (
+              <button
+                className="btn btn-dark btn-block"
+                onClick={() => {
+                  markDone()
+                  setSuccess(true)
+                }}
+              >
+                <Check size={18} aria-hidden="true" /> That&rsquo;s all of them
+              </button>
+            )}
+            <button
+              className="link-btn"
+              onClick={() => {
+                setState((s) => ({ ...s, contribs: { ...s.contribs, none: true } }))
+                markDone()
+              }}
+            >
+              I&rsquo;m not presenting this year
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          {total === 0 ? (
+            <div className="card empty">
+              <span className="tile-icon" aria-hidden="true">
+                <Mic size={22} />
+              </span>
+              <p>
+                <strong>Just attending this year</strong>
+              </p>
+              <p className="meta">Enjoy CHI. If that changes, add a contribution here.</p>
+            </div>
+          ) : (
+            <>
+              <p className="meta">
+                {total} {total === 1 ? 'contribution' : 'contributions'}. They stay locked in your agenda.
+              </p>
+              {confirmed.map(({ session: s, talk }) => {
+                const day = dayById(s.day)
+                const block = day.blocks.find((b) => b.id === s.block)!
+                return (
+                  <section key={talk.title} className="card" aria-label={talk.title}>
+                    <span className="kicker">{s.type}</span>
+                    <h2>{talk.title}</h2>
+                    <div className="meta-row">
+                      <span>
+                        <CalendarDays size={16} aria-hidden="true" /> {prettyDate(day.date)}
+                      </span>
+                      <span>
+                        <Clock size={16} aria-hidden="true" /> {talk.time}
+                      </span>
+                    </div>
+                    <p className="meta">
+                      In <a href={`#/session/${s.id}`}>{s.title}</a>, {block.start} to {block.end}. With{' '}
+                      {talk.presenters.filter((p) => p.name !== card.name).map((p) => p.name).join(', ') || 'no co-presenters'}.
+                    </p>
+                    <VenueChips s={s} />
+                    {isSmall(s) && <SmallRoomWarning />}
+                    <p className="meta">Arrive 15 minutes early to test your slides with the session chair, {s.chair.name}.</p>
+                  </section>
+                )
+              })}
+              <ManualList />
+            </>
+          )}
+          <button className="btn btn-soft btn-block" onClick={() => setAdding(true)}>
+            <Plus size={18} aria-hidden="true" /> Add another
+          </button>
+        </>
       )}
+
       <External href={OFFICIAL_PROGRAMME}>Official CHI programme</External>
+
+      {adding && <AddSheet onClose={close} />}
+      {success && (
+        <Success title="Contributions saved" body={`That’s ${tasksDone(getState())} of 4 done toward your surprise at CHI.`}>
+          <button className="btn btn-dark btn-block" onClick={() => go('/')}>
+            Back to Home
+          </button>
+          <button className="btn btn-soft btn-block" onClick={() => setSuccess(false)}>
+            See my contributions
+          </button>
+        </Success>
+      )}
     </main>
+  )
+}
+
+function ManualList() {
+  const manual = useStore((s) => s.contribs.manual)
+  if (!manual.length) return null
+  return (
+    <ul className="manual-list">
+      {manual.map((m) => (
+        <li key={m.id} className="card manual-card">
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <span className="kicker">{m.kind}, added by you</span>
+            <h2 style={{ fontSize: '1.0625rem' }}>{m.title}</h2>
+            <p className="meta" style={{ fontSize: '0.875rem' }}>
+              {prettyDate(dayById(m.day).date)}
+              {m.time && `, ${m.time}`}
+              {m.room && ` · ${m.room}`}
+            </p>
+          </div>
+          <button
+            className="icon-btn"
+            aria-label={`Remove ${m.title}`}
+            onClick={() => setState((s) => ({ ...s, contribs: { ...s.contribs, manual: s.contribs.manual.filter((x) => x.id !== m.id) } }))}
+          >
+            <Trash2 size={18} aria-hidden="true" />
+          </button>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function AddSheet({ onClose }: { onClose: () => void }) {
+  const [m, setM] = useState<Omit<ManualContrib, 'id'>>({ kind: 'Paper', title: '', day: 'mon', time: '', room: '' })
+  const [error, setError] = useState('')
+  const save = (e: FormEvent) => {
+    e.preventDefault()
+    if (!m.title.trim()) return setError('Add a title.')
+    setState((s) => ({ ...s, contribs: { ...s.contribs, none: false, manual: [...s.contribs.manual, { ...m, title: m.title.trim().slice(0, 140), id: `c${Date.now().toString(36)}` }] } }))
+    onClose()
+  }
+  return (
+    <Sheet title="Add a contribution" onClose={onClose}>
+      <form className="add-form" onSubmit={save} noValidate>
+        <fieldset className="setup-q">
+          <legend>What kind?</legend>
+          <div className="chips setup-chips">
+            {KINDS.map((k) => (
+              <button type="button" key={k} className="filter" aria-pressed={m.kind === k} onClick={() => setM({ ...m, kind: k })}>
+                {k}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+        <div className="field">
+          <label htmlFor="c-title">Title</label>
+          <input id="c-title" className="input" value={m.title} onChange={(e) => setM({ ...m, title: e.target.value })} />
+        </div>
+        <div className="field-row">
+          <div className="field">
+            <label htmlFor="c-day">Day</label>
+            <select id="c-day" className="input" value={m.day} onChange={(e) => setM({ ...m, day: e.target.value })}>
+              {days.map((d, i) => (
+                <option key={d.id} value={d.id}>
+                  Day {i + 1}, {d.short} {Number(d.date.slice(8))}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="field">
+            <label htmlFor="c-time">
+              Time <span className="meta">(optional)</span>
+            </label>
+            <input id="c-time" className="input" type="time" value={m.time} onChange={(e) => setM({ ...m, time: e.target.value })} />
+          </div>
+        </div>
+        <div className="field">
+          <label htmlFor="c-room">
+            Room <span className="meta">(optional)</span>
+          </label>
+          <input id="c-room" className="input" value={m.room} onChange={(e) => setM({ ...m, room: e.target.value })} placeholder="Hall A, Room 306…" />
+        </div>
+        {error && (
+          <p className="warning" role="alert">
+            {error}
+          </p>
+        )}
+        <button className="btn btn-dark btn-block" type="submit">
+          Add
+        </button>
+      </form>
+    </Sheet>
   )
 }
