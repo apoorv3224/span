@@ -1,4 +1,4 @@
-import { RotateCcw, UserRound, ArrowRight, Coffee, Sparkles, Utensils, ChevronRight } from 'lucide-react'
+import { RotateCcw, UserRound, UsersRound, ScanLine, QrCode, ArrowRight, Coffee, Sparkles, Utensils, ChevronRight } from 'lucide-react'
 import { days, isSmall, lunch, sessions, type Session, type Day } from '../lib/data'
 import { dayById, firstChoice, planDay } from '../lib/planner'
 import { usePage } from '../lib/router'
@@ -46,6 +46,7 @@ export default function Home() {
         </span>
       </header>
 
+      {now.phase !== 'before' && <ScanHero />}
       {now.phase === 'during' && <BadgeAlert />}
 
       {now.phase === 'before' && <BeforeChi />}
@@ -59,6 +60,27 @@ export default function Home() {
       <ResetDemo />
       <p className="footnote">Demo data. The CHI 2027 programme is not out yet.</p>
     </main>
+  )
+}
+
+function ScanHero() {
+  return (
+    <section className="scan-hero dark" aria-labelledby="scan-title">
+      <h2 id="scan-title" className="scan-title">
+        <span className="scan-icon" aria-hidden="true">
+          <UsersRound size={20} />
+        </span>
+        Scan to network
+      </h2>
+      <nav className="scanner-switch home-switch" aria-label="Scan to network">
+        <a href="#/scan/camera" className="on">
+          <ScanLine size={18} aria-hidden="true" /> Scan
+        </a>
+        <a href="#/scan/code">
+          <QrCode size={18} aria-hidden="true" /> My code
+        </a>
+      </nav>
+    </section>
   )
 }
 

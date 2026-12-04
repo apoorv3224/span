@@ -754,7 +754,6 @@ button.tile { border: 0; cursor: pointer; }
 .photo-pick .photo-badge { width: 40px; height: 40px; right: 2px; bottom: 2px; }
 .photo-text { align-items: center; }
 .reset-btn { margin-top: var(--s4); }
-.nav ul { grid-template-columns: repeat(5, 1fr); }
 
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.125rem; letter-spacing: -0.02em; margin-bottom: calc(-1 * var(--s2)); }
 .brand-mark { width: 22px; height: 22px; border-radius: 7px; background: linear-gradient(135deg, var(--chi-yellow) 0 50%, var(--ink) 50% 100%); }
