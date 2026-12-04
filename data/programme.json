@@ -522,7 +522,7 @@
      "abstract": "We look at scrollytelling in the newsroom. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking walking in VR without feeling sick",
+     "title": "Rethinking avatars that look like you",
      "time": "12:02",
      "presenters": [
       {
@@ -535,7 +535,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at walking in VR without feeling sick. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at avatars that look like you. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -593,7 +593,7 @@
      "abstract": "We look at accessible video games for low vision players. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Understanding accessible video games for low vision players",
+     "title": "Understanding smart canes in busy stations",
      "time": "11:48",
      "presenters": [
       {
@@ -606,10 +606,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at accessible video games for low vision players. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at smart canes in busy stations. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Supporting screen reader shortcuts for code editors",
+     "title": "Supporting audio descriptions of charts",
      "time": "12:02",
      "presenters": [
       {
@@ -618,10 +618,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at screen reader shortcuts for code editors. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at audio descriptions of charts. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Building smart canes in busy stations",
+     "title": "Building captions people can trust in meetings",
      "time": "12:16",
      "presenters": [
       {
@@ -634,10 +634,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at smart canes in busy stations. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at captions people can trust in meetings. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Understanding smart canes in busy stations",
+     "title": "Understanding tactile graphics made on demand",
      "time": "12:30",
      "presenters": [
       {
@@ -646,7 +646,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at smart canes in busy stations. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at tactile graphics made on demand. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -870,7 +870,7 @@
    "day": "mon",
    "block": "s3",
    "title": "Personal fabrication",
-   "type": "Papers",
+   "type": "Interactive demos",
    "topics": [
     "fab"
    ],
@@ -884,7 +884,7 @@
     "name": "Elena Herrera",
     "email": "elena.herrera@example.org"
    },
-   "summary": "6 short talks on fabrication and making. Good if you want fresh ideas you can use in your own work.",
+   "summary": "6 hands-on demos on fabrication and making. Good if you want fresh ideas you can use in your own work.",
    "talks": [
     {
      "title": "Supporting printing your own phone grip",
@@ -899,7 +899,7 @@
      "abstract": "We look at printing your own phone grip. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Studying printing your own phone grip",
+     "title": "Studying knitted touch sensors",
      "time": "14:34",
      "presenters": [
       {
@@ -908,7 +908,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at printing your own phone grip. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at knitted touch sensors. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Understanding furniture that changes shape",
@@ -939,7 +939,7 @@
      "abstract": "We look at weaving with conductive thread. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Understanding printing your own phone grip",
+     "title": "Understanding undefined",
      "time": "15:16",
      "presenters": [
       {
@@ -948,10 +948,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at printing your own phone grip. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at undefined. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking knitted touch sensors",
+     "title": "Rethinking undefined",
      "time": "15:30",
      "presenters": [
       {
@@ -960,7 +960,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at knitted touch sensors. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at undefined. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -1039,7 +1039,7 @@
      "abstract": "We look at error bars people read correctly. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Studying pair programming with an assistant",
+     "title": "Studying measuring helpfulness with real users",
      "time": "15:16",
      "presenters": [
       {
@@ -1048,7 +1048,7 @@
       }
      ],
      "video": true,
-     "abstract": "We look at pair programming with an assistant. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at measuring helpfulness with real users. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -1118,7 +1118,7 @@
      "abstract": "We look at smart canes in busy stations. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Designing smart canes in busy stations",
+     "title": "Designing accessible video games for low vision players",
      "time": "15:02",
      "presenters": [
       {
@@ -1127,7 +1127,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at smart canes in busy stations. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at accessible video games for low vision players. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -1219,7 +1219,7 @@
      "abstract": "We look at AR signs in train stations. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Evaluating parents and kids coding together",
+     "title": "Evaluating teachers grading with AI help",
      "time": "17:03",
      "presenters": [
       {
@@ -1228,10 +1228,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at parents and kids coding together. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at teachers grading with AI help. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Evaluating walking in VR without feeling sick",
+     "title": "Evaluating avatars that look like you",
      "time": "17:17",
      "presenters": [
       {
@@ -1240,7 +1240,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at walking in VR without feeling sick. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at avatars that look like you. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -1349,7 +1349,7 @@
      "abstract": "We look at charts that admit what they do not know. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Evaluating charts that admit what they do not know",
+     "title": "Evaluating dashboards for city budgets",
      "time": "17:17",
      "presenters": [
       {
@@ -1362,7 +1362,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at charts that admit what they do not know. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at dashboards for city budgets. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Understanding error bars people read correctly",
@@ -1465,7 +1465,7 @@
      "abstract": "We look at AI feedback on design sketches. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Building blocking tools for harassment",
+     "title": "Building teens and location sharing",
      "time": "17:31",
      "presenters": [
       {
@@ -1474,10 +1474,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at blocking tools for harassment. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at teens and location sharing. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking measuring helpfulness with real users",
+     "title": "Rethinking pair programming with an assistant",
      "time": "17:45",
      "presenters": [
       {
@@ -1486,7 +1486,7 @@
       }
      ],
      "video": true,
-     "abstract": "We look at measuring helpfulness with real users. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at pair programming with an assistant. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -1560,7 +1560,7 @@
      "abstract": "We look at designing with bees and trees. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Evaluating designing with bees and trees",
+     "title": "Evaluating repair cafes and phones",
      "time": "17:17",
      "presenters": [
       {
@@ -1573,10 +1573,10 @@
       }
      ],
      "video": true,
-     "abstract": "We look at designing with bees and trees. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at repair cafes and phones. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking repair cafes and phones",
+     "title": "Rethinking undefined",
      "time": "17:31",
      "presenters": [
       {
@@ -1589,7 +1589,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at repair cafes and phones. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at undefined. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -1656,7 +1656,7 @@
      "abstract": "We look at accessible video games for low vision players. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking what streamers want from chat",
+     "title": "Rethinking playful bus stops",
      "time": "09:47",
      "presenters": [
       {
@@ -1669,10 +1669,10 @@
       }
      ],
      "video": true,
-     "abstract": "We look at what streamers want from chat. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at playful bus stops. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Exploring accessible video games for low vision players",
+     "title": "Exploring smart canes in busy stations",
      "time": "10:01",
      "presenters": [
       {
@@ -1681,10 +1681,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at accessible video games for low vision players. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at smart canes in busy stations. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Designing playful bus stops",
+     "title": "Designing players who build their own levels",
      "time": "10:15",
      "presenters": [
       {
@@ -1697,7 +1697,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at playful bus stops. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at players who build their own levels. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -1747,7 +1747,7 @@
      "abstract": "We look at neighbours planning a park. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Studying moderators of large forums",
+     "title": "Studying community notes and corrections",
      "time": "09:33",
      "presenters": [
       {
@@ -1760,10 +1760,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at moderators of large forums. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at community notes and corrections. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Supporting moderators of large forums",
+     "title": "Supporting small creators and burnout",
      "time": "09:47",
      "presenters": [
       {
@@ -1772,10 +1772,10 @@
       }
      ],
      "video": true,
-     "abstract": "We look at moderators of large forums. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at small creators and burnout. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Studying small creators and burnout",
+     "title": "Studying hybrid meetings that feel fair",
      "time": "10:01",
      "presenters": [
       {
@@ -1788,10 +1788,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at small creators and burnout. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at hybrid meetings that feel fair. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Building hybrid meetings that feel fair",
+     "title": "Building migrants keeping in touch with home",
      "time": "10:15",
      "presenters": [
       {
@@ -1800,7 +1800,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at hybrid meetings that feel fair. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at migrants keeping in touch with home. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -1809,7 +1809,7 @@
    "day": "tue",
    "block": "s1",
    "title": "Personal data dashboards",
-   "type": "Papers",
+   "type": "Journals",
    "topics": [
     "viz",
     "sustain"
@@ -1824,7 +1824,7 @@
     "name": "Noah Berg",
     "email": "noah.berg@example.org"
    },
-   "summary": "6 short talks on visualization and sustainability. Good if you want fresh ideas you can use in your own work.",
+   "summary": "6 journal paper talks on visualization and sustainability. Good if you want fresh ideas you can use in your own work.",
    "talks": [
     {
      "title": "Building step counts that motivate",
@@ -1851,7 +1851,7 @@
      "abstract": "We look at farmers and weather apps. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Understanding error bars people read correctly",
+     "title": "Understanding scrollytelling in the newsroom",
      "time": "09:33",
      "presenters": [
       {
@@ -1864,7 +1864,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at error bars people read correctly. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at scrollytelling in the newsroom. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Studying home energy feedback",
@@ -1883,7 +1883,7 @@
      "abstract": "We look at home energy feedback. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Understanding scrollytelling in the newsroom",
+     "title": "Understanding dashboards for city budgets",
      "time": "10:01",
      "presenters": [
       {
@@ -1896,10 +1896,10 @@
       }
      ],
      "video": true,
-     "abstract": "We look at scrollytelling in the newsroom. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at dashboards for city budgets. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Studying farmers and weather apps",
+     "title": "Studying designing with bees and trees",
      "time": "10:15",
      "presenters": [
       {
@@ -1912,7 +1912,7 @@
       }
      ],
      "video": true,
-     "abstract": "We look at farmers and weather apps. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at designing with bees and trees. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -1983,7 +1983,7 @@
      "abstract": "We look at AI help in family group chats. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Supporting design fiction about cities",
+     "title": "Supporting testing AI features before launch",
      "time": "09:47",
      "presenters": [
       {
@@ -1996,10 +1996,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at design fiction about cities. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at testing AI features before launch. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Exploring browser agents that book travel",
+     "title": "Exploring showing why a model said no",
      "time": "10:01",
      "presenters": [
       {
@@ -2008,7 +2008,7 @@
       }
      ],
      "video": true,
-     "abstract": "We look at browser agents that book travel. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at showing why a model said no. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -2079,7 +2079,7 @@
      "abstract": "We look at AR signs in train stations. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking home energy feedback",
+     "title": "Rethinking repair cafes and phones",
      "time": "09:47",
      "presenters": [
       {
@@ -2092,10 +2092,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at home energy feedback. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at repair cafes and phones. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Exploring AR signs in train stations",
+     "title": "Exploring walking in VR without feeling sick",
      "time": "10:01",
      "presenters": [
       {
@@ -2108,10 +2108,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at AR signs in train stations. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at walking in VR without feeling sick. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Studying repair cafes and phones",
+     "title": "Studying farmers and weather apps",
      "time": "10:15",
      "presenters": [
       {
@@ -2120,7 +2120,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at repair cafes and phones. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at farmers and weather apps. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -2191,7 +2191,7 @@
      "abstract": "We look at speaking practice with a tutor bot. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Understanding sign language avatars",
+     "title": "Understanding tactile graphics made on demand",
      "time": "12:02",
      "presenters": [
       {
@@ -2200,10 +2200,10 @@
       }
      ],
      "video": true,
-     "abstract": "We look at sign language avatars. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at tactile graphics made on demand. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Exploring museum guides on the phone",
+     "title": "Exploring studio teaching for HCI",
      "time": "12:16",
      "presenters": [
       {
@@ -2216,7 +2216,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at museum guides on the phone. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at studio teaching for HCI. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Studying captions people can trust in meetings",
@@ -2294,7 +2294,7 @@
      "abstract": "We look at players who build their own levels. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Exploring what streamers want from chat",
+     "title": "Exploring playful bus stops",
      "time": "12:02",
      "presenters": [
       {
@@ -2303,10 +2303,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at what streamers want from chat. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at playful bus stops. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Studying playful bus stops",
+     "title": "Studying undefined",
      "time": "12:16",
      "presenters": [
       {
@@ -2315,7 +2315,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at playful bus stops. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at undefined. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -2370,7 +2370,7 @@
      "abstract": "We look at designing with bees and trees. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Understanding blocking tools for harassment",
+     "title": "Understanding passkeys for older adults",
      "time": "11:48",
      "presenters": [
       {
@@ -2383,10 +2383,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at blocking tools for harassment. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at passkeys for older adults. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Studying farmers and weather apps",
+     "title": "Studying repair cafes and phones",
      "time": "12:02",
      "presenters": [
       {
@@ -2399,7 +2399,7 @@
       }
      ],
      "video": true,
-     "abstract": "We look at farmers and weather apps. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at repair cafes and phones. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Understanding consent screens people read",
@@ -2414,7 +2414,7 @@
      "abstract": "We look at consent screens people read. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Building designing with bees and trees",
+     "title": "Building farmers and weather apps",
      "time": "12:30",
      "presenters": [
       {
@@ -2427,7 +2427,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at designing with bees and trees. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at farmers and weather apps. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -2512,7 +2512,7 @@
    "day": "tue",
    "block": "s2",
    "title": "Sleep, stress and rest",
-   "type": "Papers",
+   "type": "Interactive demos",
    "topics": [
     "health"
    ],
@@ -2526,7 +2526,7 @@
     "name": "Wei Karimi",
     "email": "wei.karimi@example.org"
    },
-   "summary": "5 short talks on health and wellbeing. Good if you want fresh ideas you can use in your own work.",
+   "summary": "5 hands-on demos on health and wellbeing. Good if you want fresh ideas you can use in your own work.",
    "talks": [
     {
      "title": "Exploring peer support apps for anxiety",
@@ -2541,7 +2541,7 @@
      "abstract": "We look at peer support apps for anxiety. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Building a calm wind-down routine for sleep",
+     "title": "Building tools for family caregivers",
      "time": "11:34",
      "presenters": [
       {
@@ -2554,10 +2554,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at a calm wind-down routine for sleep. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at tools for family caregivers. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Evaluating tracking pain with a body map",
+     "title": "Evaluating a calm wind-down routine for sleep",
      "time": "11:48",
      "presenters": [
       {
@@ -2570,10 +2570,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at tracking pain with a body map. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at a calm wind-down routine for sleep. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Understanding community health workers and phones",
+     "title": "Understanding smart rings and stress",
      "time": "12:02",
      "presenters": [
       {
@@ -2586,10 +2586,10 @@
       }
      ],
      "video": true,
-     "abstract": "We look at community health workers and phones. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at smart rings and stress. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Designing smart rings and stress",
+     "title": "Designing doctors reviewing AI notes",
      "time": "12:16",
      "presenters": [
       {
@@ -2598,7 +2598,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at smart rings and stress. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at doctors reviewing AI notes. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -2656,7 +2656,7 @@
      "abstract": "We look at what streamers want from chat. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Supporting games for recovery after surgery",
+     "title": "Supporting players who build their own levels",
      "time": "14:48",
      "presenters": [
       {
@@ -2669,10 +2669,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at games for recovery after surgery. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at players who build their own levels. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Exploring what streamers want from chat",
+     "title": "Exploring playful bus stops",
      "time": "15:02",
      "presenters": [
       {
@@ -2681,10 +2681,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at what streamers want from chat. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at playful bus stops. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Supporting games for recovery after surgery",
+     "title": "Supporting undefined",
      "time": "15:16",
      "presenters": [
       {
@@ -2697,10 +2697,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at games for recovery after surgery. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at undefined. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking playful bus stops",
+     "title": "Rethinking undefined",
      "time": "15:30",
      "presenters": [
       {
@@ -2709,7 +2709,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at playful bus stops. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at undefined. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -2779,7 +2779,7 @@
      "abstract": "We look at studio teaching for HCI. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking museum guides on the phone",
+     "title": "Rethinking speaking practice with a tutor bot",
      "time": "15:02",
      "presenters": [
       {
@@ -2788,7 +2788,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at museum guides on the phone. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at speaking practice with a tutor bot. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -2858,7 +2858,7 @@
      "abstract": "We look at browser agents that book travel. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Building when people over-trust chatbots",
+     "title": "Building how writers keep their voice with AI",
      "time": "15:02",
      "presenters": [
       {
@@ -2871,7 +2871,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at when people over-trust chatbots. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at how writers keep their voice with AI. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Supporting AI feedback on design sketches",
@@ -2974,7 +2974,7 @@
      "abstract": "We look at step counts that motivate. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Exploring printing your own phone grip",
+     "title": "Exploring knitted touch sensors",
      "time": "15:02",
      "presenters": [
       {
@@ -2983,7 +2983,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at printing your own phone grip. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at knitted touch sensors. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -3050,7 +3050,7 @@
      "abstract": "We look at repair cafes and phones. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking players who build their own levels",
+     "title": "Rethinking games for recovery after surgery",
      "time": "15:02",
      "presenters": [
       {
@@ -3063,7 +3063,7 @@
       }
      ],
      "video": true,
-     "abstract": "We look at players who build their own levels. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at games for recovery after surgery. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -3127,7 +3127,7 @@
    "day": "wed",
    "block": "s2",
    "title": "Care work and caregivers",
-   "type": "Papers",
+   "type": "Journals",
    "topics": [
     "health",
     "xr"
@@ -3142,7 +3142,7 @@
     "name": "Sofia Dlamini",
     "email": "sofia.dlamini@example.org"
    },
-   "summary": "5 short talks on health and wellbeing and ar, vr and xr. Good if you want fresh ideas you can use in your own work.",
+   "summary": "5 journal paper talks on health and wellbeing and ar, vr and xr. Good if you want fresh ideas you can use in your own work.",
    "talks": [
     {
      "title": "Understanding tools for family caregivers",
@@ -3185,7 +3185,7 @@
      "abstract": "We look at smart rings and stress. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Studying walking in VR without feeling sick",
+     "title": "Studying AR signs in train stations",
      "time": "12:02",
      "presenters": [
       {
@@ -3194,10 +3194,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at walking in VR without feeling sick. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at AR signs in train stations. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Supporting a calm wind-down routine for sleep",
+     "title": "Supporting tracking pain with a body map",
      "time": "12:16",
      "presenters": [
       {
@@ -3210,7 +3210,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at a calm wind-down routine for sleep. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at tracking pain with a body map. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -3333,7 +3333,7 @@
      "abstract": "We look at charts that admit what they do not know. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Supporting AI feedback on design sketches",
+     "title": "Supporting showing why a model said no",
      "time": "12:16",
      "presenters": [
       {
@@ -3342,10 +3342,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at AI feedback on design sketches. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at showing why a model said no. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Designing scrollytelling in the newsroom",
+     "title": "Designing error bars people read correctly",
      "time": "12:30",
      "presenters": [
       {
@@ -3358,7 +3358,7 @@
       }
      ],
      "video": true,
-     "abstract": "We look at scrollytelling in the newsroom. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at error bars people read correctly. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -3441,7 +3441,7 @@
      "abstract": "We look at games for recovery after surgery. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Designing error bars people read correctly",
+     "title": "Designing step counts that motivate",
      "time": "12:16",
      "presenters": [
       {
@@ -3450,10 +3450,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at error bars people read correctly. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at step counts that motivate. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking players who build their own levels",
+     "title": "Rethinking what streamers want from chat",
      "time": "12:30",
      "presenters": [
       {
@@ -3462,7 +3462,7 @@
       }
      ],
      "video": true,
-     "abstract": "We look at players who build their own levels. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at what streamers want from chat. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -3520,7 +3520,7 @@
      "abstract": "We look at sign language avatars. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Exploring smart canes in busy stations",
+     "title": "Exploring accessible video games for low vision players",
      "time": "11:48",
      "presenters": [
       {
@@ -3533,7 +3533,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at smart canes in busy stations. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at accessible video games for low vision players. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Supporting smart canes in busy stations",
@@ -3552,7 +3552,7 @@
      "abstract": "We look at smart canes in busy stations. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking accessible video games for low vision players",
+     "title": "Rethinking captions people can trust in meetings",
      "time": "12:16",
      "presenters": [
       {
@@ -3565,7 +3565,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at accessible video games for low vision players. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at captions people can trust in meetings. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -3589,30 +3589,23 @@
     "name": "Hana Bianchi",
     "email": "hana.bianchi@example.org"
    },
-   "summary": "A panel on design methods and privacy and safety. Good if you want fresh ideas you can use in your own work.",
+   "summary": "5 short talks on accessibility and human-AI interaction. Good if you want fresh ideas you can use in your own work.",
    "talks": [
     {
-     "title": "Panel: Research through design",
-     "time": "14:15",
+     "title": "Studying screen reader shortcuts for code editors",
+     "time": "14:20",
      "presenters": [
       {
-       "name": "Sven Rossi",
-       "org": "Microsoft Research"
-      },
-      {
-       "name": "Nomvula Mensah",
-       "org": "University of Toronto"
-      },
-      {
-       "name": "Wei Bianchi",
-       "org": "Apple"
+       "name": "Lukas Müller",
+       "org": "TU Delft"
       }
      ],
      "video": false,
-     "abstract": "Four people from research and industry discuss research through design and take questions from the room."
+     "abstract": "We look at screen reader shortcuts for code editors. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Talking maps: route previews for blind travellers in busy stations",
+     "time": "14:34",
      "presenters": [
       {
        "name": "Kenji Park",
@@ -3625,6 +3618,54 @@
      ],
      "video": false,
      "abstract": "Busy stations are hard to navigate without sight. We built a talking map that lets blind travellers preview a route at home, then follow it on the day. In a study with 14 people in Seoul, previews cut wrong turns by half."
+    },
+    {
+     "title": "Studying tactile graphics made on demand",
+     "time": "14:48",
+     "presenters": [
+      {
+       "name": "Nomvula Okafor",
+       "org": "University College London"
+      },
+      {
+       "name": "Ifeoma Sato",
+       "org": "University of Nairobi"
+      }
+     ],
+     "video": false,
+     "abstract": "We look at tactile graphics made on demand. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+    },
+    {
+     "title": "Supporting when people over-trust chatbots",
+     "time": "15:02",
+     "presenters": [
+      {
+       "name": "Diego Eze",
+       "org": "Adobe Research"
+      },
+      {
+       "name": "Hana Costa",
+       "org": "University of Melbourne"
+      }
+     ],
+     "video": false,
+     "abstract": "We look at when people over-trust chatbots. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+    },
+    {
+     "title": "Rethinking sign language avatars",
+     "time": "15:16",
+     "presenters": [
+      {
+       "name": "Arjun Iyer",
+       "org": "Seoul National University"
+      },
+      {
+       "name": "Tomás Ndlovu",
+       "org": "KAIST"
+      }
+     ],
+     "video": false,
+     "abstract": "We look at sign language avatars. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ],
    "presenting": true
@@ -3823,7 +3864,7 @@
      "abstract": "We look at museum guides on the phone. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Designing studio teaching for HCI",
+     "title": "Designing parents and kids coding together",
      "time": "14:34",
      "presenters": [
       {
@@ -3832,7 +3873,7 @@
       }
      ],
      "video": true,
-     "abstract": "We look at studio teaching for HCI. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at parents and kids coding together. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Understanding first-year students debugging",
@@ -3851,7 +3892,7 @@
      "abstract": "We look at first-year students debugging. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Evaluating museum guides on the phone",
+     "title": "Evaluating speaking practice with a tutor bot",
      "time": "15:02",
      "presenters": [
       {
@@ -3864,10 +3905,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at museum guides on the phone. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at speaking practice with a tutor bot. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking speaking practice with a tutor bot",
+     "title": "Rethinking studio teaching for HCI",
      "time": "15:16",
      "presenters": [
       {
@@ -3880,7 +3921,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at speaking practice with a tutor bot. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at studio teaching for HCI. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -3958,7 +3999,7 @@
      "abstract": "We look at community notes and corrections. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Building hybrid meetings that feel fair",
+     "title": "Building neighbours planning a park",
      "time": "15:16",
      "presenters": [
       {
@@ -3971,10 +4012,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at hybrid meetings that feel fair. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at neighbours planning a park. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Evaluating neighbours planning a park",
+     "title": "Evaluating hybrid meetings that feel fair",
      "time": "15:30",
      "presenters": [
       {
@@ -3983,7 +4024,7 @@
       }
      ],
      "video": true,
-     "abstract": "We look at neighbours planning a park. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at hybrid meetings that feel fair. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -4054,7 +4095,7 @@
      "abstract": "We look at passkeys for older adults. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Evaluating design fiction about cities",
+     "title": "Evaluating testing AI features before launch",
      "time": "17:17",
      "presenters": [
       {
@@ -4067,7 +4108,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at design fiction about cities. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at testing AI features before launch. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -4138,7 +4179,7 @@
      "abstract": "We look at home energy feedback. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Evaluating tracking pain with a body map",
+     "title": "Evaluating a calm wind-down routine for sleep",
      "time": "17:17",
      "presenters": [
       {
@@ -4151,10 +4192,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at tracking pain with a body map. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at a calm wind-down routine for sleep. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Evaluating repair cafes and phones",
+     "title": "Evaluating farmers and weather apps",
      "time": "17:31",
      "presenters": [
       {
@@ -4167,7 +4208,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at repair cafes and phones. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at farmers and weather apps. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -4254,7 +4295,7 @@
      "abstract": "We look at a calm wind-down routine for sleep. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Exploring walking in VR without feeling sick",
+     "title": "Exploring AR signs in train stations",
      "time": "17:31",
      "presenters": [
       {
@@ -4267,7 +4308,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at walking in VR without feeling sick. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at AR signs in train stations. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -4305,7 +4346,7 @@
      "abstract": "We look at community notes and corrections. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Supporting small creators and burnout",
+     "title": "Supporting hybrid meetings that feel fair",
      "time": "16:49",
      "presenters": [
       {
@@ -4314,10 +4355,10 @@
       }
      ],
      "video": true,
-     "abstract": "We look at small creators and burnout. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at hybrid meetings that feel fair. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Evaluating hybrid meetings that feel fair",
+     "title": "Evaluating neighbours planning a park",
      "time": "17:03",
      "presenters": [
       {
@@ -4326,7 +4367,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at hybrid meetings that feel fair. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at neighbours planning a park. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Understanding moderators of large forums",
@@ -4413,7 +4454,7 @@
      "abstract": "We look at smart canes in busy stations. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Building smart rings and stress",
+     "title": "Building doctors reviewing AI notes",
      "time": "17:17",
      "presenters": [
       {
@@ -4426,10 +4467,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at smart rings and stress. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at doctors reviewing AI notes. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Exploring audio descriptions of charts",
+     "title": "Exploring screen reader shortcuts for code editors",
      "time": "17:31",
      "presenters": [
       {
@@ -4438,7 +4479,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at audio descriptions of charts. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at screen reader shortcuts for code editors. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Supporting period tracking and privacy",
@@ -4524,7 +4565,7 @@
      "abstract": "We look at sign language avatars. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Exploring tactile graphics made on demand",
+     "title": "Exploring audio descriptions of charts",
      "time": "09:47",
      "presenters": [
       {
@@ -4533,7 +4574,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at tactile graphics made on demand. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at audio descriptions of charts. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -4599,7 +4640,7 @@
      "abstract": "We look at how designers work with data scientists. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Studying design fiction about cities",
+     "title": "Studying diaries as a design method",
      "time": "09:47",
      "presenters": [
       {
@@ -4608,7 +4649,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at design fiction about cities. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at diaries as a design method. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -4667,7 +4708,7 @@
      "abstract": "We look at repair cafes and phones. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Supporting hybrid meetings that feel fair",
+     "title": "Supporting small creators and burnout",
      "time": "09:33",
      "presenters": [
       {
@@ -4680,7 +4721,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at hybrid meetings that feel fair. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at small creators and burnout. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Rethinking designing with bees and trees",
@@ -4734,7 +4775,7 @@
      "abstract": "We look at period tracking and privacy. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking smart rings and stress",
+     "title": "Rethinking community health workers and phones",
      "time": "09:19",
      "presenters": [
       {
@@ -4747,10 +4788,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at smart rings and stress. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at community health workers and phones. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Evaluating period tracking and privacy",
+     "title": "Evaluating doctors reviewing AI notes",
      "time": "09:33",
      "presenters": [
       {
@@ -4763,10 +4804,10 @@
       }
      ],
      "video": true,
-     "abstract": "We look at period tracking and privacy. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at doctors reviewing AI notes. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Studying smart rings and stress",
+     "title": "Studying tools for family caregivers",
      "time": "09:47",
      "presenters": [
       {
@@ -4779,10 +4820,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at smart rings and stress. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at tools for family caregivers. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Evaluating a calm wind-down routine for sleep",
+     "title": "Evaluating tracking pain with a body map",
      "time": "10:01",
      "presenters": [
       {
@@ -4795,7 +4836,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at a calm wind-down routine for sleep. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at tracking pain with a body map. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Evaluating peer support apps for anxiety",
@@ -4820,7 +4861,7 @@
    "day": "thu",
    "block": "s1",
    "title": "AR in public space",
-   "type": "Papers",
+   "type": "Journals",
    "topics": [
     "xr",
     "privacy"
@@ -4835,7 +4876,7 @@
     "name": "Tomás Kapoor",
     "email": "tomas.kapoor@example.org"
    },
-   "summary": "5 short talks on ar, vr and xr and privacy and safety. Good if you want fresh ideas you can use in your own work.",
+   "summary": "5 journal paper talks on ar, vr and xr and privacy and safety. Good if you want fresh ideas you can use in your own work.",
    "talks": [
     {
      "title": "Building mixed reality for surgeons",
@@ -4866,7 +4907,7 @@
      "abstract": "We look at consent screens people read. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking mixed reality for surgeons",
+     "title": "Rethinking avatars that look like you",
      "time": "09:33",
      "presenters": [
       {
@@ -4875,10 +4916,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at mixed reality for surgeons. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at avatars that look like you. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Exploring consent screens people read",
+     "title": "Exploring teens and location sharing",
      "time": "09:47",
      "presenters": [
       {
@@ -4887,10 +4928,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at consent screens people read. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at teens and location sharing. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Supporting avatars that look like you",
+     "title": "Supporting walking in VR without feeling sick",
      "time": "10:01",
      "presenters": [
       {
@@ -4903,7 +4944,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at avatars that look like you. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at walking in VR without feeling sick. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -4979,7 +5020,7 @@
      "abstract": "We look at captions people can trust in meetings. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking diaries as a design method",
+     "title": "Rethinking co-design with care home residents",
      "time": "14:48",
      "presenters": [
       {
@@ -4992,10 +5033,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at diaries as a design method. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at co-design with care home residents. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking captions people can trust in meetings",
+     "title": "Rethinking sign language avatars",
      "time": "15:02",
      "presenters": [
       {
@@ -5008,7 +5049,7 @@
       }
      ],
      "video": true,
-     "abstract": "We look at captions people can trust in meetings. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at sign language avatars. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Exploring how designers work with data scientists",
@@ -5027,7 +5068,7 @@
      "abstract": "We look at how designers work with data scientists. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Studying sign language avatars",
+     "title": "Studying tactile graphics made on demand",
      "time": "15:30",
      "presenters": [
       {
@@ -5036,7 +5077,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at sign language avatars. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at tactile graphics made on demand. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -5106,7 +5147,7 @@
      "abstract": "We look at error bars people read correctly. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Building maps of flood risk",
+     "title": "Building step counts that motivate",
      "time": "15:02",
      "presenters": [
       {
@@ -5119,7 +5160,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at maps of flood risk. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at step counts that motivate. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Rethinking charts that admit what they do not know",
@@ -5156,7 +5197,7 @@
    "day": "thu",
    "block": "s3",
    "title": "Coding with AI assistants",
-   "type": "Papers",
+   "type": "Journals",
    "topics": [
     "ai"
    ],
@@ -5170,7 +5211,7 @@
     "name": "Yuki Costa",
     "email": "yuki.costa@example.org"
    },
-   "summary": "5 short talks on human-ai interaction. Good if you want fresh ideas you can use in your own work.",
+   "summary": "5 journal paper talks on human-ai interaction. Good if you want fresh ideas you can use in your own work.",
    "talks": [
     {
      "title": "Evaluating measuring helpfulness with real users",
@@ -5189,7 +5230,7 @@
      "abstract": "We look at measuring helpfulness with real users. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Supporting measuring helpfulness with real users",
+     "title": "Supporting AI help in family group chats",
      "time": "14:34",
      "presenters": [
       {
@@ -5198,7 +5239,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at measuring helpfulness with real users. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at AI help in family group chats. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Evaluating how writers keep their voice with AI",
@@ -5217,7 +5258,7 @@
      "abstract": "We look at how writers keep their voice with AI. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking how writers keep their voice with AI",
+     "title": "Rethinking when people over-trust chatbots",
      "time": "15:02",
      "presenters": [
       {
@@ -5226,10 +5267,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at how writers keep their voice with AI. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at when people over-trust chatbots. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Understanding how writers keep their voice with AI",
+     "title": "Understanding AI feedback on design sketches",
      "time": "15:16",
      "presenters": [
       {
@@ -5242,7 +5283,7 @@
       }
      ],
      "video": true,
-     "abstract": "We look at how writers keep their voice with AI. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at AI feedback on design sketches. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -5284,7 +5325,7 @@
      "abstract": "We look at teachers grading with AI help. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Studying teachers grading with AI help",
+     "title": "Studying parents and kids coding together",
      "time": "14:34",
      "presenters": [
       {
@@ -5297,10 +5338,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at teachers grading with AI help. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at parents and kids coding together. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Designing teachers grading with AI help",
+     "title": "Designing first-year students debugging",
      "time": "14:48",
      "presenters": [
       {
@@ -5313,7 +5354,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at teachers grading with AI help. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at first-year students debugging. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Exploring speaking practice with a tutor bot",
@@ -5332,7 +5373,7 @@
      "abstract": "We look at speaking practice with a tutor bot. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Designing first-year students debugging",
+     "title": "Designing studio teaching for HCI",
      "time": "15:16",
      "presenters": [
       {
@@ -5345,10 +5386,10 @@
       }
      ],
      "video": true,
-     "abstract": "We look at first-year students debugging. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at studio teaching for HCI. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Designing teachers grading with AI help",
+     "title": "Designing museum guides on the phone",
      "time": "15:30",
      "presenters": [
       {
@@ -5361,7 +5402,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at teachers grading with AI help. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at museum guides on the phone. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -5402,8 +5443,8 @@
    "id": "S60",
    "day": "thu",
    "block": "s4",
-   "title": "Avatars and presence",
-   "type": "Papers",
+   "title": "Student Research Competition finals",
+   "type": "Student research competition",
    "topics": [
     "xr"
    ],
@@ -5417,7 +5458,7 @@
     "name": "Elena Iyer",
     "email": "elena.iyer@example.org"
    },
-   "summary": "5 short talks on ar, vr and xr. Good if you want fresh ideas you can use in your own work.",
+   "summary": "Student finalists present their research to judges and the room. Great for PhD students.",
    "talks": [
     {
      "title": "Rethinking feeling textures in VR",
@@ -5436,7 +5477,7 @@
      "abstract": "We look at feeling textures in VR. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Understanding avatars that look like you",
+     "title": "Understanding walking in VR without feeling sick",
      "time": "16:49",
      "presenters": [
       {
@@ -5449,10 +5490,10 @@
       }
      ],
      "video": true,
-     "abstract": "We look at avatars that look like you. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at walking in VR without feeling sick. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Designing feeling textures in VR",
+     "title": "Designing mixed reality for surgeons",
      "time": "17:03",
      "presenters": [
       {
@@ -5461,7 +5502,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at feeling textures in VR. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at mixed reality for surgeons. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Building AR signs in train stations",
@@ -5480,7 +5521,7 @@
      "abstract": "We look at AR signs in train stations. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Understanding feeling textures in VR",
+     "title": "Understanding avatars that look like you",
      "time": "17:31",
      "presenters": [
       {
@@ -5493,7 +5534,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at feeling textures in VR. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at avatars that look like you. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -5545,7 +5586,7 @@
    "day": "thu",
    "block": "s4",
    "title": "Children and families",
-   "type": "Papers",
+   "type": "Interactive demos",
    "topics": [
     "learn",
     "viz"
@@ -5560,7 +5601,7 @@
     "name": "Sofia Berg",
     "email": "sofia.berg@example.org"
    },
-   "summary": "5 short talks on learning and education and visualization. Good if you want fresh ideas you can use in your own work.",
+   "summary": "5 hands-on demos on learning and education and visualization. Good if you want fresh ideas you can use in your own work.",
    "talks": [
     {
      "title": "Supporting speaking practice with a tutor bot",
@@ -5637,7 +5678,7 @@
    "day": "thu",
    "block": "s4",
    "title": "Designing for more than humans",
-   "type": "Papers",
+   "type": "Journals",
    "topics": [
     "sustain",
     "access"
@@ -5652,7 +5693,7 @@
     "name": "Ji-woo Mensah",
     "email": "jiwoo.mensah@example.org"
    },
-   "summary": "4 short talks on sustainability and accessibility. Good if you want fresh ideas you can use in your own work.",
+   "summary": "4 journal paper talks on sustainability and accessibility. Good if you want fresh ideas you can use in your own work.",
    "talks": [
     {
      "title": "Exploring designing with bees and trees",
@@ -5683,7 +5724,7 @@
      "abstract": "We look at tactile graphics made on demand. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Designing designing with bees and trees",
+     "title": "Designing farmers and weather apps",
      "time": "17:03",
      "presenters": [
       {
@@ -5692,7 +5733,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at designing with bees and trees. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at farmers and weather apps. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Supporting captions people can trust in meetings",
@@ -5779,7 +5820,7 @@
      "abstract": "We look at charts that admit what they do not know. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Supporting testing AI features before launch",
+     "title": "Supporting design fiction about cities",
      "time": "17:17",
      "presenters": [
       {
@@ -5788,7 +5829,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at testing AI features before launch. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at design fiction about cities. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Designing maps of flood risk",
@@ -5855,7 +5896,7 @@
      "abstract": "We look at a talking map for blind travellers. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Designing what streamers want from chat",
+     "title": "Designing playful bus stops",
      "time": "09:33",
      "presenters": [
       {
@@ -5864,10 +5905,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at what streamers want from chat. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at playful bus stops. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Understanding audio descriptions of charts",
+     "title": "Understanding screen reader shortcuts for code editors",
      "time": "09:47",
      "presenters": [
       {
@@ -5876,10 +5917,10 @@
       }
      ],
      "video": true,
-     "abstract": "We look at audio descriptions of charts. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at screen reader shortcuts for code editors. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking what streamers want from chat",
+     "title": "Rethinking players who build their own levels",
      "time": "10:01",
      "presenters": [
       {
@@ -5892,10 +5933,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at what streamers want from chat. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at players who build their own levels. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking captions people can trust in meetings",
+     "title": "Rethinking smart canes in busy stations",
      "time": "10:15",
      "presenters": [
       {
@@ -5904,7 +5945,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at captions people can trust in meetings. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at smart canes in busy stations. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -5985,7 +6026,7 @@
      "abstract": "We look at repair cafes and phones. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Supporting farmers and weather apps",
+     "title": "Supporting designing with bees and trees",
      "time": "09:19",
      "presenters": [
       {
@@ -5998,10 +6039,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at farmers and weather apps. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at designing with bees and trees. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking repair cafes and phones",
+     "title": "Rethinking home energy feedback",
      "time": "09:33",
      "presenters": [
       {
@@ -6014,10 +6055,10 @@
       }
      ],
      "video": true,
-     "abstract": "We look at repair cafes and phones. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at home energy feedback. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking home energy feedback",
+     "title": "Rethinking farmers and weather apps",
      "time": "09:47",
      "presenters": [
       {
@@ -6026,10 +6067,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at home energy feedback. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at farmers and weather apps. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Exploring designing with bees and trees",
+     "title": "Exploring undefined",
      "time": "10:01",
      "presenters": [
       {
@@ -6042,10 +6083,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at designing with bees and trees. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at undefined. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Building designing with bees and trees",
+     "title": "Building undefined",
      "time": "10:15",
      "presenters": [
       {
@@ -6058,7 +6099,7 @@
       }
      ],
      "video": true,
-     "abstract": "We look at designing with bees and trees. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at undefined. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -6200,7 +6241,7 @@
      "abstract": "We look at furniture that changes shape. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking testing AI features before launch",
+     "title": "Rethinking how designers work with data scientists",
      "time": "11:48",
      "presenters": [
       {
@@ -6209,7 +6250,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at testing AI features before launch. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at how designers work with data scientists. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Rethinking weaving with conductive thread",
@@ -6228,7 +6269,7 @@
      "abstract": "We look at weaving with conductive thread. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Supporting design fiction about cities",
+     "title": "Supporting co-design with care home residents",
      "time": "12:16",
      "presenters": [
       {
@@ -6237,7 +6278,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at design fiction about cities. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at co-design with care home residents. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -6275,7 +6316,7 @@
      "abstract": "We look at tools for family caregivers. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Evaluating tools for family caregivers",
+     "title": "Evaluating a calm wind-down routine for sleep",
      "time": "11:34",
      "presenters": [
       {
@@ -6284,7 +6325,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at tools for family caregivers. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at a calm wind-down routine for sleep. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Supporting doctors reviewing AI notes",
@@ -6311,7 +6352,7 @@
      "abstract": "We look at peer support apps for anxiety. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Studying doctors reviewing AI notes",
+     "title": "Studying period tracking and privacy",
      "time": "12:16",
      "presenters": [
       {
@@ -6324,7 +6365,7 @@
       }
      ],
      "video": true,
-     "abstract": "We look at doctors reviewing AI notes. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at period tracking and privacy. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Studying tracking pain with a body map",
@@ -6442,7 +6483,7 @@
      "abstract": "We look at walking in VR without feeling sick. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Evaluating maps of flood risk",
+     "title": "Evaluating step counts that motivate",
      "time": "11:48",
      "presenters": [
       {
@@ -6455,10 +6496,10 @@
       }
      ],
      "video": false,
-     "abstract": "We look at maps of flood risk. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at step counts that motivate. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Studying avatars that look like you",
+     "title": "Studying mixed reality for surgeons",
      "time": "12:02",
      "presenters": [
       {
@@ -6467,7 +6508,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at avatars that look like you. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at mixed reality for surgeons. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -6476,7 +6517,7 @@
    "day": "fri",
    "block": "s2",
    "title": "AI for creative work",
-   "type": "Papers",
+   "type": "Interactive demos",
    "topics": [
     "ai"
    ],
@@ -6490,7 +6531,7 @@
     "name": "Ji-woo Chen",
     "email": "jiwoo.chen@example.org"
    },
-   "summary": "6 short talks on human-ai interaction. Good if you want fresh ideas you can use in your own work.",
+   "summary": "6 hands-on demos on human-ai interaction. Good if you want fresh ideas you can use in your own work.",
    "talks": [
     {
      "title": "Understanding browser agents that book travel",
@@ -6553,7 +6594,7 @@
      "abstract": "We look at AI feedback on design sketches. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Supporting measuring helpfulness with real users",
+     "title": "Supporting AI help in family group chats",
      "time": "12:16",
      "presenters": [
       {
@@ -6566,7 +6607,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at measuring helpfulness with real users. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at AI help in family group chats. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Studying pair programming with an assistant",
@@ -6591,7 +6632,7 @@
    "day": "fri",
    "block": "s3",
    "title": "Design practice in industry",
-   "type": "Papers",
+   "type": "Interactive demos",
    "topics": [
     "design"
    ],
@@ -6605,7 +6646,7 @@
     "name": "Nomvula Zhang",
     "email": "nomvula.zhang@example.org"
    },
-   "summary": "5 short talks on design methods. Good if you want fresh ideas you can use in your own work.",
+   "summary": "5 hands-on demos on design methods. Good if you want fresh ideas you can use in your own work.",
    "talks": [
     {
      "title": "Supporting design fiction about cities",
@@ -6636,7 +6677,7 @@
      "abstract": "We look at testing AI features before launch. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking design fiction about cities",
+     "title": "Rethinking co-design with care home residents",
      "time": "14:48",
      "presenters": [
       {
@@ -6649,7 +6690,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at design fiction about cities. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at co-design with care home residents. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Evaluating how designers work with data scientists",
@@ -6664,7 +6705,7 @@
      "abstract": "We look at how designers work with data scientists. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Exploring testing AI features before launch",
+     "title": "Exploring diaries as a design method",
      "time": "15:16",
      "presenters": [
       {
@@ -6673,7 +6714,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at testing AI features before launch. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at diaries as a design method. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -6740,7 +6781,7 @@
      "abstract": "We look at designing with bees and trees. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Exploring printing your own phone grip",
+     "title": "Exploring knitted touch sensors",
      "time": "15:02",
      "presenters": [
       {
@@ -6749,7 +6790,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at printing your own phone grip. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at knitted touch sensors. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -6875,7 +6916,7 @@
      "abstract": "We look at games for recovery after surgery. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Supporting games for recovery after surgery",
+     "title": "Supporting players who build their own levels",
      "time": "14:34",
      "presenters": [
       {
@@ -6884,7 +6925,7 @@
       }
      ],
      "video": true,
-     "abstract": "We look at games for recovery after surgery. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at players who build their own levels. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
      "title": "Designing playful bus stops",
@@ -6899,7 +6940,7 @@
      "abstract": "We look at playful bus stops. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     },
     {
-     "title": "Rethinking playful bus stops",
+     "title": "Rethinking what streamers want from chat",
      "time": "15:02",
      "presenters": [
       {
@@ -6912,7 +6953,7 @@
       }
      ],
      "video": false,
-     "abstract": "We look at playful bus stops. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
+     "abstract": "We look at what streamers want from chat. Through interviews, a field study and a working prototype, we show what helps people most and where current tools fall short. We end with practical advice for designers and researchers."
     }
    ]
   },
@@ -7055,7 +7096,7 @@
    "day": "tue",
    "block": "e1",
    "title": "Poster reception",
-   "type": "Reception",
+   "type": "Posters",
    "topics": [],
    "newcomer": false,
    "bigMoment": true,
@@ -7088,6 +7129,159 @@
     "email": "local@example.org"
    },
    "summary": "The big night out. Shuttles leave from Hall A every 10 minutes.",
+   "talks": []
+  },
+  {
+   "id": "S88",
+   "day": "tue",
+   "block": "l1",
+   "title": "Accessibility researchers meet-up",
+   "type": "Meet-up",
+   "topics": [
+    "access"
+   ],
+   "newcomer": false,
+   "bigMoment": false,
+   "meetup": true,
+   "room": "Room 316",
+   "level": "Level 3",
+   "seats": 70,
+   "walkMin": 5,
+   "chair": {
+    "name": "Meet-up hosts",
+    "email": "meetups@example.org"
+   },
+   "summary": "An easy, informal lunch with people who share your interests. Bring your lunch box.",
+   "talks": []
+  },
+  {
+   "id": "S89",
+   "day": "tue",
+   "block": "l1",
+   "title": "Korean HCI community lunch",
+   "type": "Meet-up",
+   "topics": [],
+   "newcomer": false,
+   "bigMoment": false,
+   "meetup": true,
+   "room": "Room 317",
+   "level": "Level 3",
+   "seats": 70,
+   "walkMin": 5,
+   "chair": {
+    "name": "Meet-up hosts",
+    "email": "meetups@example.org"
+   },
+   "summary": "An easy, informal lunch with people who share your interests. Bring your lunch box.",
+   "talks": []
+  },
+  {
+   "id": "S90",
+   "day": "wed",
+   "block": "l1",
+   "title": "Queer in HCI lunch",
+   "type": "Meet-up",
+   "topics": [],
+   "newcomer": false,
+   "bigMoment": false,
+   "meetup": true,
+   "room": "Room 320",
+   "level": "Level 3",
+   "seats": 70,
+   "walkMin": 5,
+   "chair": {
+    "name": "Meet-up hosts",
+    "email": "meetups@example.org"
+   },
+   "summary": "An easy, informal lunch with people who share your interests. Bring your lunch box.",
+   "talks": []
+  },
+  {
+   "id": "S91",
+   "day": "wed",
+   "block": "l1",
+   "title": "AI and creativity meet-up",
+   "type": "Meet-up",
+   "topics": [
+    "ai"
+   ],
+   "newcomer": false,
+   "bigMoment": false,
+   "meetup": true,
+   "room": "Room 321",
+   "level": "Level 3",
+   "seats": 70,
+   "walkMin": 5,
+   "chair": {
+    "name": "Meet-up hosts",
+    "email": "meetups@example.org"
+   },
+   "summary": "An easy, informal lunch with people who share your interests. Bring your lunch box.",
+   "talks": []
+  },
+  {
+   "id": "S92",
+   "day": "thu",
+   "block": "l1",
+   "title": "Health and care researchers meet-up",
+   "type": "Meet-up",
+   "topics": [
+    "health"
+   ],
+   "newcomer": false,
+   "bigMoment": false,
+   "meetup": true,
+   "room": "Room 316",
+   "level": "Level 3",
+   "seats": 70,
+   "walkMin": 5,
+   "chair": {
+    "name": "Meet-up hosts",
+    "email": "meetups@example.org"
+   },
+   "summary": "An easy, informal lunch with people who share your interests. Bring your lunch box.",
+   "talks": []
+  },
+  {
+   "id": "S93",
+   "day": "thu",
+   "block": "l1",
+   "title": "HCI across Africa meet-up",
+   "type": "Meet-up",
+   "topics": [],
+   "newcomer": false,
+   "bigMoment": false,
+   "meetup": true,
+   "room": "Room 317",
+   "level": "Level 3",
+   "seats": 70,
+   "walkMin": 5,
+   "chair": {
+    "name": "Meet-up hosts",
+    "email": "meetups@example.org"
+   },
+   "summary": "An easy, informal lunch with people who share your interests. Bring your lunch box.",
+   "talks": []
+  },
+  {
+   "id": "S94",
+   "day": "fri",
+   "block": "l1",
+   "title": "Parents at CHI lunch",
+   "type": "Meet-up",
+   "topics": [],
+   "newcomer": false,
+   "bigMoment": false,
+   "meetup": true,
+   "room": "Room 320",
+   "level": "Level 3",
+   "seats": 70,
+   "walkMin": 5,
+   "chair": {
+    "name": "Meet-up hosts",
+    "email": "meetups@example.org"
+   },
+   "summary": "An easy, informal lunch with people who share your interests. Bring your lunch box.",
    "talks": []
   }
  ]

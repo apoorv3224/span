@@ -1,13 +1,16 @@
-import { ArrowRight, Check, Clock, Coffee, ScanLine, QrCode, Sparkles, Train, Utensils, ChevronRight } from 'lucide-react'
+import { ArrowRight, Clock, Coffee, ScanLine, QrCode, Sparkles, Utensils, ChevronRight } from 'lucide-react'
 import { days, isSmall, lunch, sessions, type Session, type Day } from '../lib/data'
 import { dayById, firstChoice, planDay } from '../lib/planner'
 import { usePage } from '../lib/router'
-import { setState, useStore } from '../lib/store'
+import { useStore } from '../lib/store'
 import { greeting, inLabel, prettyDate, resolveNow, type Now } from '../lib/time'
 import { DemoClock } from '../components/DemoClock'
+import BeforeChi from './HomeBefore'
 import { Avatar, BigTag, NewcomerTag, SmallRoomWarning, Tags, VenueChips } from '../components/ui'
 
 const blockOf = (s: Session) => dayById(s.day).blocks.find((b) => b.id === s.block)!
+
+export const blockOfSession = blockOf
 
 export default function Home() {
   usePage('Home')
@@ -18,17 +21,20 @@ export default function Home() {
 
   return (
     <main id="main" className="page">
-      <header className="topbar">
-        <div className="hello">
+      <header className="home-head">
+        <div className="topbar">
+          <a className="me-btn" href="#/me" aria-label={`My profile, ${card.name}`}>
+            <Avatar name={card.name} />
+          </a>
           <DemoClock now={now} />
-          <h1 tabIndex={-1}>
-            {greeting(now.minutes)}, {firstName}
-          </h1>
         </div>
+        <h1 tabIndex={-1}>
+          {now.phase === 'before' ? `Hello ${firstName}` : `${greeting(now.minutes)}, ${firstName}`}
+        </h1>
       </header>
 
       <ScanHero />
-      <BadgeAlert />
+      {now.phase === 'during' && <BadgeAlert />}
 
       {now.phase === 'before' && <BeforeChi />}
       {now.phase === 'during' && <DuringChi now={now} />}
@@ -81,102 +87,6 @@ function BadgeAlert() {
       <p>3 people scanned your badge. Save them?</p>
       <ChevronRight size={20} aria-hidden="true" />
     </a>
-  )
-}
-
-/* ---------------- The day before CHI ---------------- */
-
-const CHECKLIST = [
-  { id: 'id', label: 'Photo ID or passport' },
-  { id: 'qr', label: 'Registration QR on your phone' },
-  { id: 'badge', label: 'Collect your badge early, from 07:30' },
-  { id: 'power', label: 'Charger and power bank' },
-  { id: 'jacket', label: 'A light jacket (rooms run cold)' },
-]
-
-function BeforeChi() {
-  const done = useStore((s) => s.checklist)
-  const count = CHECKLIST.filter((c) => done.includes(c.id)).length
-  const toggle = (id: string) =>
-    setState((s) => ({ ...s, checklist: s.checklist.includes(id) ? s.checklist.filter((x) => x !== id) : [...s.checklist, id] }))
-  const newcomer = sessions
-    .filter((s) => s.newcomer)
-    .sort((a, b) => days.findIndex((d) => d.id === a.day) - days.findIndex((d) => d.id === b.day) || blockOf(a).start.localeCompare(blockOf(b).start))
-
-  return (
-    <>
-      <section className="card" aria-labelledby="pack-title">
-        <div className="card-head">
-          <h2 id="pack-title">Ready for tomorrow?</h2>
-          <span className="meta" aria-live="polite">
-            {count} of {CHECKLIST.length}
-          </span>
-        </div>
-        <div className="progress" aria-hidden="true">
-          <i style={{ width: `${(count / CHECKLIST.length) * 100}%` }} />
-        </div>
-        <ul className="check-list">
-          {CHECKLIST.map((c) => {
-            const on = done.includes(c.id)
-            return (
-              <li key={c.id}>
-                <button className="check" aria-pressed={on} onClick={() => toggle(c.id)}>
-                  <span className="box" aria-hidden="true">
-                    {on && <Check size={16} strokeWidth={3} />}
-                  </span>
-                  <span className="label">{c.label}</span>
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-      </section>
-
-      <section className="card" aria-labelledby="getthere-title">
-        <div className="card-head">
-          <h2 id="getthere-title">Getting there tomorrow</h2>
-          <Train size={22} aria-hidden="true" color="var(--ink-3)" />
-        </div>
-        <p>
-          <strong>David L. Lawrence Convention Center</strong>
-          <br />
-          <span className="meta">1000 Fort Duquesne Blvd, Pittsburgh</span>
-        </p>
-        <div className="meta-row">
-          <span>
-            <Clock size={16} aria-hidden="true" /> Badges from 07:30, Hall A
-          </span>
-          <span>Keynote 09:00</span>
-        </div>
-        <p className="meta">From downtown hotels it&rsquo;s about a 10 minute walk. From the airport, take the 28X bus (about 45 min).</p>
-      </section>
-
-      <section className="section" aria-labelledby="newweek-title">
-        <div className="section-head">
-          <h2 id="newweek-title">For newcomers this week</h2>
-          <NewcomerTag />
-        </div>
-        <div className="card">
-        <ul className="hl-list">
-          {newcomer.map((s) => {
-            const b = blockOf(s)
-            return (
-              <li key={s.id}>
-                <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 4 }}>
-                  <a className="opt-title" href={`#/session/${s.id}`}>
-                    {s.title}
-                  </a>
-                  <span className="meta" style={{ fontSize: '0.875rem' }}>
-                    {dayById(s.day).short} {b.start}, {s.room}
-                  </span>
-                </span>
-              </li>
-            )
-          })}
-        </ul>
-        </div>
-      </section>
-    </>
   )
 }
 

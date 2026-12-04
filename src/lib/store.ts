@@ -21,6 +21,8 @@ export type State = {
   prefs: Prefs
   plan: Record<string, BlockEdit>
   checklist: string[]
+  /** The user pressed "I'm ready" on the arrival checklist. */
+  ready: boolean
   demoTime: string
 }
 
@@ -36,10 +38,11 @@ const defaults: State = {
   prefs: { topics: ['access', 'ai', 'health'], people: [], firstChi: true, meetups: [], energy: 'medium', planBreak: true },
   plan: {},
   checklist: [],
-  demoTime: 'tue',
+  ready: false,
+  demoTime: 'before',
 }
 
-const KEY = 'span.v1'
+const KEY = 'span.v2'
 let state: State = load()
 const listeners = new Set<() => void>()
 

@@ -13,6 +13,7 @@ export type Session = {
   bigMoment: boolean
   plenary?: boolean
   presenting?: boolean
+  meetup?: boolean
   room: string
   level: string
   seats: number

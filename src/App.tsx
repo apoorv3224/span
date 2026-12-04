@@ -3,14 +3,20 @@ import { Nav } from './components/Nav'
 import { useRoute, usePage } from './lib/router'
 import Home from './screens/Home'
 import Agenda from './screens/Agenda'
+import Schedule from './screens/Schedule'
+import Presentations from './screens/Presentations'
+import Me from './screens/Me'
 
 export default function App() {
   const [page = '', arg] = useRoute()
-  const tab = ['agenda', 'plan', 'share', 'session'].includes(page) ? 'agenda' : ['saved'].includes(page) ? 'saved' : page === 'me' ? 'me' : ''
+  const tab = ['agenda', 'plan', 'share'].includes(page) ? 'agenda' : ['saved'].includes(page) ? 'saved' : page === 'me' ? 'me' : ''
 
   let screen
   if (page === '') screen = <Home />
   else if (page === 'agenda') screen = <Agenda dayId={arg} />
+  else if (page === 'schedule') screen = <Schedule dayId={arg} />
+  else if (page === 'presentations') screen = <Presentations />
+  else if (page === 'me') screen = <Me />
   else screen = <Soon page={page} />
 
   return (

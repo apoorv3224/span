@@ -111,7 +111,7 @@ const extras = {
 }
 const evenings = {
   mon: { id: 'e1', start: '18:30', end: '21:00', kind: 'evening', item: { title: 'Welcome reception', type: 'Reception', bigMoment: true, where: { room: 'Hall A', level: 'Level 1', seats: 3000, walkMin: 6 }, summary: 'Everyone together for food, drinks and the first big hello of the week.' } },
-  tue: { id: 'e1', start: '18:00', end: '20:00', kind: 'evening', item: { title: 'Poster reception', type: 'Reception', bigMoment: true, where: { room: 'Hall A', level: 'Level 1', seats: 3000, walkMin: 6 }, summary: 'Hundreds of posters, snacks and easy conversations with authors.' } },
+  tue: { id: 'e1', start: '18:00', end: '20:00', kind: 'evening', item: { title: 'Poster reception', type: 'Posters', bigMoment: true, where: { room: 'Hall A', level: 'Level 1', seats: 3000, walkMin: 6 }, summary: 'Hundreds of posters, snacks and easy conversations with authors.' } },
   wed: { id: 'e1', start: '19:00', end: '23:00', kind: 'evening', item: { title: 'CHI party at the Carnegie Science Center', type: 'Reception', bigMoment: true, where: { room: 'Carnegie Science Center', level: 'Shuttle from Hall A', seats: 2500, walkMin: 15 }, summary: 'The big night out. Shuttles leave from Hall A every 10 minutes.' } },
 }
 const lunchInfo = {
@@ -138,11 +138,15 @@ const topicIds = topics.map((t) => t.id)
 
 function makeTalks(topicA, count, start) {
   const talks = []
+  const used = new Set()
   const [h, m] = start.split(':').map(Number)
   let t = h * 60 + m + 5
   for (let i = 0; i < count; i++) {
     const tp = i % 2 === 0 ? topicA[0] : topicA[topicA.length - 1]
-    const bit = pick(talkBits[tp])
+    const pool = [...talkBits[topicA[0]], ...talkBits[topicA[topicA.length - 1]]].filter((b) => !used.has(b))
+    const fresh = talkBits[tp].filter((b) => !used.has(b))
+    const bit = pick(fresh.length ? fresh : pool)
+    used.add(bit)
     const title = `${pick(verbs)} ${bit}`
     const presenters = [person(), ...(rand() < 0.5 ? [person()] : [])]
     talks.push({
@@ -183,14 +187,16 @@ for (const day of days) {
       const ts = second ? [main, second] : [main]
       let title = take(sessionTitles[main].filter((x) => !usedTitles.has(x)), 1)[0] || pick(sessionTitles[main])
       usedTitles.add(title)
-      const isPanel = rand() < 0.12
+      const r = rand()
+      const isPanel = r < 0.12
+      const ptype = isPanel ? 'Panel' : r < 0.2 ? 'Journals' : r < 0.28 ? 'Interactive demos' : 'Papers'
       const count = isPanel ? 1 : 4 + Math.floor(rand() * 3)
       const chair = person()
       sessions.push({
-        id: `S${sid++}`, day: day.id, block: b.id, title, type: isPanel ? 'Panel' : 'Papers',
+        id: `S${sid++}`, day: day.id, block: b.id, title, type: ptype,
         topics: ts, newcomer: false, bigMoment: false, ...roomsHere[i],
         chair: { name: chair.name, email: `${chair.name.toLowerCase().normalize('NFD').replace(/[^a-z ]/g, '').replace(' ', '.')}@example.org` },
-        summary: `${isPanel ? 'A panel' : `${count} short talks`} on ${topics.find((t) => t.id === main).name.toLowerCase()}${second ? ` and ${topics.find((t) => t.id === second).name.toLowerCase()}` : ''}. Good if you want fresh ideas you can use in your own work.`,
+        summary: `${isPanel ? 'A panel' : ptype === 'Interactive demos' ? `${count} hands-on demos` : ptype === 'Journals' ? `${count} journal paper talks` : `${count} short talks`} on ${topics.find((t) => t.id === main).name.toLowerCase()}${second ? ` and ${topics.find((t) => t.id === second).name.toLowerCase()}` : ''}. Good if you want fresh ideas you can use in your own work.`,
         talks: isPanel ? [{ title: `Panel: ${title}`, time: b.start, presenters: [person(), person(), person()], video: false, abstract: `Four people from research and industry discuss ${title.toLowerCase()} and take questions from the room.` }] : makeTalks(ts, count, b.start),
       })
     }
@@ -205,7 +211,8 @@ for (const day of days) {
 
 // Put Kenji's paper in Wednesday 14:15, Accessibility
 const kSess = sessions.find((s) => s.day === 'wed' && s.block === 's3')
-Object.assign(kSess, { title: 'Blind and low-vision navigation', topics: ['access', 'ai'], type: 'Papers' })
+Object.assign(kSess, { title: 'Blind and low-vision navigation', topics: ['access', 'ai'], type: 'Papers', summary: '5 short talks on accessibility and human-AI interaction. Good if you want fresh ideas you can use in your own work.' })
+if (kSess.talks.length < 5) kSess.talks = makeTalks(['access', 'ai'], 5, '14:15')
 kSess.talks[1] = { ...kSess.talks[1], ...kenjiTalk, video: false, abstract: 'Busy stations are hard to navigate without sight. We built a talking map that lets blind travellers preview a route at home, then follow it on the day. In a study with 14 people in Seoul, previews cut wrong turns by half.' }
 kSess.presenting = true
 
@@ -229,6 +236,29 @@ for (const [day, ev] of Object.entries(evenings)) {
   eveningOut.push({ id: `S${sid++}`, day, block: ev.id, title: ev.item.title, type: ev.item.type, topics: [], newcomer: false, bigMoment: true, ...ev.item.where, chair: { name: 'Local organising team', email: 'local@example.org' }, summary: ev.item.summary, talks: [] })
 }
 
+// Meet-ups at lunch: optional, pick them in the planner
+const meetups = [
+  ['tue', 'Accessibility researchers meet-up', 'access'],
+  ['tue', 'Korean HCI community lunch', null],
+  ['wed', 'Queer in HCI lunch', null],
+  ['wed', 'AI and creativity meet-up', 'ai'],
+  ['thu', 'Health and care researchers meet-up', 'health'],
+  ['thu', 'HCI across Africa meet-up', null],
+  ['fri', 'Parents at CHI lunch', null],
+]
+const meetRooms = ['Room 316', 'Room 317', 'Room 320', 'Room 321']
+const meetOut = meetups.map(([day, title, topic], i) => ({
+  id: `S${sid++}`, day, block: 'l1', title, type: 'Meet-up', topics: topic ? [topic] : [], newcomer: false, bigMoment: false, meetup: true,
+  room: meetRooms[i % meetRooms.length], level: 'Level 3', seats: 70, walkMin: 5,
+  chair: { name: 'Meet-up hosts', email: 'meetups@example.org' },
+  summary: 'An easy, informal lunch with people who share your interests. Bring your lunch box.', talks: [],
+}))
+// One Student Research Competition session
+{
+  const s = sessions.find((x) => x.day === 'thu' && x.block === 's4' && !x.newcomer)
+  Object.assign(s, { title: 'Student Research Competition finals', type: 'Student research competition', summary: 'Student finalists present their research to judges and the room. Great for PhD students.' })
+}
+
 const out = {
   demo: true,
   note: 'Demo data. The CHI 2027 programme is not published yet. All sessions, talks and people are invented.',
@@ -240,7 +270,7 @@ const out = {
     highlights: highlights[d.id] || [],
     blocks: [...skeleton, ...(evenings[d.id] ? [{ id: evenings[d.id].id, start: evenings[d.id].start, end: evenings[d.id].end, kind: 'evening', title: 'Evening' }] : [])],
   })),
-  sessions: [...sessions, ...extrasOut, ...eveningOut],
+  sessions: [...sessions, ...extrasOut, ...eveningOut, ...meetOut],
 }
 writeFileSync(new URL('../data/programme.json', import.meta.url), JSON.stringify(out, null, 1))
 console.log('sessions:', out.sessions.length)
