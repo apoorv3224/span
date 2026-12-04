@@ -623,3 +623,4 @@ button.tile { border: 0; cursor: pointer; }
 .countdown-label strong { font-size: 1.125rem; font-weight: 650; line-height: 1.2; }
 .countdown-label span { font-size: 0.9375rem; color: var(--ink-2); }
 .countdown-chips .chip { background: var(--surface); }
+.glass-bar { top: 10px; bottom: auto; }
