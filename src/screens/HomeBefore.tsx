@@ -1,6 +1,6 @@
 import { useCallback, useState, type ReactNode } from 'react'
 import {
-  ArrowUpRight, Bus, CalendarCheck, CalendarRange, Check, ChevronRight, Coffee, Footprints, Gift, Globe, Landmark, ListChecks, MapPin, Mic, UserRoundPen, Utensils,
+  ArrowUpRight, Bus, CalendarCheck, CalendarDays, CalendarRange, Check, ChevronRight, Coffee, Footprints, Gift, Globe, Landmark, ListChecks, MapPin, Mic, UserRoundPen, Utensils,
 } from 'lucide-react'
 import { OFFICIAL_ATTENDEES, OFFICIAL_SITE, VENUE } from '../lib/mine'
 import { useStore } from '../lib/store'
@@ -79,13 +79,22 @@ export function daysLeft(today = new Date()) {
 function Countdown() {
   const n = daysLeft()
   return (
-    <section className="countdown" aria-label={`${n} days left until CHI 2027`}>
-      <p className="countdown-num" aria-hidden="true">
-        {n} <span>{n === 1 ? 'day' : 'days'} left</span>
-      </p>
-      <p className="meta" aria-hidden="true">
-        CHI 2027 starts Mon 10 May in Pittsburgh
-      </p>
+    <section className="countdown" aria-label={`${n} ${n === 1 ? 'day' : 'days'} to go until CHI 2027, 10 to 14 May 2027 in Pittsburgh`}>
+      <div className="countdown-main" aria-hidden="true">
+        <span className="countdown-num">{n}</span>
+        <span className="countdown-label">
+          <strong>{n === 1 ? 'day' : 'days'} to go</strong>
+          <span>until CHI 2027</span>
+        </span>
+      </div>
+      <div className="chips countdown-chips" aria-hidden="true">
+        <span className="chip">
+          <CalendarDays size={14} /> 10 to 14 May 2027
+        </span>
+        <span className="chip">
+          <MapPin size={14} /> Pittsburgh, USA
+        </span>
+      </div>
     </section>
   )
 }

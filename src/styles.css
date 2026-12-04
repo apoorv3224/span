@@ -575,9 +575,6 @@ textarea.input { min-height: 88px; resize: vertical; }
 .me-link { width: 44px; height: 44px; }
 .me-icon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); }
 .home-head h1 { font-size: 1.0625rem; font-weight: 600; }
-.countdown { display: flex; flex-direction: column; gap: 2px; }
-.countdown-num { font-size: 2.5rem; font-weight: 650; letter-spacing: -0.03em; line-height: 1.05; }
-.countdown-num span { font-size: 1.25rem; font-weight: 550; letter-spacing: -0.01em; color: var(--ink-2); }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); }
 .tile-sm { min-height: 96px; padding: var(--s3); gap: var(--s2); text-align: left; font: inherit; color: inherit; }
 .tile-sm strong { font-size: 0.875rem; display: inline-flex; align-items: center; gap: 2px; }
@@ -618,3 +615,11 @@ button.tile { border: 0; cursor: pointer; }
 /* Watch teaser pill: light CHI yellow, see-through */
 .glass-bar { background: rgba(255, 233, 160, 0.72); border: 1px solid rgba(255, 245, 210, 0.7); color: var(--ink); }
 .glass-bar .play-dot { background: #14161b; color: #fff; }
+/* Countdown */
+.countdown { display: flex; flex-direction: column; gap: var(--s3); padding-top: var(--s2); }
+.countdown-main { display: flex; align-items: center; gap: var(--s3); }
+.countdown-num { font-size: 3.5rem; font-weight: 700; letter-spacing: -0.045em; line-height: 0.9; font-variant-numeric: tabular-nums; }
+.countdown-label { display: flex; flex-direction: column; gap: 2px; padding-left: var(--s3); border-left: 3px solid var(--chi-yellow); }
+.countdown-label strong { font-size: 1.125rem; font-weight: 650; line-height: 1.2; }
+.countdown-label span { font-size: 0.9375rem; color: var(--ink-2); }
+.countdown-chips .chip { background: var(--surface); }
