@@ -1,6 +1,6 @@
 import { useCallback, useState, type ReactNode } from 'react'
 import {
-  ArrowUpRight, Bike, Bus, CalendarCheck, CalendarRange, Car, Check, ChevronRight, Coffee, Footprints, Gift, Globe, Landmark, ListChecks, MapPin, Mic, Plane, UserRoundPen, Utensils,
+  ArrowUpRight, Bus, CalendarCheck, CalendarRange, Check, ChevronRight, Coffee, Footprints, Gift, Globe, Landmark, ListChecks, MapPin, Mic, UserRoundPen, Utensils,
 } from 'lucide-react'
 import { OFFICIAL_ATTENDEES, OFFICIAL_SITE, VENUE } from '../lib/mine'
 import { useStore } from '../lib/store'
@@ -203,42 +203,38 @@ function Row({ icon, title, children }: { icon: ReactNode; title: string; childr
 
 export function VenueSheet({ onClose }: { onClose: () => void }) {
   return (
-    <Sheet title="Getting to the venue" onClose={onClose}>
-      <p>
+    <Sheet title="Venue" onClose={onClose}>
+      <figure className="venue-hero">
+        <img src="./img/venue.jpg" alt="The convention center beside the river" width={1000} height={750} />
+        <figcaption className="credit">
+          Photo:{' '}
+          <a href="https://www.pittsburghcc.com/" target="_blank" rel="noopener noreferrer">
+            pittsburghcc.com
+          </a>
+        </figcaption>
+      </figure>
+      <div className="venue-name">
         <strong>{VENUE.name}</strong>
-        <span className="meta" style={{ display: 'block' }}>
-          {VENUE.address}
-        </span>
-      </p>
-      <div className="timebox">
-        <p>
-          <strong>Mon 10 May</strong>
-        </p>
-        <p className="meta-row">
-          <span>07:30 badges open, Hall A</span>
-          <span>09:00 opening keynote</span>
+        <p className="venue-line">
+          <MapPin size={16} aria-hidden="true" /> {VENUE.address}
         </p>
       </div>
-      <ul className="how-list">
-        <Row icon={<Footprints size={20} />} title="Walk">
-          About 10 minutes from most downtown hotels.
-        </Row>
-        <Row icon={<Plane size={20} />} title="From the airport">
-          28X Airport Flyer bus to downtown, about 45 minutes. A taxi takes about 25.
-        </Row>
-        <Row icon={<Bus size={20} />} title="Bus and light rail">
-          The T light rail is free downtown. Get off at Gateway or Wood Street.
-        </Row>
-        <Row icon={<Bike size={20} />} title="Bike">
-          A riverside trail runs right past the venue.
-        </Row>
-        <Row icon={<Car size={20} />} title="Car">
-          Parking under the venue fills early. Public transport is easier.
-        </Row>
-      </ul>
-      <p className="footnote" style={{ textAlign: 'left' }}>
-        Travel times are estimates. Check the official site before you go.
-      </p>
+      <div className="venue-when">
+        <div className="venue-date" aria-label="Monday 10 May 2027">
+          <span className="venue-month" aria-hidden="true">May</span>
+          <span className="venue-day" aria-hidden="true">10</span>
+          <span className="venue-wd" aria-hidden="true">Mon</span>
+        </div>
+        <ul className="venue-times">
+          <li>
+            <span className="venue-time">07:30</span> Badges open, Hall A
+          </li>
+          <li>
+            <span className="venue-time">09:00</span> Opening keynote
+          </li>
+          <li className="meta">Conference runs Mon 10 to Fri 14 May</li>
+        </ul>
+      </div>
       <div className="sheet-actions">
         <External href={VENUE.maps} className="btn btn-dark">
           Open in Maps
