@@ -12,6 +12,7 @@
   --line-strong: #cfccc3;
 
   --accent: #4436c9;
+  --chi-yellow: #fdc52c;
   --accent-soft: #eceafd;
   --accent-ink: #2e2499;
 
@@ -257,7 +258,7 @@ img, svg { display: block; }
   min-height: 56px; border-radius: 22px; text-decoration: none;
   color: #5f6573; font-size: 0.75rem; font-weight: 550;
 }
-.nav a[aria-current='page'] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 650; }
+.nav a[aria-current='page'] { background: var(--chi-yellow); color: var(--ink); font-weight: 650; }
 .nav a:focus-visible { outline-color: var(--accent); }
 
 /* ---------- Tabs (day picker) ---------- */
@@ -592,3 +593,4 @@ textarea.input { min-height: 88px; resize: vertical; }
 .todo-badge { background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2); }
 .tile-done .tile-icon { background: #dff3e8; color: #0b6b45; }
 button.tile { border: 0; cursor: pointer; }
+.section-divider { border: 0; border-top: 1px solid #d9d6cc; margin: var(--s2) 0 0; width: 100%; }

@@ -33,6 +33,7 @@ export default function BeforeChi() {
       <Countdown />
       <Teaser />
       <QuickLinks onVenue={() => setDrawer('venue')} />
+      <hr className="section-divider" />
       <RewardTasks />
       <section className="section" aria-labelledby="good-title">
         <h2 id="good-title">Good to know</h2>
