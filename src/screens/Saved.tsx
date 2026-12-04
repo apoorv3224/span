@@ -1,13 +1,15 @@
-import { Check, MapPin, ScanLine, Trash2, UserPlus, UsersRound } from 'lucide-react'
+import { useCallback, useState } from 'react'
+import { Check, ChevronRight, ExternalLink, Languages, MapPin, MessageCircle, NotebookPen, ScanLine, Search, Trash2, UserPlus, UsersRound } from 'lucide-react'
+import { Sheet } from '../components/Sheet'
 import { usePage } from '../lib/router'
-import { setState, useStore, type Card, type SavedPerson } from '../lib/store'
+import { savePerson, setState, useStore, type Card, type SavedPerson } from '../lib/store'
 import { Avatar, OpenToWork } from '../components/ui'
 
 /** Demo: people who scanned my badge today. A real version needs the CHI badge system. */
 export const SCANNED_ME: Card[] = [
-  { name: 'Amara Okafor', role: 'UX researcher', org: 'Google', from: 'Nigeria', askMeAbout: 'Voice interfaces in Yoruba and Igbo', openToWork: false },
-  { name: 'Lukas Becker', role: 'UX researcher', org: 'ETH Zürich', from: 'Switzerland', askMeAbout: 'Haptics, VR for training' },
-  { name: 'Mei Chen', role: 'Recruiter', org: 'Microsoft Research', from: 'USA', askMeAbout: 'Internships in accessibility research' },
+  { name: 'Amara Okafor', role: 'UX researcher', org: 'Google', from: 'Nigeria', field: 'Voice interfaces', languages: ['English', 'Yoruba', 'Igbo'], askMeAbout: 'Voice interfaces in Yoruba and Igbo', linkedin: 'https://www.linkedin.com/in/amara-okafor-demo' },
+  { name: 'Lukas Becker', role: 'UX researcher', org: 'ETH Zürich', from: 'Switzerland', field: 'Haptics', languages: ['German', 'English'], askMeAbout: 'Haptics, VR for training', openToWork: true },
+  { name: 'Mei Chen', role: 'Recruiter', org: 'Microsoft Research', from: 'USA', field: 'Hiring', languages: ['English', 'Mandarin'], askMeAbout: 'Internships in accessibility research' },
 ]
 
 const SOURCE = { span: 'Scanned their code', badge: 'Scanned their badge', theyScanned: 'Scanned your badge' }
@@ -17,11 +19,15 @@ export default function Saved() {
   const people = useStore((s) => s.people)
   const pending = SCANNED_ME.filter((c) => !people.some((p) => p.name === c.name))
 
-  const save = (c: Card) =>
-    setState((s) => ({
-      ...s,
-      people: [...s.people, { ...c, id: `p${Date.now().toString(36)}${s.people.length}`, source: 'theyScanned', metAt: 'Scanned your badge at CHI', note: '', savedAt: new Date().toISOString() } as SavedPerson],
-    }))
+  const save = (c: Card) => savePerson({ ...c, source: 'theyScanned', metAt: 'Scanned your badge at CHI 2027' })
+  const [q, setQ] = useState('')
+  const [openId, setOpenId] = useState<string | null>(null)
+  const close = useCallback(() => setOpenId(null), [])
+  const words = q.trim().toLowerCase()
+  const shown = words
+    ? people.filter((p) => [p.name, p.role, p.org, p.field, p.from, p.note, p.askMeAbout].filter(Boolean).join(' ').toLowerCase().includes(words))
+    : people
+  const open = people.find((p) => p.id === openId)
 
   return (
     <main id="main" className="page">
@@ -80,33 +86,152 @@ export default function Saved() {
           <h2 id="saved-h">
             {people.length} {people.length === 1 ? 'person' : 'people'} saved
           </h2>
-          <ul className="info-list card">
-            {people.map((p, i) => (
-              <li key={p.id} className="person-row saved-row">
-                <Avatar name={p.name} i={i} />
-                <span style={{ flex: 1, minWidth: 0 }}>
-                  <strong style={{ display: 'block' }}>{p.name}</strong>
-                  <span className="meta" style={{ display: 'block', fontSize: '0.875rem' }}>
-                    {[p.role, p.org].filter(Boolean).join(', ')}
+          {people.length > 3 && (
+            <div className="search-box">
+              <Search size={18} aria-hidden="true" />
+              <label htmlFor="saved-q" className="sr-only">
+                Search saved people
+              </label>
+              <input id="saved-q" className="input" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, work or note" />
+            </div>
+          )}
+          <ul className="saved-list">
+            {shown.map((p, i) => (
+              <li key={p.id}>
+                <button className="card saved-card" onClick={() => setOpenId(p.id)} aria-haspopup="dialog">
+                  <span className="saved-top">
+                    <Avatar name={p.name} i={i} />
+                    <span style={{ flex: 1, minWidth: 0 }}>
+                      <strong style={{ display: 'block' }}>{p.name}</strong>
+                      <span className="meta" style={{ display: 'block', fontSize: '0.875rem' }}>
+                        {[p.role, p.org].filter(Boolean).join(', ')}
+                      </span>
+                    </span>
+                    <ChevronRight size={20} aria-hidden="true" />
                   </span>
-                  <span className="meta" style={{ display: 'flex', gap: 4, alignItems: 'center', fontSize: '0.8125rem' }}>
-                    <MapPin size={13} aria-hidden="true" /> {SOURCE[p.source]}
+                  {(p.openToWork || p.field) && (
+                    <span className="chips">
+                      {p.openToWork && <OpenToWork />}
+                      {p.field && <span className="chip">{p.field}</span>}
+                    </span>
+                  )}
+                  {p.note ? (
+                    <span className="saved-note">
+                      <NotebookPen size={14} aria-hidden="true" /> {p.note}
+                    </span>
+                  ) : null}
+                  <span className="saved-met">
+                    <MapPin size={13} aria-hidden="true" /> {SOURCE[p.source]} · {when(p.savedAt)}
                   </span>
-                  {p.openToWork && <OpenToWork />}
-                </span>
-                <button
-                  className="icon-btn"
-                  aria-label={`Remove ${p.name}`}
-                  onClick={() => setState((s) => ({ ...s, people: s.people.filter((x) => x.id !== p.id) }))}
-                >
-                  <Trash2 size={18} aria-hidden="true" />
                 </button>
               </li>
             ))}
+            {shown.length === 0 && <li className="meta">No one matches &ldquo;{q}&rdquo;.</li>}
           </ul>
         </section>
       )}
+      {open && <PersonSheet p={open} onClose={close} />}
       <p className="footnote">Saved people stay on this phone.</p>
     </main>
+  )
+}
+
+const when = (iso: string) => {
+  const d = new Date(iso)
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+}
+
+/** A saved person's full card, with a private note. */
+function PersonSheet({ p, onClose }: { p: SavedPerson; onClose: () => void }) {
+  const [note, setNote] = useState(p.note)
+  const saveNote = (v: string) => setState((s) => ({ ...s, people: s.people.map((x) => (x.id === p.id ? { ...x, note: v.slice(0, 280) } : x)) }))
+  return (
+    <Sheet title={p.name} onClose={onClose}>
+      <div className="person-head">
+        <Avatar name={p.name} />
+        <span>
+          <strong style={{ display: 'block' }}>{[p.role, p.org].filter(Boolean).join(', ') || 'No details shared'}</strong>
+          <span className="meta">{SOURCE[p.source]}, {when(p.savedAt)}</span>
+        </span>
+      </div>
+      {(p.openToWork || p.linkedin) && (
+        <div className="chips">
+          {p.openToWork && <OpenToWork />}
+          {p.linkedin && (
+            <a className="chip chip-link" href={p.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn <ExternalLink size={13} aria-hidden="true" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          )}
+        </div>
+      )}
+      <dl className="person-facts">
+        {p.field && (
+          <div>
+            <dt>Field</dt>
+            <dd>{p.field}</dd>
+          </div>
+        )}
+        {p.from && (
+          <div>
+            <dt>
+              <MapPin size={14} aria-hidden="true" /> From
+            </dt>
+            <dd>{p.from}</dd>
+          </div>
+        )}
+        {p.languages && p.languages.length > 0 && (
+          <div>
+            <dt>
+              <Languages size={14} aria-hidden="true" /> Speaks
+            </dt>
+            <dd>{p.languages.join(', ')}</dd>
+          </div>
+        )}
+        {p.askMeAbout && (
+          <div>
+            <dt>
+              <MessageCircle size={14} aria-hidden="true" /> Ask about
+            </dt>
+            <dd>{p.askMeAbout}</dd>
+          </div>
+        )}
+      </dl>
+      <div className="field">
+        <label htmlFor="p-note">Your note</label>
+        <textarea
+          id="p-note"
+          className="input"
+          rows={3}
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          onBlur={() => saveNote(note)}
+          placeholder="Where you met, what to follow up on"
+        />
+        <span className="meta" style={{ fontSize: '0.8125rem' }}>
+          Only you see this. It stays on this phone.
+        </span>
+      </div>
+      <div className="sheet-actions">
+        <button
+          className="btn btn-soft"
+          onClick={() => {
+            setState((s) => ({ ...s, people: s.people.filter((x) => x.id !== p.id) }))
+            onClose()
+          }}
+        >
+          <Trash2 size={16} aria-hidden="true" /> Remove
+        </button>
+        <button
+          className="btn btn-dark"
+          onClick={() => {
+            saveNote(note)
+            onClose()
+          }}
+        >
+          <Check size={16} aria-hidden="true" /> Done
+        </button>
+      </div>
+    </Sheet>
   )
 }
