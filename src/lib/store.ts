@@ -43,6 +43,8 @@ export type State = {
   resume?: { name: string; size: number }
   /** The plan was just built: show the tentative-plan note on the agenda. */
   planFresh?: boolean
+  /** Profile photo, shrunk to 256 px, as a data URL. Never leaves the phone. */
+  photo?: string
   /** What the user presents: programme talks they confirmed, and ones they added by hand. */
   contribs: Contribs
   /** Before-CHI tasks the user has finished: profile, talks. */

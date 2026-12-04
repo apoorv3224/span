@@ -1,5 +1,6 @@
 import { AlertTriangle, Armchair, Briefcase, Footprints, MapPin, Sprout, Star, Mic, UserRound } from 'lucide-react'
 import { isSmall, type Session } from '../lib/data'
+import { useStore } from '../lib/store'
 
 /** Newcomer marker: colour plus word plus icon, never colour alone. */
 export const NewcomerTag = () => (
@@ -104,3 +105,33 @@ export const OpenToWork = () => (
     Open to work
   </span>
 )
+
+/** My own avatar: my photo if I added one, else my initials. */
+export function MyAvatar() {
+  const photo = useStore((s) => s.photo)
+  const name = useStore((s) => s.card.name)
+  if (photo) return <img className="avatar avatar-photo" src={photo} alt="" />
+  return <Avatar name={name} />
+}
+
+/** Shrink a picked image to a square 256 px JPEG, so it fits in local storage. */
+export function shrinkPhoto(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file)
+    const img = new Image()
+    img.onload = () => {
+      const size = 256
+      const c = document.createElement('canvas')
+      c.width = c.height = size
+      const side = Math.min(img.width, img.height)
+      c.getContext('2d')!.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size)
+      URL.revokeObjectURL(url)
+      resolve(c.toDataURL('image/jpeg', 0.82))
+    }
+    img.onerror = () => {
+      URL.revokeObjectURL(url)
+      reject(new Error('bad image'))
+    }
+    img.src = url
+  })
+}

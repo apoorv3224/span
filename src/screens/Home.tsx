@@ -16,6 +16,7 @@ export default function Home() {
   usePage('Home')
   const demoTime = useStore((s) => s.demoTime)
   const card = useStore((s) => s.card)
+  const photo = useStore((s) => s.photo)
   const now = resolveNow(demoTime)
   const firstName = card.name.trim().split(' ')[0] || 'there'
 
@@ -23,9 +24,13 @@ export default function Home() {
     <main id="main" className="page">
       <header className="home-head">
         <a className="me-link" href="#/me" aria-label={card.name ? `My profile, ${card.name}` : 'My profile'}>
-          <span className="me-icon" aria-hidden="true">
-            <UserRound size={20} />
-          </span>
+          {photo ? (
+            <img className="me-icon me-photo" src={photo} alt="" />
+          ) : (
+            <span className="me-icon" aria-hidden="true">
+              <UserRound size={20} />
+            </span>
+          )}
         </a>
         <h1 tabIndex={-1} className="me-text">
           Hello {firstName}

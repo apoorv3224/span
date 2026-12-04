@@ -1,8 +1,9 @@
 import { useState, type ChangeEvent } from 'react'
-import { Briefcase, FileText, History, Sparkles, Sprout, Trash2, UserRound } from 'lucide-react'
+import { Briefcase, Camera, FileText, History, Sparkles, Sprout, Trash2, UserRound } from 'lucide-react'
 import { go, usePage } from '../lib/router'
 import { tasksDone } from './HomeBefore'
 import { cleanLinkedIn, getState, KENJI, RESUME_KEY, setState, useStore, type Card } from '../lib/store'
+import { MyAvatar, shrinkPhoto } from '../components/ui'
 import { Field, focusTitle, Option, Step, StepperShell, Success } from '../components/Stepper'
 
 const TOTAL = 4
@@ -58,6 +59,7 @@ export default function ProfileSetup() {
       >
         {step === 0 && (
           <Step title="About you">
+            <PhotoPicker />
             <Field id="s-name" label="Name">
               <input id="s-name" className="input" value={card.name} onChange={set('name')} autoComplete="name" placeholder="Your full name" />
             </Field>
@@ -218,3 +220,46 @@ function WorkStep({ card, setCard, resume }: { card: Card; setCard: (c: Card) =>
   )
 }
 
+
+function PhotoPicker() {
+  const photo = useStore((s) => s.photo)
+  const [note, setNote] = useState('')
+  const pick = async (e: ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0]
+    e.target.value = ''
+    if (!f) return
+    if (!f.type.startsWith('image/')) return setNote('Please pick a photo.')
+    try {
+      const data = await shrinkPhoto(f)
+      setState((s) => ({ ...s, photo: data }))
+      setNote('Photo added.')
+    } catch {
+      setNote('That photo didn’t work. Try another.')
+    }
+  }
+  return (
+    <div className="photo-pick">
+      <label className="photo-ring">
+        <input type="file" accept="image/*" onChange={pick} className="sr-only" />
+        <MyAvatar />
+        <span className="photo-badge" aria-hidden="true">
+          <Camera size={16} />
+        </span>
+        <span className="sr-only">{photo ? 'Change photo' : 'Add a photo (optional)'}</span>
+      </label>
+      <div className="photo-text">
+        <strong>{photo ? 'Looking good' : 'Add a photo'}</strong>
+        <span className="meta">Optional</span>
+        {photo && (
+          <button className="link-btn" onClick={() => { setState((s) => ({ ...s, photo: undefined })); setNote('Photo removed.') }}>
+            Remove
+          </button>
+        )}
+      </div>
+      <p className="sr-only" role="status" aria-live="polite">
+        {note}
+      </p>
+      {note.startsWith('Please') || note.startsWith('That') ? <p className="warning photo-warn" role="alert">{note}</p> : null}
+    </div>
+  )
+}

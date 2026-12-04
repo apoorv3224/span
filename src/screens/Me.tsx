@@ -4,7 +4,7 @@ import { myTalks } from '../lib/mine'
 import { dayById } from '../lib/planner'
 import { prettyDate } from '../lib/time'
 import { useStore } from '../lib/store'
-import { Avatar, OpenToWork } from '../components/ui'
+import { MyAvatar, OpenToWork } from '../components/ui'
 
 export default function Me() {
   usePage('My profile')
@@ -46,7 +46,7 @@ export default function Me() {
         <h1 tabIndex={-1}>My profile</h1>
       </div>
       <section className="id-card dark" aria-label="My card, shared when people scan my code">
-        <Avatar name={card.name} />
+        <MyAvatar />
         <div>
           <h2 style={{ fontSize: '1.375rem' }}>{card.name || 'No name yet'}</h2>
           <p className="meta">{[card.role, card.org].filter(Boolean).join(', ') || 'Add what you do'}</p>

@@ -5,7 +5,7 @@ import { encodeCard } from '../lib/card-code'
 import { usePage } from '../lib/router'
 import { ScanBar } from '../components/ScanSwitch'
 import { RESUME_KEY, useStore } from '../lib/store'
-import { Avatar, OpenToWork } from '../components/ui'
+import { MyAvatar, OpenToWork } from '../components/ui'
 
 /** My code: a QR that carries only my small card. Drawn on the phone, never uploaded. */
 export default function MyCode() {
@@ -79,7 +79,7 @@ export default function MyCode() {
       <>
       <section className="code-sheet" aria-label="My card">
         <div className="code-who">
-          <Avatar name={card.name} />
+          <MyAvatar />
           <h2>{card.name}</h2>
           <ul className="code-facts">
             {facts.map((f) => (
