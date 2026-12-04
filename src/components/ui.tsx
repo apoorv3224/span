@@ -36,8 +36,8 @@ export function Tags({ s }: { s: Session }) {
 }
 
 /** Room, walk time and seats. */
-export function VenueChips({ s, compact }: { s: Session; compact?: boolean }) {
-  const small = isSmall(s)
+export function VenueChips({ s, compact, noWarn }: { s: Session; compact?: boolean; noWarn?: boolean }) {
+  const small = isSmall(s) && !noWarn
   return (
     <div className="chips">
       <span className="chip">
@@ -76,6 +76,23 @@ export function Avatar({ name, i = 0 }: { name: string; i?: number }) {
   return (
     <span className="avatar" style={{ background: avatarColours[i % avatarColours.length] }} aria-hidden="true">
       {initials}
+    </span>
+  )
+}
+
+/** One line of venue facts, the same for every choice. Small rooms get a short warning chip. */
+export function VenueLine({ s }: { s: Session }) {
+  return (
+    <span className="venue-facts">
+      <span className="meta">
+        {s.room} · {s.seats.toLocaleString('en-US')} seats · {s.walkMin} min walk
+      </span>
+      {isSmall(s) && (
+        <span className="chip warn">
+          <AlertTriangle size={13} aria-hidden="true" />
+          Small room
+        </span>
+      )}
     </span>
   )
 }

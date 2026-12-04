@@ -27,7 +27,7 @@ export function Teaser() {
             <span className="glass-bar">
               <span className="glass-text"><span className="sr-only">Play the </span>CHI 2027 teaser</span>
               <span className="play-dot" aria-hidden="true">
-                <Play size={18} fill="currentColor" />
+                <Play size={14} fill="currentColor" />
               </span>
             </span>
           </button>

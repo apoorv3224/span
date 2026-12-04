@@ -482,3 +482,16 @@ textarea.input { min-height: 88px; resize: vertical; }
 /* Headings get focus on page change so screen readers announce the new page.
    They are not interactive, so they show no focus ring. */
 [tabindex='-1']:focus, [tabindex='-1']:focus-visible { outline: none; }
+
+/* ---------- Critique fixes ---------- */
+.venue-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.venue-facts .meta { font-size: 0.875rem; }
+.venue-facts .chip { padding: 2px 8px; font-size: 0.75rem; }
+.toolbar { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.home-head .clock-pill-wrap { min-height: 44px; }
+.clock-pill, .home-head .clock-pill { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: 0.8125rem; }
+.glass-bar { right: auto; bottom: 10px; left: 10px; padding: 6px 6px 6px 14px; border-radius: var(--pill); }
+.glass-text { font-size: 0.9375rem; }
+.play-dot { width: 32px; height: 32px; padding-left: 2px; }
+.venue-thumb .credit { font-size: 0.75rem; }
+.venue-thumb .credit a { display: inline-block; padding: 4px 0; }

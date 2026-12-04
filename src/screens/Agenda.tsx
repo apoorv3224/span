@@ -1,11 +1,11 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
-import { ArrowDown, ArrowUp, BatteryMedium, Coffee, GripVertical, Lock, MoreHorizontal, Moon, Share2, SlidersHorizontal, Sparkles, Trash2, Undo2, Utensils, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, BatteryMedium, Coffee, GripVertical, Lock, Moon, ArrowUpDown, Check, Share2, SlidersHorizontal, Sparkles, Trash2, Undo2, Utensils } from 'lucide-react'
 import { days, durationLabel, lunch, toMin, type Session } from '../lib/data'
 import { dayById, ordinal, planDay, type PlannedBlock } from '../lib/planner'
 import { go, usePage } from '../lib/router'
 import { editBlock, useStore } from '../lib/store'
 import { resolveNow } from '../lib/time'
-import { BigTag, Tags, VenueChips } from '../components/ui'
+import { BigTag, Tags, VenueLine } from '../components/ui'
 
 export default function Agenda({ dayId }: { dayId?: string }) {
   const demoTime = useStore((s) => s.demoTime)
@@ -50,7 +50,7 @@ export default function Agenda({ dayId }: { dayId?: string }) {
         </a>
         <a className="pref-pill" href="#/plan">
           <BatteryMedium size={16} aria-hidden="true" />
-          {energyLabel} energy
+          {energyLabel}<span className="sr-only"> energy</span>
         </a>
         <a className="pref-pill" href="#/plan">
           <Moon size={16} aria-hidden="true" />
@@ -149,13 +149,13 @@ function ExtraCard({ s }: { s: Session }) {
       <a className="opt-title" href={`#/session/${s.id}`}>
         {s.title}
       </a>
-      <VenueChips s={s} compact />
+      <VenueLine s={s} />
     </div>
   )
 }
 
 function SessionBlock({ b, onChange }: { b: PlannedBlock; onChange: (msg: string) => void }) {
-  const [menu, setMenu] = useState<string | null>(null)
+  const [editing, setEditing] = useState(false)
   const [drag, setDrag] = useState<{ from: number; over: number } | null>(null)
   const listRef = useRef<HTMLUListElement>(null)
 
@@ -173,7 +173,7 @@ function SessionBlock({ b, onChange }: { b: PlannedBlock; onChange: (msg: string
           {s.title}
         </a>
         <p className="meta">{s.type} · everyone together</p>
-        <VenueChips s={s} compact />
+        <VenueLine s={s} />
       </div>
     )
   }
@@ -217,7 +217,6 @@ function SessionBlock({ b, onChange }: { b: PlannedBlock; onChange: (msg: string
   const remove = (i: number) => {
     const s = b.options[i].session
     editBlock(b.key, (e) => ({ ...e, removed: [...(e.removed ?? []), s.id], order: (e.order ?? ids).filter((x) => x !== s.id) }))
-    setMenu(null)
     onChange(`Removed ${s.title}. The next best option moved up.`)
   }
 
@@ -249,7 +248,6 @@ function SessionBlock({ b, onChange }: { b: PlannedBlock; onChange: (msg: string
       <ul className="option-list" ref={listRef} aria-label={`Options at ${b.block.start}`}>
         {b.options.map((o, i) => {
           const s = o.session
-          const open = menu === s.id
           return (
             <li
               key={s.id}
@@ -258,52 +256,40 @@ function SessionBlock({ b, onChange }: { b: PlannedBlock; onChange: (msg: string
               <div className="opt-head">
                 <span className="rank">{ordinal(i)} choice</span>
                 <Tags s={s} />
-                <span className="opt-tools">
-                  <span
-                    className="icon-btn plain handle"
-                    aria-hidden="true"
-                    title="Drag to reorder"
-                    onPointerDown={(e) => onDown(e, i)}
-                    onPointerMove={onMove}
-                    onPointerUp={onUp}
-                    onPointerCancel={() => setDrag(null)}
-                  >
-                    <GripVertical size={20} />
+                {editing && (
+                  <span className="opt-tools">
+                    <span
+                      className="icon-btn plain handle"
+                      aria-hidden="true"
+                      title="Drag to reorder"
+                      onPointerDown={(e) => onDown(e, i)}
+                      onPointerMove={onMove}
+                      onPointerUp={onUp}
+                      onPointerCancel={() => setDrag(null)}
+                    >
+                      <GripVertical size={20} />
+                    </span>
                   </span>
-                  <button
-                    className="icon-btn plain"
-                    aria-expanded={open}
-                    aria-label={open ? `Close options for ${s.title}` : `Reorder or remove ${s.title}`}
-                    onClick={() => setMenu(open ? null : s.id)}
-                  >
-                    {open ? <X size={20} aria-hidden="true" /> : <MoreHorizontal size={20} aria-hidden="true" />}
-                  </button>
-                </span>
+                )}
               </div>
               <a className="opt-title" href={`#/session/${s.id}`}>
                 {s.title}
               </a>
-              {i === 0 ? (
-                <VenueChips s={s} compact />
-              ) : (
-                <span className="meta" style={{ fontSize: '0.875rem' }}>
-                  {s.room} · {s.seats} seats · {s.walkMin} min walk
-                </span>
-              )}
+              <VenueLine s={s} />
               <span className="reason">
                 {o.locked ? <Lock size={14} aria-hidden="true" /> : <Sparkles size={14} aria-hidden="true" />}
                 {o.reason}
               </span>
-              {open && (
+              {editing && (
                 <div className="menu" role="group" aria-label={`Change ${s.title}`}>
                   <button className="btn btn-soft btn-sm" disabled={i === 0} onClick={() => move(i, i - 1)}>
-                    <ArrowUp size={16} aria-hidden="true" /> Move up
+                    <ArrowUp size={16} aria-hidden="true" /> Up
                   </button>
                   <button className="btn btn-soft btn-sm" disabled={i === b.options.length - 1} onClick={() => move(i, i + 1)}>
-                    <ArrowDown size={16} aria-hidden="true" /> Move down
+                    <ArrowDown size={16} aria-hidden="true" /> Down
                   </button>
                   {o.locked ? (
-                    <span className="meta" style={{ fontSize: '0.875rem', alignSelf: 'center' }}>This one stays in your plan</span>
+                    <span className="meta" style={{ fontSize: '0.875rem', alignSelf: 'center' }}>Stays in your plan</span>
                   ) : (
                     <button className="btn btn-soft btn-sm" onClick={() => remove(i)}>
                       <Trash2 size={16} aria-hidden="true" /> Remove
@@ -315,11 +301,12 @@ function SessionBlock({ b, onChange }: { b: PlannedBlock; onChange: (msg: string
           )
         })}
       </ul>
-      {!mustStay && (
-        <div className="block-foot">
-          <span className="meta" style={{ fontSize: '0.875rem' }}>
-            {b.options.length} options
-          </span>
+      <div className="block-foot">
+        <button className="link-btn" aria-expanded={editing} aria-label={editing ? `Done reordering ${b.block.start}` : `Reorder options at ${b.block.start}`} onClick={() => setEditing(!editing)}>
+          {editing ? <Check size={16} aria-hidden="true" /> : <ArrowUpDown size={16} aria-hidden="true" />}
+          {editing ? 'Done' : 'Reorder'}
+        </button>
+        {!mustStay && !editing && (
           <button
             className="link-btn"
             onClick={() => {
@@ -329,8 +316,8 @@ function SessionBlock({ b, onChange }: { b: PlannedBlock; onChange: (msg: string
           >
             <Moon size={16} aria-hidden="true" /> Make it a break
           </button>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   )
 }

@@ -1,9 +1,9 @@
-import { UsersRound, ArrowRight, Clock, Coffee, ScanLine, QrCode, Sparkles, Utensils, ChevronRight } from 'lucide-react'
+import { UsersRound, ArrowRight, Coffee, ScanLine, QrCode, Sparkles, Utensils, ChevronRight } from 'lucide-react'
 import { days, isSmall, lunch, sessions, type Session, type Day } from '../lib/data'
 import { dayById, firstChoice, planDay } from '../lib/planner'
 import { usePage } from '../lib/router'
 import { useStore } from '../lib/store'
-import { greeting, inLabel, prettyDate, resolveNow, type Now } from '../lib/time'
+import { inLabel, prettyDate, resolveNow, type Now } from '../lib/time'
 import { DemoClock } from '../components/DemoClock'
 import BeforeChi from './HomeBefore'
 import { Teaser } from '../components/Teaser'
@@ -27,7 +27,7 @@ export default function Home() {
           <Avatar name={card.name} />
         </a>
         <h1 tabIndex={-1} className="me-text">
-          {now.phase === 'during' ? `${greeting(now.minutes)}, ${firstName}` : `Hello ${firstName}`}
+          Hello {firstName}
         </h1>
         <span className="state-chip">
           <DemoClock now={now} />
@@ -131,7 +131,7 @@ function DuringChi({ now }: { now: Now }) {
           <a className="opt-title" href={`#/session/${nextSession.id}`} style={{ fontSize: '1.25rem', letterSpacing: '-0.015em' }}>
             {nextSession.title}
           </a>
-          <VenueChips s={nextSession} />
+          <VenueChips s={nextSession} noWarn={isSmall(nextSession)} />
           {isSmall(nextSession) && <SmallRoomWarning />}
           {next.options[0] && (
             <p className="reason">
@@ -148,19 +148,14 @@ function DuringChi({ now }: { now: Now }) {
         <section className="card card-big" aria-labelledby="big-title">
           <div className="card-head">
             <span className="kicker" id="big-title">
-              Today&rsquo;s big moment
+              Today, {blockOf(big).start}
             </span>
             <BigTag />
           </div>
           <a className="opt-title" href={`#/session/${big.id}`} style={{ fontSize: '1.125rem' }}>
             {big.title}
           </a>
-          <div className="meta-row">
-            <span>
-              <Clock size={16} aria-hidden="true" /> {blockOf(big).start}
-            </span>
-            <span>{big.room}</span>
-          </div>
+          <p className="meta">{big.room}</p>
         </section>
       )}
 
@@ -168,32 +163,29 @@ function DuringChi({ now }: { now: Now }) {
         <section className="card card-new" aria-labelledby="new-title">
           <div className="card-head">
             <span className="kicker" id="new-title">
-              {newcomer.s.day === day.id ? 'Today for newcomers' : `${dayById(newcomer.s.day).short} for newcomers`}
+              {newcomer.s.day === day.id ? 'Today' : dayById(newcomer.s.day).short}, {blockOf(newcomer.s).start}
             </span>
             <NewcomerTag />
           </div>
           <a className="opt-title" href={`#/session/${newcomer.s.id}`} style={{ fontSize: '1.125rem' }}>
             {newcomer.s.title}
           </a>
-          <div className="meta-row">
-            <span>
-              <Clock size={16} aria-hidden="true" /> {blockOf(newcomer.s).start}
-            </span>
-            <span>{newcomer.s.room}</span>
-          </div>
-          <p className="meta">{newcomer.s.summary}</p>
+          <p className="meta">{newcomer.s.room}. {newcomer.s.summary}</p>
         </section>
       )}
 
       {showLunch && (
         <section className="card" aria-labelledby="lunch-title">
           <div className="card-head">
-            <h2 id="lunch-title">Lunch, 12:45</h2>
-            <Utensils size={22} aria-hidden="true" color="var(--ink-3)" />
+            <span className="kicker" id="lunch-title">
+              Lunch, 12:45
+            </span>
+            <Utensils size={20} aria-hidden="true" color="var(--ink-3)" />
           </div>
-          <p>
-            <strong>Lunch boxes</strong> at the {lunch.where}. Buy one there on the day.
+          <p className="opt-title" style={{ fontSize: '1.125rem' }}>
+            Lunch boxes at the {lunch.where}
           </p>
+          <p className="meta">Buy one there on the day.</p>
           <p className="meta">Or eat out: {lunch.nearby.join(', or ')}.</p>
         </section>
       )}
