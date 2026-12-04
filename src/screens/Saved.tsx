@@ -1,7 +1,10 @@
 import { useCallback, useState } from 'react'
-import { Check, ChevronRight, ExternalLink, Languages, MapPin, MessageCircle, NotebookPen, ScanLine, Search, Trash2, UserPlus, UsersRound } from 'lucide-react'
+import { Check, ChevronRight, ExternalLink, Languages, MapPin, MessageCircle, NotebookPen, ScanLine, Search, Sparkles, Trash2, UserPlus, UsersRound } from 'lucide-react'
 import { Sheet } from '../components/Sheet'
-import { usePage } from '../lib/router'
+import { go, usePage } from '../lib/router'
+import { days } from '../lib/data'
+import { ordinal, planDay } from '../lib/planner'
+import { resolveNow } from '../lib/time'
 import { savePerson, setState, useStore, type Card, type SavedPerson } from '../lib/store'
 import { Avatar, OpenToWork } from '../components/ui'
 
@@ -14,8 +17,7 @@ export const SCANNED_ME: Card[] = [
 
 const SOURCE = { span: 'Scanned their code', badge: 'Scanned their badge', theyScanned: 'Scanned your badge' }
 
-export default function Saved() {
-  usePage('Saved')
+function PeopleView() {
   const people = useStore((s) => s.people)
   const pending = SCANNED_ME.filter((c) => !people.some((p) => p.name === c.name))
 
@@ -30,11 +32,7 @@ export default function Saved() {
   const open = people.find((p) => p.id === openId)
 
   return (
-    <main id="main" className="page">
-      <div className="hello">
-        <span className="eyebrow">People you met</span>
-        <h1 tabIndex={-1}>Saved</h1>
-      </div>
+    <>
 
       {pending.length > 0 && (
         <section className="card scanned-card" aria-labelledby="scanned-h">
@@ -132,7 +130,7 @@ export default function Saved() {
       )}
       {open && <PersonSheet p={open} onClose={close} />}
       <p className="footnote">Saved people stay on this phone.</p>
-    </main>
+    </>
   )
 }
 
@@ -233,5 +231,101 @@ function PersonSheet({ p, onClose }: { p: SavedPerson; onClose: () => void }) {
         </button>
       </div>
     </Sheet>
+  )
+}
+
+/** Saved: people you met, and short summaries of the sessions in your plan. */
+export default function Saved({ view }: { view?: string }) {
+  const tab = view === 'summaries' ? 'summaries' : 'people'
+  usePage(tab === 'summaries' ? 'Saved summaries' : 'Saved people')
+  return (
+    <main id="main" className="page">
+      <div className="hello">
+        <span className="eyebrow">Kept on this phone</span>
+        <h1 tabIndex={-1}>Saved</h1>
+      </div>
+      <nav className="seg" aria-label="Saved">
+        <a href="#/saved" aria-current={tab === 'people' ? 'page' : undefined}>
+          <UsersRound size={17} aria-hidden="true" /> People
+        </a>
+        <a href="#/saved/summaries" aria-current={tab === 'summaries' ? 'page' : undefined}>
+          <Sparkles size={17} aria-hidden="true" /> Summaries
+        </a>
+      </nav>
+      {tab === 'people' ? <PeopleView /> : <SummariesView />}
+    </main>
+  )
+}
+
+/** The AI summary of every option in my plan, by day. Written ahead in the demo programme, not generated on the phone. */
+function SummariesView() {
+  const prefs = useStore((s) => s.prefs)
+  const plan = useStore((s) => s.plan)
+  const planned = useStore((s) => s.tasks.includes('plan'))
+  const demoTime = useStore((s) => s.demoTime)
+  const now = resolveNow(demoTime)
+  const todayIdx = now.phase === 'during' ? now.dayIndex : -1
+
+  if (!planned)
+    return (
+      <div className="card empty">
+        <span className="tile-icon" aria-hidden="true">
+          <Sparkles size={22} />
+        </span>
+        <p>
+          <strong>No summaries yet</strong>
+        </p>
+        <p className="meta">Plan your agenda and you&rsquo;ll get a short summary of each of your 3 choices for every slot.</p>
+        <button className="btn btn-dark" onClick={() => go('/plan')}>
+          Plan my agenda
+        </button>
+      </div>
+    )
+
+  const myDays = days.filter((d) => prefs.days.includes(d.id))
+  return (
+    <>
+      <p className="meta">A short summary of each of your 3 choices for every slot, so you can catch up on what you skipped.</p>
+      {myDays.map((d) => {
+        const i = days.indexOf(d)
+        const blocks = planDay(d, prefs, plan).filter((b) => b.block.kind === 'session' && (b.plenary || b.options.length > 0) && !b.rest)
+        return (
+          <details key={d.id} className="card sum-day" open={i === todayIdx || (todayIdx < 0 && i === days.indexOf(myDays[0]))}>
+            <summary>
+              <strong>Day {i + 1}</strong>
+              <span className="meta">
+                {d.label} · {blocks.length} {blocks.length === 1 ? 'slot' : 'slots'}
+              </span>
+            </summary>
+            <ol className="sum-list">
+              {blocks.map((b) => {
+                const opts = b.plenary ? [{ session: b.plenary }] : b.options
+                return (
+                  <li key={b.key}>
+                    <p className="sum-time">
+                      {b.block.start} to {b.block.end}
+                    </p>
+                    <ul>
+                      {opts.map((o, n) => (
+                        <li key={o.session.id} className="sum-item">
+                          <span className="rank">{b.plenary ? 'Everyone' : `${ordinal(n)} choice`}</span>
+                          <a href={`#/session/${o.session.id}`} className="opt-title">
+                            {o.session.title}
+                          </a>
+                          <p>{o.session.summary}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                )
+              })}
+            </ol>
+          </details>
+        )
+      })}
+      <p className="footnote">
+        <Sparkles size={13} aria-hidden="true" /> AI summaries, written ahead for this demo. Read the full abstracts in each session.
+      </p>
+    </>
   )
 }

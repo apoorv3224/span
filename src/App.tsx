@@ -29,7 +29,7 @@ export default function App() {
   else if (page === 'setup') screen = <ProfileSetup />
   else if (page === 'plan') screen = <PlanSetup />
   else if (page === 'session') screen = <SessionDetail key={`${arg}/${arg2}`} id={arg} talk={arg2} />
-  else if (page === 'saved') screen = <Saved />
+  else if (page === 'saved') screen = <Saved view={arg} />
   else if (page === 'map') screen = <SiteMap key={arg} areaId={arg} />
   else if (page === 'scan') screen = arg === 'code' ? <MyCode /> : <Scan />
   else screen = <Soon page={page} />
