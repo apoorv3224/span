@@ -8,7 +8,6 @@ import { myTalks, OFFICIAL_ATTENDEES, OFFICIAL_SITE, VENUE } from '../lib/mine'
 import { setState, useStore } from '../lib/store'
 import { prettyDate } from '../lib/time'
 import { Sheet } from '../components/Sheet'
-import { VenueArt } from '../components/VenueArt'
 
 const CHECKLIST = [
   { id: 'id', label: 'Photo ID or passport' },
@@ -143,7 +142,7 @@ function VenueCard({ onOpen }: { onOpen: () => void }) {
   return (
     <section className="card venue" aria-labelledby="venue-title">
       <div className="venue-art">
-        <VenueArt />
+        <img src="./img/venue.jpg" alt="The David L. Lawrence Convention Center, a long white building with a sloping roof beside the river" width={1000} height={560} loading="lazy" />
       </div>
       <div className="venue-body">
         <span className="kicker">Venue</span>

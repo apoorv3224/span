@@ -374,7 +374,8 @@ img, svg { display: block; }
 
 /* ---------- Venue ---------- */
 .venue { padding: 0; overflow: hidden; gap: 0; }
-.venue-art { aspect-ratio: 400 / 170; background: #e9e5f6; }
+.venue-art { aspect-ratio: 16 / 8; background: #e9e5f6; overflow: hidden; }
+.venue-art img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
 .venue-body { padding: var(--s4) var(--s5) var(--s3); display: flex; flex-direction: column; gap: 6px; }
 .venue-body .link-btn { padding-left: 0; }
 
