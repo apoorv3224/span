@@ -1,4 +1,4 @@
-import { CalendarCheck, Moon, Sprout, Star, X, Award, CalendarRange, Map, MessagesSquare, RotateCcw, UserRound, UsersRound, ScanLine, QrCode, ArrowRight, Coffee, Sparkles, Utensils, ChevronRight } from 'lucide-react'
+import { Hand, CalendarCheck, Moon, Sprout, Star, X, Award, CalendarRange, Map, MessagesSquare, RotateCcw, UserRound, UsersRound, ScanLine, QrCode, ArrowRight, Coffee, Sparkles, Utensils, ChevronRight } from 'lucide-react'
 import { days, isSmall, lunch, sessions, type Session } from '../lib/data'
 import { dayById, firstChoice, planDay } from '../lib/planner'
 import { usePage } from '../lib/router'
@@ -115,26 +115,20 @@ function BadgeAlert() {
 
 /* ---------------- During CHI ---------------- */
 
-/** "Day 2 of CHI", in the same style as the countdown before CHI. */
+/** A welcome line for each conference day. Looks different from the Day 0 countdown on purpose. */
+const DAY_LINES = ['Opening keynote at 09:00. Enjoy your first day.', 'Awards this afternoon. Pace yourself.', 'Halfway there. The CHI party is tonight.', 'Best paper session this morning.', 'Last day. Closing keynote at 16:30.']
+
 function DayTitle({ now }: { now: Now }) {
   const n = now.dayIndex + 1
-  const day = days[now.dayIndex]
-  const left = days.length - n
   return (
-    <section className="countdown" aria-label={`Day ${n} of CHI 2027, ${prettyDate(day.date)}`}>
-      <div className="countdown-main" aria-hidden="true">
-        <span className="countdown-num countdown-day">
-          <small>Day</small>
-          {n}
-        </span>
-        <span className="countdown-label">
-          <strong>of CHI 2027</strong>
-          <span>{left === 0 ? 'Last day. Make it count' : `${left} ${left === 1 ? 'day' : 'days'} to go after today`}</span>
-        </span>
-      </div>
-      <div className="chips countdown-chips" aria-hidden="true">
-        <span className="chip">{prettyDate(day.date)}</span>
-        <span className="chip">Pittsburgh, USA</span>
+    <section className="day-welcome" aria-labelledby="day-welcome-h">
+      <span className="day-welcome-icon" aria-hidden="true">
+        <Hand size={22} />
+      </span>
+      <div>
+        <p className="day-welcome-kicker">Welcome to</p>
+        <h2 id="day-welcome-h">Day {n} of CHI 2027</h2>
+        <p className="day-welcome-line">{DAY_LINES[now.dayIndex] ?? ''}</p>
       </div>
     </section>
   )

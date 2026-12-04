@@ -939,3 +939,9 @@ textarea.input { min-height: 84px; padding-top: 10px; resize: vertical; font: in
 .kicker-now::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 a.info-row { color: var(--ink); text-decoration: none; }
 a.info-row:hover strong { text-decoration: underline; }
+
+.day-welcome { display: flex; gap: var(--s3); align-items: flex-start; padding: var(--s4) var(--s5); border-radius: var(--r-lg); background: linear-gradient(135deg, #fff3c4 0%, #fde08a 100%); border: 1px solid #f1d27a; }
+.day-welcome-icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--ink); color: var(--chi-yellow); }
+.day-welcome-kicker { font-size: 0.875rem; font-weight: 600; color: #5c4300; }
+.day-welcome h2 { font-size: 1.625rem; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
+.day-welcome-line { font-size: 0.9375rem; color: #3d3000; margin-top: 4px; }
