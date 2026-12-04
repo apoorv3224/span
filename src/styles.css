@@ -440,3 +440,14 @@ textarea.input { min-height: 88px; resize: vertical; }
 .id-card { background: var(--dark); color: #fff; border-radius: 28px; padding: var(--s6); display: flex; flex-direction: column; gap: var(--s3); }
 .id-card .meta { color: var(--on-dark-2); }
 .id-card .avatar { width: 56px; height: 56px; font-size: 1.125rem; border: 0; }
+
+/* ---------- Teaser video ---------- */
+.teaser { padding: 0; overflow: hidden; gap: 0; }
+.teaser-media { aspect-ratio: 16 / 9; background: var(--dark); position: relative; }
+.teaser-media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.teaser-play { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; border-radius: 0; }
+.teaser-play:focus-visible { outline-offset: -4px; border-radius: 0; }
+.teaser-art { position: absolute; inset: 0; display: block; }
+.teaser-art svg { width: 100%; height: 100%; }
+.teaser-overlay { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(180deg, rgba(21,22,28,0) 30%, rgba(21,22,28,0.45)); }
+.play-dot { width: 64px; height: 64px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0,0,0,0.25); padding-left: 4px; }

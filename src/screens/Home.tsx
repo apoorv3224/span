@@ -6,6 +6,7 @@ import { useStore } from '../lib/store'
 import { greeting, inLabel, prettyDate, resolveNow, type Now } from '../lib/time'
 import { DemoClock } from '../components/DemoClock'
 import BeforeChi from './HomeBefore'
+import { Teaser } from '../components/Teaser'
 import { Avatar, BigTag, NewcomerTag, SmallRoomWarning, Tags, VenueChips } from '../components/ui'
 
 const blockOf = (s: Session) => dayById(s.day).blocks.find((b) => b.id === s.block)!
@@ -34,6 +35,7 @@ export default function Home() {
       </header>
 
       <ScanHero />
+      {now.phase === 'before' && <Teaser />}
       {now.phase === 'during' && <BadgeAlert />}
 
       {now.phase === 'before' && <BeforeChi />}
