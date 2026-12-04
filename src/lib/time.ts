@@ -7,12 +7,13 @@ import { conference, days, toMin } from './data'
 export type DemoTime = { id: string; label: string; date: string; time: string }
 
 export const demoTimes: DemoTime[] = [
-  { id: 'before', label: 'Day before CHI', date: '2027-05-09', time: '18:00' },
-  { id: 'mon', label: 'Mon, morning', date: '2027-05-10', time: '08:30' },
-  { id: 'tue', label: 'Tue, late morning', date: '2027-05-11', time: '10:50' },
-  { id: 'wed', label: 'Wed, after lunch', date: '2027-05-12', time: '13:45' },
-  { id: 'thu', label: 'Thu, coffee break', date: '2027-05-13', time: '10:40' },
-  { id: 'fri', label: 'Fri, afternoon', date: '2027-05-14', time: '15:50' },
+  { id: 'before', label: 'Day 0', date: '2027-05-09', time: '18:00' },
+  { id: 'mon', label: 'Day 1', date: '2027-05-10', time: '08:30' },
+  { id: 'tue', label: 'Day 2', date: '2027-05-11', time: '10:50' },
+  { id: 'wed', label: 'Day 3', date: '2027-05-12', time: '13:45' },
+  { id: 'thu', label: 'Day 4', date: '2027-05-13', time: '10:40' },
+  { id: 'fri', label: 'Day 5', date: '2027-05-14', time: '15:50' },
+  { id: 'post', label: 'Post CHI', date: '2027-05-15', time: '10:00' },
 ]
 
 export type Now = { date: string; time: string; minutes: number; dayIndex: number; phase: 'before' | 'during' | 'after'; demo: boolean }

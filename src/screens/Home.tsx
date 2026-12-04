@@ -26,10 +26,12 @@ export default function Home() {
         <a className="me-link" href="#/me" aria-label={`My profile, ${card.name}`}>
           <Avatar name={card.name} />
         </a>
-        <div className="me-text">
-          <h1 tabIndex={-1}>{now.phase === 'before' ? `Hello ${firstName}` : `${greeting(now.minutes)}, ${firstName}`}</h1>
+        <h1 tabIndex={-1} className="me-text">
+          {now.phase === 'during' ? `${greeting(now.minutes)}, ${firstName}` : `Hello ${firstName}`}
+        </h1>
+        <span className="state-chip">
           <DemoClock now={now} />
-        </div>
+        </span>
       </header>
 
       <ScanHero />

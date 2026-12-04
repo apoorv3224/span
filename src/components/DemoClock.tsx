@@ -16,13 +16,13 @@ export function DemoClock({ now }: { now: Now }) {
       <button className="clock-pill-wrap" onClick={() => setOpen(true)} aria-haspopup="dialog">
         <span className="clock-pill">
           <Clock size={14} aria-hidden="true" />
-          Demo: {prettyDate(now.date)}, {now.time}
+          App state: {demoTimes.find((t) => t.id === current)?.label ?? 'Day 0'}
         </span>
       </button>
       {open && (
-        <Sheet title="Try a moment of CHI week" onClose={close}>
-          <p className="meta">CHI 2027 is in May. Pick a time to see how Span changes.</p>
-          <div role="radiogroup" aria-label="Demo time" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <Sheet title="App state" onClose={close}>
+          <p className="meta">CHI 2027 is in May. Pick a day to see how Span changes.</p>
+          <div role="radiogroup" aria-label="App state" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {demoTimes.map((t) => (
               <button
                 key={t.id}
