@@ -8,6 +8,7 @@ import { Sheet } from '../components/Sheet'
 import { inLabel, prettyDate, resolveNow, type Now } from '../lib/time'
 import { DemoClock } from '../components/DemoClock'
 import BeforeChi from './HomeBefore'
+import { Stories } from '../components/Stories'
 import { Avatar, BigTag, NewcomerTag, SmallRoomWarning, Tags, VenueChips } from '../components/ui'
 
 const blockOf = (s: Session) => dayById(s.day).blocks.find((b) => b.id === s.block)!
@@ -46,6 +47,7 @@ export default function Home() {
         </span>
       </header>
 
+      {now.phase === 'during' && <Stories />}
       {now.phase !== 'before' && <ScanHero />}
       {now.phase === 'during' && <BadgeAlert />}
 
