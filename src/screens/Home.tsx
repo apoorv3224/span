@@ -10,6 +10,7 @@ import { DemoClock } from '../components/DemoClock'
 import BeforeChi, { DiscordSheet } from './HomeBefore'
 import { Stories } from '../components/Stories'
 import { usePendingScans } from './Saved'
+import { directoryCounts } from './Attendees'
 import { bigLabel, Avatar, SmallRoomWarning, Tags, VenueChips } from '../components/ui'
 
 const blockOf = (s: Session) => dayById(s.day).blocks.find((b) => b.id === s.block)!
@@ -130,11 +131,26 @@ type Mini = 'awards' | 'discord' | null
 /** Small shortcut cards: site map, awards, full agenda, Discord. */
 function MiniCards() {
   const [open, setOpen] = useState<Mini>(null)
+  const counts = directoryCounts()
   const close = useCallback(() => setOpen(null), [])
   return (
     <section className="section" aria-labelledby="mini-h">
       <h2 id="mini-h">Around CHI</h2>
       <ul className="grid-2 mini-grid">
+        <li className="mini-wide">
+          <a className="tile tile-sm tile-row" href="#/attendees">
+            <span className="tile-icon" aria-hidden="true">
+              <UsersRound size={20} />
+            </span>
+            <span className="info-text">
+              <strong>Attendees</strong>
+              <span className="meta">
+                {counts.people} people from {counts.orgs} organisations
+              </span>
+            </span>
+            <ChevronRight size={20} aria-hidden="true" />
+          </a>
+        </li>
         <li>
           <a className="tile tile-sm" href="#/map">
             <span className="tile-icon" aria-hidden="true">

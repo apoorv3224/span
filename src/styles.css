@@ -954,3 +954,11 @@ a.info-row:hover strong { text-decoration: underline; }
 .scan-text .meta { font-size: 0.875rem; }
 .scan-actions { grid-column: 2; display: flex; gap: var(--s2); }
 .grid-3 .tile-sm strong { font-size: 0.8125rem; line-height: 1.25; }
+.mini-wide { grid-column: 1 / -1; }
+.tile-row { flex-direction: row; align-items: center; min-height: 72px; }
+.tile-row .info-text { flex: 1; }
+.tile-row > svg { color: var(--ink-3); }
+.org-list { display: flex; flex-direction: column; gap: var(--s3); }
+.org-people { list-style: none; margin: 0; padding: 0 var(--s5) var(--s3); }
+.org-people li + li .info-row { border-top: 1px solid var(--line); }
+.org-people .info-row:first-child { border-top: 1px solid var(--line); }
