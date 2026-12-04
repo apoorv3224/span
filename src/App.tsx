@@ -1,13 +1,51 @@
+import { Hammer } from 'lucide-react'
+import { Nav } from './components/Nav'
+import { useRoute, usePage } from './lib/router'
+import Home from './screens/Home'
+import Agenda from './screens/Agenda'
+
 export default function App() {
+  const [page = '', arg] = useRoute()
+  const tab = ['agenda', 'plan', 'share', 'session'].includes(page) ? 'agenda' : ['saved'].includes(page) ? 'saved' : page === 'me' ? 'me' : ''
+
+  let screen
+  if (page === '') screen = <Home />
+  else if (page === 'agenda') screen = <Agenda dayId={arg} />
+  else screen = <Soon page={page} />
+
   return (
     <div className="shell">
-      <main className="placeholder">
-        <img src="./icon-512.png" alt="" width={96} height={96} className="logo" />
-        <h1>Span</h1>
-        <p>Feel at home at CHI 2027.</p>
-        <p className="muted">Pittsburgh · 10 to 14 May 2027</p>
-        <p className="muted small">Being built. Check back soon.</p>
-      </main>
+      <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.querySelector<HTMLElement>('main h1')?.focus() }}>
+        Skip to content
+      </a>
+      {screen}
+      <Nav current={tab} />
     </div>
+  )
+}
+
+const soonNames: Record<string, string> = {
+  saved: 'Saved',
+  me: 'Me',
+  scan: 'Scan to network',
+  session: 'Session detail',
+  plan: 'Planner questions',
+  share: 'Take your plan with you',
+}
+
+function Soon({ page }: { page: string }) {
+  const name = soonNames[page] ?? 'Not found'
+  usePage(name)
+  return (
+    <main id="main" className="page">
+      <h1 tabIndex={-1}>{name}</h1>
+      <div className="card empty">
+        <Hammer size={28} aria-hidden="true" />
+        <p>This screen comes in a later step.</p>
+        <a className="btn btn-dark" href="#/">
+          Back to Home
+        </a>
+      </div>
+    </main>
   )
 }

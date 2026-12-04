@@ -1,0 +1,80 @@
+import { useSyncExternalStore } from 'react'
+
+/**
+ * Everything the user enters lives only in this browser (localStorage).
+ * Nothing is ever sent to a server.
+ */
+
+export type Energy = 'high' | 'medium' | 'low'
+export type Prefs = {
+  topics: string[]
+  people: string[]
+  firstChi: boolean
+  meetups: string[]
+  energy: Energy
+  planBreak: boolean
+}
+export type Card = { name: string; role: string; from: string; askMeAbout: string }
+export type BlockEdit = { order?: string[]; removed?: string[]; rest?: boolean }
+export type State = {
+  card: Card
+  prefs: Prefs
+  plan: Record<string, BlockEdit>
+  checklist: string[]
+  demoTime: string
+}
+
+export const KENJI: Card = {
+  name: 'Kenji Park',
+  role: 'PhD student, Seoul National University',
+  from: 'Seoul, South Korea',
+  askMeAbout: 'Accessible maps, blind navigation, Korean food in Pittsburgh',
+}
+
+const defaults: State = {
+  card: KENJI,
+  prefs: { topics: ['access', 'ai', 'health'], people: [], firstChi: true, meetups: [], energy: 'medium', planBreak: true },
+  plan: {},
+  checklist: [],
+  demoTime: 'tue',
+}
+
+const KEY = 'span.v1'
+let state: State = load()
+const listeners = new Set<() => void>()
+
+function load(): State {
+  try {
+    const raw = localStorage.getItem(KEY)
+    if (raw) return { ...defaults, ...JSON.parse(raw) }
+  } catch {
+    /* ignore broken storage */
+  }
+  return defaults
+}
+
+export function setState(fn: (s: State) => State) {
+  state = fn(state)
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state))
+  } catch {
+    /* storage full or blocked: keep working in memory */
+  }
+  listeners.forEach((l) => l())
+}
+
+export function useStore<T>(select: (s: State) => T): T {
+  return useSyncExternalStore(
+    (l) => {
+      listeners.add(l)
+      return () => listeners.delete(l)
+    },
+    () => select(state),
+  )
+}
+
+export const getState = () => state
+
+export function editBlock(key: string, fn: (e: BlockEdit) => BlockEdit) {
+  setState((s) => ({ ...s, plan: { ...s.plan, [key]: fn(s.plan[key] ?? {}) } }))
+}
