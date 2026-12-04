@@ -99,7 +99,7 @@ function QuickLinks({ onVenue }: { onVenue: () => void }) {
         <span className="tile-icon" aria-hidden="true">
           <MapPin size={20} />
         </span>
-        <strong>Venue</strong>
+        <strong>View Venue</strong>
       </button>
       <a className="tile tile-sm" href="#/schedule">
         <span className="tile-icon" aria-hidden="true">
@@ -111,9 +111,7 @@ function QuickLinks({ onVenue }: { onVenue: () => void }) {
         <span className="tile-icon" aria-hidden="true">
           <Globe size={20} />
         </span>
-        <strong>
-          Official site <ArrowUpRight size={14} aria-hidden="true" />
-        </strong>
+        <strong>Official site</strong>
         <span className="sr-only">(opens in a new tab)</span>
       </a>
     </nav>
