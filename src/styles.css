@@ -613,7 +613,7 @@ button.tile { border: 0; cursor: pointer; }
 .venue-times .meta { font-size: 0.8125rem; }
 .venue-time { display: inline-block; min-width: 46px; font-weight: 650; font-variant-numeric: tabular-nums; }
 /* Watch teaser pill: light CHI yellow, see-through */
-.glass-bar { background: rgba(255, 233, 160, 0.72); border: 1px solid rgba(255, 245, 210, 0.7); color: var(--ink); }
+.glass-bar { background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(255, 255, 255, 0.8); color: var(--ink); }
 .glass-bar .play-dot { background: #14161b; color: #fff; }
 /* Countdown */
 .countdown { display: flex; flex-direction: column; gap: var(--s3); padding-top: var(--s2); }
