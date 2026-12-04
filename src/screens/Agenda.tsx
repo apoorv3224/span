@@ -223,7 +223,7 @@ function SessionBlock({ b, onChange }: { b: PlannedBlock; onChange: (msg: string
     return (
       <div className="card card-big tap-card">
         <div className="card-head">
-          <BigTag />
+          <BigTag s={s} />
           <span className="meta" style={{ display: 'inline-flex', gap: 4, alignItems: 'center', fontSize: '0.8125rem' }}>
             <Lock size={13} aria-hidden="true" /> Stays in your plan
           </span>

@@ -1,5 +1,5 @@
-import { Hand, CalendarCheck, Moon, Sprout, Star, X, Award, CalendarRange, Map, MessagesSquare, RotateCcw, UserRound, UsersRound, ScanLine, QrCode, ArrowRight, Coffee, Sparkles, Utensils, ChevronRight } from 'lucide-react'
-import { days, isSmall, lunch, sessions, type Session } from '../lib/data'
+import { Hand, Sprout, Star, X, Award, CalendarRange, Map, MessagesSquare, RotateCcw, UserRound, UsersRound, ScanLine, QrCode, ArrowRight, Coffee, Sparkles, ChevronRight } from 'lucide-react'
+import { days, isSmall, sessions, type Session } from '../lib/data'
 import { dayById, firstChoice, planDay } from '../lib/planner'
 import { usePage } from '../lib/router'
 import { resetAll, setState, useStore } from '../lib/store'
@@ -10,7 +10,7 @@ import { DemoClock } from '../components/DemoClock'
 import BeforeChi, { DiscordSheet } from './HomeBefore'
 import { Stories } from '../components/Stories'
 import { SCANNED_ME } from './Saved'
-import { Avatar, SmallRoomWarning, Tags, VenueChips } from '../components/ui'
+import { bigLabel, Avatar, SmallRoomWarning, Tags, VenueChips } from '../components/ui'
 
 const blockOf = (s: Session) => dayById(s.day).blocks.find((b) => b.id === s.block)!
 
@@ -230,28 +230,18 @@ function DuringChi({ now }: { now: Now }) {
   const onNow = hero && toMin(hero.block.start) <= now.minutes
   const yesterday = now.dayIndex > 0 ? day : undefined
 
-  // Everything else worth knowing today, as short rows.
-  type Row = { key: string; time: string; title: string; href: string; icon: ReactNode; label?: string }
+  // The day's highlights only: plenaries, special events and newcomer events. No breaks, at most 4.
+  type Row = { key: string; time: string; title: string; href: string; icon: ReactNode; label: string }
   const rows: Row[] = []
-  for (const b of sessionBlocks) {
-    if (b === hero || toMin(b.block.end) <= now.minutes) continue
-    const s = firstChoice(b)
-    if (s) rows.push({ key: b.key, time: b.block.start, title: s.title, href: `#/session/${s.id}`, icon: s.bigMoment ? <Star size={18} /> : <CalendarCheck size={18} />, label: s.bigMoment ? 'Big moment' : 'Your 1st choice' })
-    else if (b.rest) rows.push({ key: b.key, time: b.block.start, title: 'Free block, time to rest', href: `#/agenda/${day.id}`, icon: <Moon size={18} />, label: 'Rest' })
-  }
   for (const s of sessions) {
-    if (s.day !== day.id) continue
+    if (s.day !== day.id || heroSession?.id === s.id) continue
     const blk = blockOf(s)
-    if (toMin(blk.end) <= now.minutes || rows.some((r) => r.href === `#/session/${s.id}`) || heroSession?.id === s.id) continue
-    if (s.bigMoment || (s.newcomer && prefs.firstChi) || blk.kind === 'evening')
-      rows.push({ key: s.id, time: blk.start, title: s.title, href: `#/session/${s.id}`, icon: s.newcomer ? <Sprout size={18} /> : <Star size={18} />, label: s.newcomer ? 'For newcomers' : 'Big moment' })
-  }
-  for (const b of blocks) {
-    if (toMin(b.block.end) <= now.minutes) continue
-    if (b.block.kind === 'lunch') rows.push({ key: b.key, time: b.block.start, title: `Lunch at the ${lunch.where.split(',')[0]}`, href: '#/map/lunch', icon: <Utensils size={18} />, label: 'Lunch' })
-    if (b.block.kind === 'break') rows.push({ key: b.key, time: b.block.start, title: 'Coffee break', href: '#/map/coffee', icon: <Coffee size={18} />, label: 'Break' })
+    if (toMin(blk.end) <= now.minutes) continue
+    if (s.bigMoment) rows.push({ key: s.id, time: blk.start, title: s.title, href: `#/session/${s.id}`, icon: <Star size={18} />, label: bigLabel(s) })
+    else if (s.newcomer && prefs.firstChi) rows.push({ key: s.id, time: blk.start, title: s.title, href: `#/session/${s.id}`, icon: <Sprout size={18} />, label: 'For newcomers' })
   }
   rows.sort((x, y) => toMin(x.time) - toMin(y.time))
+  rows.splice(4)
 
   return (
     <>
@@ -296,7 +286,7 @@ function DuringChi({ now }: { now: Now }) {
 
       {rows.length > 0 && (
         <section className="section" aria-labelledby="today-h">
-          <h2 id="today-h">Also today</h2>
+          <h2 id="today-h">Today&rsquo;s highlights</h2>
           <ul className="info-list card">
             {rows.map((r) => (
               <li key={r.key}>
@@ -307,8 +297,7 @@ function DuringChi({ now }: { now: Now }) {
                   <span className="info-text">
                     <strong>{r.title}</strong>
                     <span className="meta">
-                      {toMin(r.time) <= now.minutes ? 'On now' : r.time}
-                      {r.label && ` · ${r.label}`}
+                      {toMin(r.time) <= now.minutes ? 'On now' : r.time} · {r.label}
                     </span>
                   </span>
                   <ChevronRight size={20} aria-hidden="true" />

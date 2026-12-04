@@ -10,11 +10,14 @@ export const NewcomerTag = () => (
   </span>
 )
 
-/** Big shared moment marker. */
-export const BigTag = () => (
+/** What CHI calls its shared moments: keynotes and awards are plenaries, receptions and parties are special events. */
+export const bigLabel = (s?: Session) => (s && (s.type === 'Reception' || s.type === 'Posters') ? 'Special event' : 'Plenary')
+
+/** Shared moment marker. */
+export const BigTag = ({ s }: { s?: Session }) => (
   <span className="tag tag-big">
     <Star size={15} aria-hidden="true" strokeWidth={2.2} />
-    Big moment
+    {bigLabel(s)}
   </span>
 )
 
@@ -31,7 +34,7 @@ export function Tags({ s }: { s: Session }) {
     <div className="chips">
       {s.presenting && <PresentingTag />}
       {s.newcomer && <NewcomerTag />}
-      {s.bigMoment && <BigTag />}
+      {s.bigMoment && <BigTag s={s} />}
     </div>
   )
 }
