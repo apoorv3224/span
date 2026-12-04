@@ -19,7 +19,7 @@ export type Prefs = {
   newcomerSessions: boolean
 }
 /** role is the position, org the university or company. */
-export type Card = { name: string; role: string; org?: string; from: string; askMeAbout: string; linkedin?: string; openToWork?: boolean; field?: string }
+export type Card = { name: string; role: string; org?: string; from: string; askMeAbout: string; linkedin?: string; openToWork?: boolean; field?: string; languages?: string[] }
 export type SavedPerson = Card & {
   id: string
   /** How we met: scanned their Span code, scanned their CHI badge, or they scanned mine. */
@@ -28,7 +28,7 @@ export type SavedPerson = Card & {
   note: string
   savedAt: string
 }
-export type ManualContrib = { id: string; kind: string; title: string; day: string; time: string; room: string }
+export type ManualContrib = { id: string; kind: string; title: string; day: string; time: string; room: string; session?: string; track?: string }
 export type Contribs = { confirmed: string[]; manual: ManualContrib[]; none?: boolean }
 export type BlockEdit = { order?: string[]; removed?: string[]; rest?: boolean }
 export type State = {
@@ -56,11 +56,12 @@ export const KENJI: Card = {
   name: 'Kenji Park',
   role: 'PhD student',
   org: 'Seoul National University',
-  from: 'Seoul, South Korea',
+  from: 'South Korea',
   askMeAbout: 'Accessible maps, blind navigation, Korean food in Pittsburgh',
   linkedin: 'https://www.linkedin.com/in/kenji-park-demo',
   openToWork: true,
   field: 'Accessibility',
+  languages: ['Korean', 'English'],
 }
 
 export const EMPTY_CARD: Card = { name: '', role: '', org: '', from: '', askMeAbout: '' }

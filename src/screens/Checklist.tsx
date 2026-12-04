@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, ChevronLeft } from 'lucide-react'
+import { Check, ChevronLeft, PartyPopper } from 'lucide-react'
 import { Success } from '../components/Stepper'
 import { OFFICIAL_SITE } from '../lib/mine'
 import { go, usePage } from '../lib/router'
@@ -55,12 +55,11 @@ export default function Checklist() {
 
       {all &&
         (ready ? (
-          <div className="card ready-done">
-            <span className="done-circle" aria-hidden="true">
-              <Check size={20} strokeWidth={3} />
-            </span>
+          <div className="all-set" role="status">
+            <PartyPopper size={22} aria-hidden="true" />
             <p>
               <strong>You&rsquo;re all set for Day 1</strong>
+              <span>See you in Pittsburgh</span>
             </p>
           </div>
         ) : (

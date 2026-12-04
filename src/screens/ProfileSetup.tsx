@@ -1,16 +1,17 @@
 import { useState, type ChangeEvent } from 'react'
-import { Briefcase, Camera, FileText, History, Sparkles, Sprout, Trash2, UserRound } from 'lucide-react'
+import { Briefcase, Camera, Check, FileText, History, Plus, Sparkles, Sprout, Trash2, UserRound } from 'lucide-react'
 import { go, usePage } from '../lib/router'
 import { tasksDone } from './HomeBefore'
 import { cleanLinkedIn, getState, KENJI, RESUME_KEY, setState, useStore, type Card } from '../lib/store'
 import { MyAvatar, shrinkPhoto } from '../components/ui'
 import { Field, focusTitle, Option, Step, StepperShell, Success } from '../components/Stepper'
 
-const TOTAL = 5
+const TOTAL = 6
 const MAX_RESUME = 2 * 1024 * 1024
+const LANGS = ['English', 'Spanish', 'Mandarin', 'Hindi', 'French', 'German', 'Japanese', 'Korean', 'Portuguese', 'Arabic']
 const FIELDS = ['Accessibility', 'UX research', 'Interaction design', 'AI and LLMs', 'Health tech', 'Visualisation', 'Learning sciences', 'Games']
 
-/** Fill your profile: four short steps. Every step can be skipped. Nothing leaves the phone. */
+/** Fill your profile: six short steps. Every step can be skipped. Nothing leaves the phone. */
 export default function ProfileSetup() {
   const saved = useStore((s) => s.card)
   const prefs = useStore((s) => s.prefs)
@@ -106,7 +107,9 @@ export default function ProfileSetup() {
           </Step>
         )}
 
-        {step === 3 && (
+        {step === 3 && <PlaceStep card={card} setCard={setCard} />}
+
+        {step === 4 && (
           <Step title="Is this your first CHI?" hint="We’ll suggest newcomer sessions and meet-ups.">
             <fieldset className="setup-q">
               <legend className="sr-only">Is this your first CHI?</legend>
@@ -122,7 +125,7 @@ export default function ProfileSetup() {
           </Step>
         )}
 
-        {step === 4 && <WorkStep card={card} setCard={setCard} resume={resume} />}
+        {step === 5 && <WorkStep card={card} setCard={setCard} resume={resume} />}
 
         {error && (
           <p className="warning" role="alert">
@@ -266,5 +269,58 @@ function PhotoPicker() {
       </p>
       {note.startsWith('Please') || note.startsWith('That') ? <p className="warning photo-warn" role="alert">{note}</p> : null}
     </div>
+  )
+}
+
+function PlaceStep({ card, setCard }: { card: Card; setCard: (c: Card) => void }) {
+  const [text, setText] = useState('')
+  const langs = card.languages ?? []
+  const toggle = (l: string) => setCard({ ...card, languages: langs.includes(l) ? langs.filter((x) => x !== l) : [...langs, l].slice(0, 6) })
+  const add = () => {
+    const t = text.trim().slice(0, 30)
+    if (t && !langs.some((l) => l.toLowerCase() === t.toLowerCase())) setCard({ ...card, languages: [...langs, t].slice(0, 6) })
+    setText('')
+  }
+  const extra = langs.filter((l) => !LANGS.includes(l))
+  return (
+    <Step title="Where are you from, and what do you speak?" hint="Helps people find others from home, or chat in their own language.">
+      <Field id="s-from" label="Country">
+        <input id="s-from" className="input" value={card.from} onChange={(e) => setCard({ ...card, from: e.target.value.slice(0, 60) })} placeholder="India, South Korea…" autoComplete="country-name" />
+      </Field>
+      <div className="setup-q" role="group" aria-labelledby="lang-q">
+        <p className="setup-label" id="lang-q">Languages you speak</p>
+        <div className="chips setup-chips">
+          {[...LANGS, ...extra].map((l) => {
+            const on = langs.includes(l)
+            return (
+              <button key={l} className="filter" aria-pressed={on} onClick={() => toggle(l)}>
+                {on && <Check size={14} aria-hidden="true" />}
+                {l}
+              </button>
+            )
+          })}
+        </div>
+        <form
+          className="add-row"
+          onSubmit={(e) => {
+            e.preventDefault()
+            add()
+          }}
+        >
+          <label htmlFor="s-lang" className="sr-only">
+            Another language
+          </label>
+          <input id="s-lang" className="input" value={text} onChange={(e) => setText(e.target.value)} placeholder="Another language" />
+          <button className="btn btn-dark add-btn" type="submit" aria-label="Add language">
+            <Plus size={20} aria-hidden="true" />
+          </button>
+        </form>
+        {langs.length > 0 && (
+          <p className="meta" aria-live="polite" style={{ fontSize: '0.875rem' }}>
+            You speak {langs.join(', ')}
+          </p>
+        )}
+      </div>
+    </Step>
   )
 }

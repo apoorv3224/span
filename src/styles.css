@@ -754,3 +754,30 @@ button.tile { border: 0; cursor: pointer; }
 .photo-pick .photo-badge { width: 40px; height: 40px; right: 2px; bottom: 2px; }
 .photo-text { align-items: center; }
 .reset-btn { margin-top: var(--s4); }
+.nav ul { grid-template-columns: repeat(5, 1fr); }
+
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.125rem; letter-spacing: -0.02em; margin-bottom: calc(-1 * var(--s2)); }
+.brand-mark { width: 22px; height: 22px; border-radius: 7px; background: linear-gradient(135deg, var(--chi-yellow) 0 50%, var(--ink) 50% 100%); }
+.all-set { display: flex; align-items: center; gap: var(--s3); background: #0b6b45; color: #fff; border-radius: var(--r-lg); padding: var(--s4) var(--s5); }
+.all-set p { display: flex; flex-direction: column; }
+.all-set span { font-size: 0.875rem; color: #d3eee0; }
+
+.reward-grid { list-style: none; padding: 0; }
+.tile-num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; font-size: 0.8125rem; }
+.tile-done .tile-num { background: #0b6b45; }
+.tile-locked { opacity: 1; background: #f3f1ea; color: #5b5f69; box-shadow: none; border: 1px dashed #b9b5a8; cursor: not-allowed; }
+.tile-locked .tile-num { background: #8a8d96; }
+.tile-locked .tile-icon { background: #e6e3da; color: #5b5f69; }
+.lock-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #e6e3da; color: #4a4d55; }
+.tile-hint { font-size: 0.75rem; color: #5b5f69; }
+
+.search-box { position: relative; }
+.search-box svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-2); pointer-events: none; }
+.search-box .input { padding-left: 42px; }
+.search-results { list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: var(--r-md, 14px); overflow: hidden; max-height: 46vh; overflow-y: auto; background: #fff; }
+.search-results li + li { border-top: 1px solid var(--line); }
+.search-hit { display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left; padding: 12px 14px; min-height: 44px; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; }
+.search-hit:hover, .search-hit:focus-visible { background: var(--surface-2); }
+.search-hit:disabled { opacity: 0.6; cursor: default; }
+.search-hit .meta { font-size: 0.8125rem; }
+.search-none { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; }

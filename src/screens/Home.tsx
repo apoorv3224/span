@@ -1,4 +1,4 @@
-import { RotateCcw, UserRound, UsersRound, ArrowRight, Coffee, ScanLine, QrCode, Sparkles, Utensils, ChevronRight } from 'lucide-react'
+import { RotateCcw, UserRound, ArrowRight, Coffee, Sparkles, Utensils, ChevronRight } from 'lucide-react'
 import { days, isSmall, lunch, sessions, type Session, type Day } from '../lib/data'
 import { dayById, firstChoice, planDay } from '../lib/planner'
 import { usePage } from '../lib/router'
@@ -24,6 +24,10 @@ export default function Home() {
 
   return (
     <main id="main" className="page">
+      <p className="brand" aria-label="Span">
+        <span className="brand-mark" aria-hidden="true" />
+        Span
+      </p>
       <header className="home-head">
         <a className="me-link" href="#/me" aria-label={card.name ? `My profile, ${card.name}` : 'My profile'}>
           {photo ? (
@@ -42,7 +46,6 @@ export default function Home() {
         </span>
       </header>
 
-      {now.phase !== 'before' && <ScanHero />}
       {now.phase === 'during' && <BadgeAlert />}
 
       {now.phase === 'before' && <BeforeChi />}
@@ -59,27 +62,6 @@ export default function Home() {
   )
 }
 
-function ScanHero() {
-  return (
-    <section className="scan-hero dark" aria-labelledby="scan-title">
-      <h2 id="scan-title" className="scan-title">
-        <span className="scan-icon" aria-hidden="true">
-          <UsersRound size={20} />
-        </span>
-        Scan to network
-      </h2>
-      <nav className="scanner-switch home-switch" aria-label="Scan to network">
-        <a href="#/scan/camera" className="on">
-          <ScanLine size={18} aria-hidden="true" /> Scan
-        </a>
-        <a href="#/scan/code">
-          <QrCode size={18} aria-hidden="true" /> My code
-        </a>
-      </nav>
-    </section>
-  )
-}
-
 function BadgeAlert() {
   const names = ['Amara Okafor', 'Lukas Becker', 'Mei Chen']
   return (
@@ -89,7 +71,7 @@ function BadgeAlert() {
           <Avatar key={n} name={n} i={i} />
         ))}
       </span>
-      <p>3 people scanned your badge. Save them?</p>
+      <p>3 people scanned your badge. Take a look</p>
       <ChevronRight size={20} aria-hidden="true" />
     </a>
   )

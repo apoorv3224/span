@@ -178,6 +178,7 @@ export default function Scan() {
                     <MapPin size={14} aria-hidden="true" /> {found.from}
                   </p>
                 )}
+                {found.languages && found.languages.length > 0 && <p className="meta">Speaks {found.languages.join(', ')}</p>}
                 {found.askMeAbout && (
                   <p style={{ display: 'flex', gap: 6, marginTop: 6, fontSize: '0.9375rem' }}>
                     <MessageCircle size={16} aria-hidden="true" style={{ flex: 'none', marginTop: 3 }} />

@@ -1,8 +1,9 @@
-import { Bookmark, CalendarDays, Home, UserRound } from 'lucide-react'
+import { Bookmark, CalendarDays, Home, QrCode, UserRound } from 'lucide-react'
 
 const items = [
   { id: '', label: 'Home', Icon: Home },
   { id: 'agenda', label: 'Agenda', Icon: CalendarDays },
+  { id: 'scan/camera', label: 'Scan', Icon: QrCode },
   { id: 'saved', label: 'Saved', Icon: Bookmark },
   { id: 'me', label: 'Me', Icon: UserRound },
 ]

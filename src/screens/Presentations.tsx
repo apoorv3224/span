@@ -1,17 +1,17 @@
-import { useCallback, useState, type FormEvent } from 'react'
-import { CalendarDays, Check, ChevronLeft, Clock, Mic, Plus, Trash2 } from 'lucide-react'
+import { useCallback, useState } from 'react'
+import { CalendarDays, Check, ChevronLeft, Clock, Mic, Plus, Search, Trash2 } from 'lucide-react'
 import { dayById } from '../lib/planner'
 import { myTalks, OFFICIAL_PROGRAMME } from '../lib/mine'
 import { go, usePage } from '../lib/router'
-import { getState, setState, useStore, type ManualContrib } from '../lib/store'
+import { getState, setState, useStore } from '../lib/store'
 import { prettyDate } from '../lib/time'
 import { VenueChips, SmallRoomWarning } from '../components/ui'
-import { days, isSmall } from '../lib/data'
+import { days, isSmall, sessions, type Session, type Talk } from '../lib/data'
 import { External, tasksDone } from './HomeBefore'
 import { Sheet } from '../components/Sheet'
 import { Success } from '../components/Stepper'
 
-const KINDS = ['Paper', 'Poster', 'Demo', 'Panel', 'Workshop', 'Journal', 'Student research', 'Other']
+const KINDS = ['Paper', 'Poster', 'Demo', 'Panel', 'Journal', 'Student research', 'Other']
 
 const markDone = () => setState((s) => ({ ...s, tasks: s.tasks.includes('talks') ? s.tasks : [...s.tasks, 'talks'] }))
 
@@ -87,7 +87,7 @@ export default function Presentations() {
               </p>
               <p className="meta">
                 {card.name
-                  ? `We looked for “${card.name}” in the programme. Add your contributions by hand, and we’ll keep them in your agenda.`
+                  ? `We looked for “${card.name}” in the programme. Search the programme to add yours, and we’ll keep them in your agenda.`
                   : 'We use your profile name to find your papers, posters, demos and panels.'}
               </p>
               {!card.name && (
@@ -100,7 +100,7 @@ export default function Presentations() {
           {contribs.manual.length > 0 && <ManualList />}
           <div className="contrib-actions">
             <button className="btn btn-soft btn-block" onClick={() => setAdding(true)}>
-              <Plus size={18} aria-hidden="true" /> Add one by hand
+              <Plus size={18} aria-hidden="true" /> Find and add one
             </button>
             {found.length === 0 && contribs.manual.length > 0 && (
               <button
@@ -202,6 +202,11 @@ function ManualList() {
           <div style={{ flex: 1, minWidth: 0 }}>
             <span className="kicker">{m.kind}, added by you</span>
             <h2 style={{ fontSize: '1.0625rem' }}>{m.title}</h2>
+            {m.track && (
+              <p className="meta" style={{ fontSize: '0.875rem' }}>
+                In {m.session ? <a href={`#/session/${m.session}`}>{m.track}</a> : m.track}
+              </p>
+            )}
             <p className="meta" style={{ fontSize: '0.875rem' }}>
               {prettyDate(dayById(m.day).date)}
               {m.time && `, ${m.time}`}
@@ -221,65 +226,108 @@ function ManualList() {
   )
 }
 
+/** Which programme session types count as each kind of contribution. */
+const KIND_TYPES: Record<string, string[]> = {
+  Paper: ['Papers'],
+  Poster: ['Posters'],
+  Demo: ['Interactive demos'],
+  Panel: ['Panel'],
+  Journal: ['Journals'],
+  'Student research': ['Student research competition'],
+}
+
 function AddSheet({ onClose }: { onClose: () => void }) {
-  const [m, setM] = useState<Omit<ManualContrib, 'id'>>({ kind: 'Paper', title: '', day: 'mon', time: '', room: '' })
-  const [error, setError] = useState('')
-  const save = (e: FormEvent) => {
-    e.preventDefault()
-    if (!m.title.trim()) return setError('Add a title.')
-    setState((s) => ({ ...s, contribs: { ...s.contribs, none: false, manual: [...s.contribs.manual, { ...m, title: m.title.trim().slice(0, 140), id: `c${Date.now().toString(36)}` }] } }))
+  const [kind, setKind] = useState('Paper')
+  const [q, setQ] = useState('')
+  const manual = useStore((s) => s.contribs.manual)
+  const have = manual.map((m) => m.title)
+  const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const results =
+    words.length === 0
+      ? []
+      : sessions
+          .filter((s) => !KIND_TYPES[kind] || KIND_TYPES[kind].includes(s.type))
+          .flatMap((s) => s.talks.map((t) => ({ s, t })))
+          .filter(({ t }) => words.every((w) => t.title.toLowerCase().includes(w)))
+          .slice(0, 8)
+
+  const choose = (s: Session, t: Talk) => {
+    setState((st) => ({
+      ...st,
+      contribs: {
+        ...st.contribs,
+        none: false,
+        manual: st.contribs.manual.some((m) => m.title === t.title)
+          ? st.contribs.manual
+          : [...st.contribs.manual, { id: `c${Date.now().toString(36)}`, kind, title: t.title, day: s.day, time: t.time, room: s.room, session: s.id, track: s.title }],
+      },
+    }))
     onClose()
   }
+
   return (
     <Sheet title="Add a contribution" onClose={onClose}>
-      <form className="add-form" onSubmit={save} noValidate>
-        <fieldset className="setup-q">
-          <legend>What kind?</legend>
+      <div className="add-form">
+        <div className="setup-q" role="group" aria-labelledby="kind-q">
+          <p className="setup-label" id="kind-q">
+            1. What kind?
+          </p>
           <div className="chips setup-chips">
             {KINDS.map((k) => (
-              <button type="button" key={k} className="filter" aria-pressed={m.kind === k} onClick={() => setM({ ...m, kind: k })}>
+              <button type="button" key={k} className="filter" aria-pressed={kind === k} onClick={() => setKind(k)}>
                 {k}
               </button>
             ))}
           </div>
-        </fieldset>
-        <div className="field">
-          <label htmlFor="c-title">Title</label>
-          <input id="c-title" className="input" value={m.title} onChange={(e) => setM({ ...m, title: e.target.value })} />
-        </div>
-        <div className="field-row">
-          <div className="field">
-            <label htmlFor="c-day">Day</label>
-            <select id="c-day" className="input" value={m.day} onChange={(e) => setM({ ...m, day: e.target.value })}>
-              {days.map((d, i) => (
-                <option key={d.id} value={d.id}>
-                  Day {i + 1}, {d.short} {Number(d.date.slice(8))}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="field">
-            <label htmlFor="c-time">
-              Time <span className="meta">(optional)</span>
-            </label>
-            <input id="c-time" className="input" type="time" value={m.time} onChange={(e) => setM({ ...m, time: e.target.value })} />
-          </div>
         </div>
         <div className="field">
-          <label htmlFor="c-room">
-            Room <span className="meta">(optional)</span>
-          </label>
-          <input id="c-room" className="input" value={m.room} onChange={(e) => setM({ ...m, room: e.target.value })} placeholder="Hall A, Room 306…" />
+          <label htmlFor="c-search">2. Search its title in the programme</label>
+          <div className="search-box">
+            <Search size={18} aria-hidden="true" />
+            <input
+              id="c-search"
+              className="input"
+              type="search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="A few words from the title"
+              autoComplete="off"
+              aria-controls="c-results"
+              aria-describedby="c-count"
+            />
+          </div>
         </div>
-        {error && (
-          <p className="warning" role="alert">
-            {error}
-          </p>
+        <p id="c-count" className="sr-only" aria-live="polite">
+          {words.length ? `${results.length} ${results.length === 1 ? 'match' : 'matches'}` : ''}
+        </p>
+        {words.length > 0 && (
+          <ul id="c-results" className="search-results" aria-label="Matches">
+            {results.map(({ s, t }) => {
+              const added = have.includes(t.title)
+              return (
+                <li key={s.id + t.title}>
+                  <button className="search-hit" onClick={() => choose(s, t)} disabled={added}>
+                    <strong>{t.title}</strong>
+                    <span className="meta">
+                      {s.title} · Day {days.findIndex((d) => d.id === s.day) + 1}, {t.time} · {s.room}
+                    </span>
+                    {added && <span className="meta">Already added</span>}
+                  </button>
+                </li>
+              )
+            })}
+            {results.length === 0 && (
+              <li className="search-none">
+                <strong>No {kind === 'Other' ? '' : kind.toLowerCase() + ' '}titles match</strong>
+                <span className="meta">Try fewer words, or pick another kind.</span>
+              </li>
+            )}
+          </ul>
         )}
-        <button className="btn btn-dark btn-block" type="submit">
-          Add
-        </button>
-      </form>
+        <p className="meta" style={{ fontSize: '0.875rem' }}>
+          Not in the programme yet? It updates as CHI confirms sessions. <a href={OFFICIAL_PROGRAMME} target="_blank" rel="noopener noreferrer">Check the official programme</a>.
+        </p>
+      </div>
     </Sheet>
   )
 }

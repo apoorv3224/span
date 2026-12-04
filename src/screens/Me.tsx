@@ -89,6 +89,14 @@ export default function Me() {
             <dd>{card.field || <span className="meta">Not added</span>}</dd>
           </div>
           <div>
+            <dt>From</dt>
+            <dd>{card.from || <span className="meta">Not added</span>}</dd>
+          </div>
+          <div>
+            <dt>Speaks</dt>
+            <dd>{card.languages?.length ? card.languages.join(', ') : <span className="meta">Not added</span>}</dd>
+          </div>
+          <div>
             <dt>CHI</dt>
             <dd>{prefs.firstChi ? 'First time at CHI' : 'Been before'}</dd>
           </div>

@@ -1,6 +1,6 @@
 import { useCallback, useState, type ReactNode } from 'react'
 import {
-  ArrowUpRight, Bus, CalendarCheck, CalendarDays, CalendarRange, Check, ChevronRight, Coffee, Footprints, Gift, Globe, Landmark, ListChecks, MapPin, Mic, UserRoundPen, Utensils,
+  ArrowUpRight, Bus, CalendarCheck, CalendarDays, CalendarRange, Check, ChevronRight, Coffee, Footprints, Gift, Globe, Info, Landmark, ListChecks, Lock, MapPin, MessagesSquare, Mic, Sprout, UsersRound, UserRoundPen, Utensils,
 } from 'lucide-react'
 import { OFFICIAL_ATTENDEES, OFFICIAL_SITE, VENUE } from '../lib/mine'
 import { useStore, type State } from '../lib/store'
@@ -23,7 +23,7 @@ export const External = ({ href, children, className = 'link-btn' }: { href: str
   </a>
 )
 
-type Drawer = 'venue' | 'food' | 'pgh' | null
+type Drawer = 'discord' | 'about' | 'food' | 'pgh' | null
 
 export default function BeforeChi() {
   const [drawer, setDrawer] = useState<Drawer>(null)
@@ -32,11 +32,21 @@ export default function BeforeChi() {
     <>
       <Countdown />
       <Teaser />
-      <QuickLinks onVenue={() => setDrawer('venue')} />
+      <QuickLinks onDiscord={() => setDrawer('discord')} />
       <RewardTasks />
       <section className="section" aria-labelledby="good-title">
         <h2 id="good-title">Good to know</h2>
         <div className="info-list card">
+          <button className="info-row" onClick={() => setDrawer('about')} aria-haspopup="dialog">
+            <span className="tile-icon" aria-hidden="true">
+              <Info size={20} />
+            </span>
+            <span className="info-text">
+              <strong>Know more about CHI</strong>
+              <span className="meta">What it is and who runs it</span>
+            </span>
+            <ChevronRight size={20} aria-hidden="true" />
+          </button>
           <button className="info-row" onClick={() => setDrawer('food')} aria-haspopup="dialog">
             <span className="tile-icon" aria-hidden="true">
               <Utensils size={20} />
@@ -60,7 +70,8 @@ export default function BeforeChi() {
         </div>
       </section>
 
-      {drawer === 'venue' && <VenueSheet onClose={close} />}
+      {drawer === 'discord' && <DiscordSheet onClose={close} />}
+      {drawer === 'about' && <AboutSheet onClose={close} />}
       {drawer === 'food' && <FoodSheet onClose={close} />}
       {drawer === 'pgh' && <PittsburghSheet onClose={close} />}
     </>
@@ -101,14 +112,14 @@ function Countdown() {
 
 /* ---------- Three quick links ---------- */
 
-function QuickLinks({ onVenue }: { onVenue: () => void }) {
+function QuickLinks({ onDiscord }: { onDiscord: () => void }) {
   return (
     <nav aria-label="Conference basics" className="grid-3">
-      <button className="tile tile-sm" onClick={onVenue} aria-haspopup="dialog">
+      <button className="tile tile-sm" onClick={onDiscord} aria-haspopup="dialog">
         <span className="tile-icon" aria-hidden="true">
-          <MapPin size={20} />
+          <MessagesSquare size={20} />
         </span>
-        <strong>View Venue</strong>
+        <strong>Discord groups</strong>
       </button>
       <a className="tile tile-sm" href="#/schedule">
         <span className="tile-icon" aria-hidden="true">
@@ -166,7 +177,7 @@ function RewardTasks() {
         </span>
         <div>
           <h2 id="reward-title">Unlock a surprise at CHI</h2>
-          <p className="meta">Finish these 4 before the conference starts.</p>
+          <p className="meta">Finish these 4 in order before the conference starts.</p>
         </div>
       </div>
       <div className="progress" aria-hidden="true">
@@ -175,27 +186,57 @@ function RewardTasks() {
       <p className="meta reward-count" aria-live="polite">
         {all ? 'All done. Your surprise is waiting at CHI.' : `${count} of ${items.length} done`}
       </p>
-      <ul className="grid-2 reward-grid">
-        {items.map((i) => (
-          <li key={i.id}>
-            <a className={`tile${i.done ? ' tile-done' : ''}`} href={i.href}>
-              <span className="tile-top">
-                <span className="tile-icon" aria-hidden="true">
-                  {i.icon}
-                </span>
-                {i.done ? (
-                  <span className="done-badge">
-                    <Check size={14} strokeWidth={3} aria-hidden="true" /> Done
-                  </span>
-                ) : (
-                  <span className="todo-badge">To do</span>
-                )}
+      <ol className="grid-2 reward-grid">
+        {items.map((i, n) => {
+          const locked = !i.done && items.slice(0, n).some((x) => !x.done)
+          const top = (
+            <span className="tile-top">
+              <span className="tile-num" aria-hidden="true">
+                {n + 1}
               </span>
-              <strong>{i.title}</strong>
-            </a>
-          </li>
-        ))}
-      </ul>
+              {i.done ? (
+                <span className="done-badge">
+                  <Check size={14} strokeWidth={3} aria-hidden="true" /> Done
+                </span>
+              ) : locked ? (
+                <span className="lock-badge">
+                  <Lock size={13} aria-hidden="true" /> Locked
+                </span>
+              ) : (
+                <span className="todo-badge">Pending</span>
+              )}
+            </span>
+          )
+          return (
+            <li key={i.id}>
+              {locked ? (
+                <div className="tile tile-locked" aria-disabled="true">
+                  {top}
+                  <span className="tile-icon" aria-hidden="true">
+                    {i.icon}
+                  </span>
+                  <strong>
+                    <span className="sr-only">Step {n + 1}, locked. </span>
+                    {i.title}
+                  </strong>
+                  <span className="tile-hint">Finish step {n} first</span>
+                </div>
+              ) : (
+                <a className={`tile${i.done ? ' tile-done' : ''}`} href={i.href}>
+                  {top}
+                  <span className="tile-icon" aria-hidden="true">
+                    {i.icon}
+                  </span>
+                  <strong>
+                    <span className="sr-only">Step {n + 1}{i.done ? ', done' : ', pending'}. </span>
+                    {i.title}
+                  </strong>
+                </a>
+              )}
+            </li>
+          )
+        })}
+      </ol>
     </section>
   )
 }
@@ -309,6 +350,65 @@ function PittsburghSheet({ onClose }: { onClose: () => void }) {
       <External href={OFFICIAL_SITE} className="btn btn-dark">
         More on the CHI 2027 site
       </External>
+    </Sheet>
+  )
+}
+
+/* ---------- Discord and About CHI ---------- */
+
+function DiscordSheet({ onClose }: { onClose: () => void }) {
+  return (
+    <Sheet title="Discord groups to join" onClose={onClose}>
+      <p className="meta">Meet people before you land. Most CHI chat happens on the conference Discord.</p>
+      <ul className="how-list">
+        <Row icon={<MessagesSquare size={20} />} title="CHI 2027 conference server">
+          Announcements, room changes and a channel for every track.
+        </Row>
+        <Row icon={<Sprout size={20} />} title="Newcomers">
+          First-time attendees, meet-ups and questions you might feel shy to ask.
+        </Row>
+        <Row icon={<UsersRound size={20} />} title="Your topic channels">
+          Accessibility, AI, health, games and more. Find people who work on what you do.
+        </Row>
+        <Row icon={<MapPin size={20} />} title="Pittsburgh locals and roommates">
+          Share rides from the airport, find roommates and dinner plans.
+        </Row>
+      </ul>
+      <p className="footnote" style={{ textAlign: 'left' }}>
+        Demo info. Invite links come from the organisers closer to May, on the official site.
+      </p>
+      <External href={OFFICIAL_SITE} className="btn btn-dark">
+        Get invite links on the CHI site
+      </External>
+    </Sheet>
+  )
+}
+
+function AboutSheet({ onClose }: { onClose: () => void }) {
+  return (
+    <Sheet title="About CHI" onClose={onClose}>
+      <p className="meta">
+        CHI is the ACM Conference on Human Factors in Computing Systems: the biggest yearly meeting on how people and technology work together.
+      </p>
+      <ul className="how-list">
+        <Row icon={<UsersRound size={20} />} title="Who comes">
+          Researchers, designers, students and industry teams from around the world, several thousand each year.
+        </Row>
+        <Row icon={<Mic size={20} />} title="What happens">
+          Papers, posters, demos, panels, workshops and receptions across five days.
+        </Row>
+        <Row icon={<Landmark size={20} />} title="Who runs it">
+          ACM SIGCHI, the special interest group on computer and human interaction. Volunteers organise each year.
+        </Row>
+      </ul>
+      <div className="sheet-actions">
+        <External href={OFFICIAL_SITE} className="btn btn-dark">
+          CHI 2027 site
+        </External>
+        <External href="https://sigchi.org/" className="btn btn-soft">
+          About SIGCHI
+        </External>
+      </div>
     </Sheet>
   )
 }
