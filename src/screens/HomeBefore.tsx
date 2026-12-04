@@ -356,7 +356,7 @@ function PittsburghSheet({ onClose }: { onClose: () => void }) {
 
 /* ---------- Discord and About CHI ---------- */
 
-function DiscordSheet({ onClose }: { onClose: () => void }) {
+export function DiscordSheet({ onClose }: { onClose: () => void }) {
   return (
     <Sheet title="Discord groups to join" onClose={onClose}>
       <p className="meta">Meet people before you land. Most CHI chat happens on the conference Discord.</p>

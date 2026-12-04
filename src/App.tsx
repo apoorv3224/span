@@ -11,10 +11,13 @@ import MyCode from './screens/MyCode'
 import Checklist from './screens/Checklist'
 import ProfileSetup from './screens/ProfileSetup'
 import PlanSetup from './screens/PlanSetup'
+import SessionDetail from './screens/SessionDetail'
+import SiteMap from './screens/SiteMap'
+import Saved from './screens/Saved'
 
 export default function App() {
-  const [page = '', arg] = useRoute()
-  const tab = ['agenda', 'plan', 'share'].includes(page) ? 'agenda' : ['saved'].includes(page) ? 'saved' : page === 'me' ? 'me' : ''
+  const [page = '', arg, arg2] = useRoute()
+  const tab = ['agenda', 'plan', 'share', 'session'].includes(page) ? 'agenda' : ['saved'].includes(page) ? 'saved' : page === 'me' ? 'me' : ''
 
   let screen
   if (page === '') screen = <Home />
@@ -25,6 +28,9 @@ export default function App() {
   else if (page === 'checklist') screen = <Checklist />
   else if (page === 'setup') screen = <ProfileSetup />
   else if (page === 'plan') screen = <PlanSetup />
+  else if (page === 'session') screen = <SessionDetail key={`${arg}/${arg2}`} id={arg} talk={arg2} />
+  else if (page === 'saved') screen = <Saved />
+  else if (page === 'map') screen = <SiteMap key={arg} areaId={arg} />
   else if (page === 'scan') screen = arg === 'code' ? <MyCode /> : <Scan />
   else screen = <Soon page={page} />
 

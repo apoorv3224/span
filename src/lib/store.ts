@@ -44,6 +44,8 @@ export type State = {
   /** The plan was just built: show the tentative-plan note on the agenda. */
   planFresh?: boolean
   storiesSeen: string[]
+  /** The user closed the "people scanned your badge" note on Home. */
+  badgeAlertClosed?: boolean
   /** Profile photo, shrunk to 256 px, as a data URL. Never leaves the phone. */
   photo?: string
   /** What the user presents: programme talks they confirmed, and ones they added by hand. */

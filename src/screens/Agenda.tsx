@@ -1,5 +1,5 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
-import { RotateCcw, CalendarCheck, CalendarX, X, ArrowDown, ArrowUp, BatteryMedium, Coffee, GripVertical, Lock, Moon, ArrowUpDown, Check, Share2, SlidersHorizontal, Sparkles, Trash2, Undo2, Utensils } from 'lucide-react'
+import { RotateCcw, CalendarCheck, CalendarX, X, ArrowDown, ArrowUp, BatteryMedium, Coffee, GripVertical, Lock, MapPin, Moon, ArrowUpDown, Check, Share2, SlidersHorizontal, Sparkles, Trash2, Undo2, Utensils } from 'lucide-react'
 import { days, durationLabel, lunch, toMin, type Session } from '../lib/data'
 import { dayById, ordinal, planDay, type PlannedBlock } from '../lib/planner'
 import { go, usePage } from '../lib/router'
@@ -179,11 +179,12 @@ function PauseBlock({ b }: { b: PlannedBlock }) {
           {isLunch ? <Utensils size={18} aria-hidden="true" /> : <Coffee size={18} aria-hidden="true" />}
           <span style={{ flex: 1 }}>
             <span className="pause-title">{b.block.title}</span>
-            {isLunch && (
-              <span className="meta" style={{ display: 'block', fontSize: '0.875rem' }}>
-                Lunch boxes at {lunch.where}, or eat out
-              </span>
-            )}
+            <span className="meta" style={{ display: 'block', fontSize: '0.875rem' }}>
+              {isLunch ? `Lunch boxes at ${lunch.where}, or eat out` : 'Coffee and snacks in every hall'}
+            </span>
+            <a className="pause-link" href={isLunch ? '#/map/lunch' : '#/map/coffee'}>
+              <MapPin size={14} aria-hidden="true" /> {isLunch ? 'Find the lunch desk' : 'Find coffee'} on the site map
+            </a>
           </span>
           <span className="chip">{durationLabel(b.block)}</span>
         </div>
@@ -197,7 +198,7 @@ function PauseBlock({ b }: { b: PlannedBlock }) {
 
 function ExtraCard({ s }: { s: Session }) {
   return (
-    <div className={`card ${s.bigMoment ? 'card-big' : 'card-new'}`}>
+    <div className={`card tap-card ${s.bigMoment ? 'card-big' : 'card-new'}`}>
       <div className="card-head">
         <Tags s={s} />
         <span className="meta" style={{ display: 'inline-flex', gap: 4, alignItems: 'center', fontSize: '0.8125rem' }}>
@@ -220,7 +221,7 @@ function SessionBlock({ b, onChange }: { b: PlannedBlock; onChange: (msg: string
   if (b.plenary) {
     const s = b.plenary
     return (
-      <div className="card card-big">
+      <div className="card card-big tap-card">
         <div className="card-head">
           <BigTag />
           <span className="meta" style={{ display: 'inline-flex', gap: 4, alignItems: 'center', fontSize: '0.8125rem' }}>
@@ -309,7 +310,7 @@ function SessionBlock({ b, onChange }: { b: PlannedBlock; onChange: (msg: string
           return (
             <li
               key={s.id}
-              className={`option${drag?.from === i ? ' dragging' : ''}${drag && drag.over === i && drag.from !== i ? ' drop-target' : ''}`}
+              className={`option tap-card${drag?.from === i ? ' dragging' : ''}${drag && drag.over === i && drag.from !== i ? ' drop-target' : ''}`}
             >
               <div className="opt-head">
                 <span className="rank">{ordinal(i)} choice</span>

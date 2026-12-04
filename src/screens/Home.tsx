@@ -1,4 +1,4 @@
-import { RotateCcw, UserRound, UsersRound, ScanLine, QrCode, ArrowRight, Coffee, Sparkles, Utensils, ChevronRight } from 'lucide-react'
+import { X, Award, CalendarRange, Map, MessagesSquare, RotateCcw, UserRound, UsersRound, ScanLine, QrCode, ArrowRight, Coffee, Sparkles, Utensils, ChevronRight } from 'lucide-react'
 import { days, isSmall, lunch, sessions, type Session, type Day } from '../lib/data'
 import { dayById, firstChoice, planDay } from '../lib/planner'
 import { usePage } from '../lib/router'
@@ -7,8 +7,9 @@ import { useCallback, useState } from 'react'
 import { Sheet } from '../components/Sheet'
 import { inLabel, prettyDate, resolveNow, type Now } from '../lib/time'
 import { DemoClock } from '../components/DemoClock'
-import BeforeChi from './HomeBefore'
+import BeforeChi, { DiscordSheet } from './HomeBefore'
 import { Stories } from '../components/Stories'
+import { SCANNED_ME } from './Saved'
 import { Avatar, BigTag, NewcomerTag, SmallRoomWarning, Tags, VenueChips } from '../components/ui'
 
 const blockOf = (s: Session) => dayById(s.day).blocks.find((b) => b.id === s.block)!
@@ -47,6 +48,7 @@ export default function Home() {
         </span>
       </header>
 
+      {now.phase === 'during' && <DayTitle now={now} />}
       {now.phase === 'during' && <Stories />}
       {now.phase !== 'before' && <ScanHero />}
       {now.phase === 'during' && <BadgeAlert />}
@@ -87,21 +89,139 @@ function ScanHero() {
 }
 
 function BadgeAlert() {
-  const names = ['Amara Okafor', 'Lukas Becker', 'Mei Chen']
+  const closed = useStore((s) => s.badgeAlertClosed)
+  const people = useStore((s) => s.people)
+  const pending = SCANNED_ME.filter((c) => !people.some((p) => p.name === c.name))
+  if (closed || pending.length === 0) return null
   return (
-    <a className="alert" href="#/saved" style={{ textDecoration: 'none' }}>
-      <span className="avatars">
-        {names.map((n, i) => (
-          <Avatar key={n} name={n} i={i} />
-        ))}
-      </span>
-      <p>3 people scanned your badge. Take a look</p>
-      <ChevronRight size={20} aria-hidden="true" />
-    </a>
+    <div className="alert">
+      <a className="alert-main" href="#/saved">
+        <span className="avatars">
+          {pending.map((c, i) => (
+            <Avatar key={c.name} name={c.name} i={i} />
+          ))}
+        </span>
+        <p>
+          {pending.length} {pending.length === 1 ? 'person' : 'people'} scanned your badge. Take a look
+        </p>
+        <ChevronRight size={20} aria-hidden="true" />
+      </a>
+      <button className="alert-x" onClick={() => setState((s) => ({ ...s, badgeAlertClosed: true }))} aria-label="Dismiss. You can still find them in Saved">
+        <X size={18} aria-hidden="true" />
+      </button>
+    </div>
   )
 }
 
 /* ---------------- During CHI ---------------- */
+
+/** "Day 2 of CHI", in the same style as the countdown before CHI. */
+function DayTitle({ now }: { now: Now }) {
+  const n = now.dayIndex + 1
+  const day = days[now.dayIndex]
+  const left = days.length - n
+  return (
+    <section className="countdown" aria-label={`Day ${n} of CHI 2027, ${prettyDate(day.date)}`}>
+      <div className="countdown-main" aria-hidden="true">
+        <span className="countdown-num countdown-day">
+          <small>Day</small>
+          {n}
+        </span>
+        <span className="countdown-label">
+          <strong>of CHI 2027</strong>
+          <span>{left === 0 ? 'Last day. Make it count' : `${left} ${left === 1 ? 'day' : 'days'} to go after today`}</span>
+        </span>
+      </div>
+      <div className="chips countdown-chips" aria-hidden="true">
+        <span className="chip">{prettyDate(day.date)}</span>
+        <span className="chip">Pittsburgh, USA</span>
+      </div>
+    </section>
+  )
+}
+
+type Mini = 'awards' | 'discord' | null
+
+/** Small shortcut cards: site map, awards, full agenda, Discord. */
+function MiniCards() {
+  const [open, setOpen] = useState<Mini>(null)
+  const close = useCallback(() => setOpen(null), [])
+  return (
+    <section className="section" aria-labelledby="mini-h">
+      <h2 id="mini-h">Around CHI</h2>
+      <ul className="grid-2 mini-grid">
+        <li>
+          <a className="tile tile-sm" href="#/map">
+            <span className="tile-icon" aria-hidden="true">
+              <Map size={20} />
+            </span>
+            <strong>Site map</strong>
+            <span className="meta">Rooms and floors</span>
+          </a>
+        </li>
+        <li>
+          <button className="tile tile-sm" onClick={() => setOpen('awards')} aria-haspopup="dialog">
+            <span className="tile-icon" aria-hidden="true">
+              <Award size={20} />
+            </span>
+            <strong>Awards</strong>
+            <span className="meta">When and where</span>
+          </button>
+        </li>
+        <li>
+          <a className="tile tile-sm" href="#/schedule">
+            <span className="tile-icon" aria-hidden="true">
+              <CalendarRange size={20} />
+            </span>
+            <strong>Full agenda</strong>
+            <span className="meta">Every session</span>
+          </a>
+        </li>
+        <li>
+          <button className="tile tile-sm" onClick={() => setOpen('discord')} aria-haspopup="dialog">
+            <span className="tile-icon" aria-hidden="true">
+              <MessagesSquare size={20} />
+            </span>
+            <strong>Discord community</strong>
+            <span className="meta">Chat with attendees</span>
+          </button>
+        </li>
+      </ul>
+      {open === 'awards' && <AwardsSheet onClose={close} />}
+      {open === 'discord' && <DiscordSheet onClose={close} />}
+    </section>
+  )
+}
+
+function AwardsSheet({ onClose }: { onClose: () => void }) {
+  const awards = sessions.filter((s) => s.type === 'Awards')
+  return (
+    <Sheet title="Awards at CHI" onClose={onClose}>
+      <p className="meta">CHI honours the year&rsquo;s best papers and the people who shaped the field.</p>
+      <ul className="info-list card">
+        {awards.map((s) => {
+          const b = blockOf(s)
+          return (
+            <li key={s.id}>
+              <a className="info-row" href={`#/session/${s.id}`} onClick={onClose}>
+                <span className="tile-icon" aria-hidden="true">
+                  <Award size={20} />
+                </span>
+                <span className="info-text">
+                  <strong>{s.title}</strong>
+                  <span className="meta">
+                    {prettyDate(dayById(s.day).date)}, {b.start} · {s.room}
+                  </span>
+                </span>
+                <ChevronRight size={20} aria-hidden="true" />
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </Sheet>
+  )
+}
 
 function DuringChi({ now }: { now: Now }) {
   const prefs = useStore((s) => s.prefs)
@@ -201,6 +321,8 @@ function DuringChi({ now }: { now: Now }) {
           <p className="meta">Or eat out: {lunch.nearby.join(', or ')}.</p>
         </section>
       )}
+
+      <MiniCards />
 
       {yesterday && yesterday.highlights.length > 0 && (
         <section className="section" aria-labelledby="hl-title">
