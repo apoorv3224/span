@@ -15,12 +15,21 @@ export type Prefs = {
   planBreak: boolean
 }
 export type Card = { name: string; role: string; from: string; askMeAbout: string }
+export type SavedPerson = Card & {
+  id: string
+  /** How we met: scanned their Span code, scanned their CHI badge, or they scanned mine. */
+  source: 'span' | 'badge' | 'theyScanned'
+  metAt: string
+  note: string
+  savedAt: string
+}
 export type BlockEdit = { order?: string[]; removed?: string[]; rest?: boolean }
 export type State = {
   card: Card
   prefs: Prefs
   plan: Record<string, BlockEdit>
   checklist: string[]
+  people: SavedPerson[]
   /** The user pressed "I'm ready" on the arrival checklist. */
   ready: boolean
   demoTime: string
@@ -38,6 +47,7 @@ const defaults: State = {
   prefs: { topics: ['access', 'ai', 'health'], people: [], firstChi: true, meetups: [], energy: 'medium', planBreak: true },
   plan: {},
   checklist: [],
+  people: [],
   ready: false,
   demoTime: 'before',
 }
@@ -80,4 +90,12 @@ export const getState = () => state
 
 export function editBlock(key: string, fn: (e: BlockEdit) => BlockEdit) {
   setState((s) => ({ ...s, plan: { ...s.plan, [key]: fn(s.plan[key] ?? {}) } }))
+}
+
+export function savePerson(p: Omit<SavedPerson, 'id' | 'savedAt' | 'note'> & { note?: string }): SavedPerson {
+  const existing = state.people.find((x) => x.name.toLowerCase() === p.name.toLowerCase())
+  if (existing) return existing
+  const person: SavedPerson = { note: '', ...p, id: `p${Date.now().toString(36)}`, savedAt: new Date().toISOString() }
+  setState((s) => ({ ...s, people: [person, ...s.people] }))
+  return person
 }

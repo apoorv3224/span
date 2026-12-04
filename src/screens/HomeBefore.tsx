@@ -1,6 +1,6 @@
 import { useCallback, useState, type ReactNode } from 'react'
 import {
-  ArrowUpRight, Bike, Bus, CalendarCheck, CalendarRange, Car, Check, ChevronRight, Clock, Coffee, Footprints, Landmark, MapPin, Mic, Plane, UserRoundPen, Utensils,
+  ArrowUpRight, ChevronDown, Bike, Bus, CalendarCheck, CalendarRange, Car, Check, ChevronRight, Clock, Coffee, Footprints, Landmark, MapPin, Mic, Plane, UserRoundPen, Utensils,
 } from 'lucide-react'
 import { sessions } from '../lib/data'
 import { dayById } from '../lib/planner'
@@ -75,6 +75,7 @@ function ReadyForDayOne() {
   const ready = useStore((s) => s.ready)
   const count = CHECKLIST.filter((c) => done.includes(c.id)).length
   const all = count === CHECKLIST.length
+  const [open, setOpen] = useState(true)
   const toggle = (id: string) =>
     setState((s) => ({ ...s, checklist: s.checklist.includes(id) ? s.checklist.filter((x) => x !== id) : [...s.checklist, id] }))
 
@@ -102,14 +103,17 @@ function ReadyForDayOne() {
         </div>
       ) : (
         <div className="card">
-          <div className="card-head">
-            <span className="meta" aria-live="polite">
+          <button className="accordion-btn" aria-expanded={open} aria-controls="ready-panel" onClick={() => setOpen(!open)}>
+            <span aria-live="polite">
               {count} of {CHECKLIST.length} done
             </span>
-          </div>
+            <span className="acc-label">{open ? 'Hide' : 'Show'} list</span>
+            <ChevronDown size={20} aria-hidden="true" className="acc-chev" />
+          </button>
           <div className="progress" aria-hidden="true">
             <i style={{ width: `${(count / CHECKLIST.length) * 100}%` }} />
           </div>
+          <div id="ready-panel" hidden={!open}>
           <ul className="check-list">
             {CHECKLIST.map((c) => {
               const on = done.includes(c.id)
@@ -125,6 +129,7 @@ function ReadyForDayOne() {
               )
             })}
           </ul>
+          </div>
           {all && (
             <button className="btn btn-dark btn-block" onClick={() => setState((s) => ({ ...s, ready: true }))}>
               <Check size={18} aria-hidden="true" /> I&rsquo;m ready

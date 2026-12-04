@@ -1,0 +1,40 @@
+import type { Card } from './store'
+
+/**
+ * A Span code carries only the small card, as short JSON. Nothing is stored on a server.
+ * Example: {"span":1,"n":"Kenji Park","r":"PhD student","f":"Seoul","a":"Accessible maps"}
+ */
+export function encodeCard(c: Card): string {
+  return JSON.stringify({ span: 1, n: c.name, r: c.role, f: c.from, a: c.askMeAbout })
+}
+
+export type Decoded = { kind: 'span'; card: Card } | { kind: 'badge'; raw: string }
+
+const clip = (v: unknown, max: number) => (typeof v === 'string' ? v.slice(0, max) : '')
+
+export function decodeCode(raw: string): Decoded {
+  try {
+    const o = JSON.parse(raw)
+    if (o && o.span === 1 && typeof o.n === 'string' && o.n.trim()) {
+      return { kind: 'span', card: { name: clip(o.n, 60), role: clip(o.r, 80), from: clip(o.f, 60), askMeAbout: clip(o.a, 120) } }
+    }
+  } catch {
+    /* not a Span code */
+  }
+  // Anything else is treated as a CHI badge QR. Reading real badges needs the CHI badge system,
+  // so the demo turns it into a demo attendee.
+  return { kind: 'badge', raw }
+}
+
+const DEMO_BADGES: Card[] = [
+  { name: 'Nomvula Dlamini', role: 'Researcher, University of Cape Town', from: 'Cape Town, South Africa', askMeAbout: 'Community health apps, isiZulu interfaces' },
+  { name: 'Lukas Becker', role: 'UX researcher, ETH Zürich', from: 'Zürich, Switzerland', askMeAbout: 'Haptics, VR for training' },
+  { name: 'Priya Nair', role: 'Assistant professor, IIT Bombay', from: 'Mumbai, India', askMeAbout: 'Accessible education, sign language' },
+]
+
+/** Demo: a stable attendee for a badge code, so the same badge gives the same person. */
+export function demoBadgePerson(raw: string): Card {
+  let h = 0
+  for (const ch of raw) h = (h * 31 + ch.charCodeAt(0)) >>> 0
+  return DEMO_BADGES[h % DEMO_BADGES.length]
+}
