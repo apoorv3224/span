@@ -31,8 +31,10 @@ export function DayTabs({ current, onPick, todayId, panelId }: { current: string
             onClick={() => onPick(d.id)}
             onKeyDown={(e) => onKey(e, i)}
           >
-            {d.short}
-            <strong>{d.date.slice(8)}</strong>
+            <strong>Day {i + 1}</strong>
+            <span className="tab-sub">
+              {Number(d.date.slice(8))}, {d.short}
+            </span>
             {d.id === todayId && <span className="today-dot" aria-label="today" />}
           </button>
         )

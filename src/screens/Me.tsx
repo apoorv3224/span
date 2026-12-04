@@ -1,5 +1,4 @@
 import { ExternalLink, FileText, Pencil, ShieldCheck, Sprout, UserRoundPen } from 'lucide-react'
-import { topicName } from '../lib/data'
 import { usePage } from '../lib/router'
 import { useStore } from '../lib/store'
 import { Avatar, OpenToWork } from '../components/ui'
@@ -72,30 +71,8 @@ export default function Me() {
             </span>
           </p>
         )}
-        <p className="setup-label">Interests</p>
-        {prefs.topics.length ? (
-          <div className="chips">
-            {prefs.topics.map((t) => (
-              <span className="chip" key={t}>
-                {topicName(t)}
-              </span>
-            ))}
-          </div>
-        ) : (
-          <p className="meta">None picked yet</p>
-        )}
-        <p className="setup-label">People to see</p>
-        {prefs.people.length ? (
-          <div className="chips">
-            {prefs.people.map((p) => (
-              <span className="chip" key={p}>
-                {p}
-              </span>
-            ))}
-          </div>
-        ) : (
-          <p className="meta">None added yet</p>
-        )}
+        <p className="setup-label">Field</p>
+        <p className="meta">{card.field || 'Not added yet'}</p>
         {card.openToWork && (
           <>
             <p className="setup-label">Resume</p>

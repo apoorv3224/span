@@ -5,7 +5,7 @@ import { cleanLinkedIn, type Card } from './store'
  * Example: {"span":1,"n":"Kenji Park","r":"PhD student","f":"Seoul","a":"Accessible maps"}
  */
 export function encodeCard(c: Card): string {
-  return JSON.stringify({ span: 1, n: c.name, r: c.role, o: c.org ?? '', f: c.from, a: c.askMeAbout, l: cleanLinkedIn(c.linkedin), w: c.openToWork ? 1 : 0 })
+  return JSON.stringify({ span: 1, n: c.name, r: c.role, o: c.org ?? '', f: c.from, a: c.askMeAbout, l: cleanLinkedIn(c.linkedin), w: c.openToWork ? 1 : 0, s: c.field ?? '' })
 }
 
 export type Decoded = { kind: 'span'; card: Card } | { kind: 'badge'; raw: string }
@@ -16,7 +16,7 @@ export function decodeCode(raw: string): Decoded {
   try {
     const o = JSON.parse(raw)
     if (o && o.span === 1 && typeof o.n === 'string' && o.n.trim()) {
-      return { kind: 'span', card: { name: clip(o.n, 60), role: clip(o.r, 80), org: clip(o.o, 80), from: clip(o.f, 60), askMeAbout: clip(o.a, 120), linkedin: cleanLinkedIn(clip(o.l, 200)), openToWork: o.w === 1 } }
+      return { kind: 'span', card: { name: clip(o.n, 60), role: clip(o.r, 80), org: clip(o.o, 80), from: clip(o.f, 60), askMeAbout: clip(o.a, 120), linkedin: cleanLinkedIn(clip(o.l, 200)), openToWork: o.w === 1, field: clip(o.s, 60) } }
     }
   } catch {
     /* not a Span code */

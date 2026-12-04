@@ -20,7 +20,7 @@ const blockKey = (day: string, block: string) => `${day}.${block}`
 
 function score(s: Session, p: Prefs): number {
   if (s.presenting) return 1000
-  if (s.newcomer && p.firstChi) return 900
+  if (s.newcomer && p.firstChi && p.newcomerSessions) return 900
   let n = s.topics.filter((t) => p.topics.includes(t)).length * 10
   if (presenterMatch(s, p)) n += 15
   if (p.energy === 'low') n += (s.walkMin <= 4 ? 3 : 0) + (s.seats >= 300 ? 2 : 0)
@@ -41,7 +41,7 @@ function presenterMatch(s: Session, p: Prefs): string | undefined {
 
 export function reasonFor(s: Session, p: Prefs): { reason: string; locked: boolean } {
   if (s.presenting) return { reason: 'You’re presenting here', locked: true }
-  if (s.newcomer && p.firstChi) return { reason: 'Kept because you’re new here', locked: true }
+  if (s.newcomer && p.firstChi && p.newcomerSessions) return { reason: 'Kept because you’re new here', locked: true }
   const who = presenterMatch(s, p)
   if (who) return { reason: `${who} is presenting here`, locked: false }
   const hits = s.topics.filter((t) => p.topics.includes(t))
@@ -68,7 +68,7 @@ export function planDay(day: Day, prefs: Prefs, plan: Record<string, BlockEdit>)
     const base: PlannedBlock = { key, day, block, options: [], rest: false, autoRest: false, extras: [] }
 
     if (block.kind !== 'session') {
-      base.extras = all.filter((s) => (s.newcomer && prefs.firstChi) || s.bigMoment || s.newcomer)
+      base.extras = all.filter((s) => (s.newcomer && prefs.firstChi && prefs.newcomerSessions) || s.bigMoment)
       return base
     }
 

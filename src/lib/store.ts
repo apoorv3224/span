@@ -13,9 +13,13 @@ export type Prefs = {
   meetups: string[]
   energy: Energy
   planBreak: boolean
+  /** Days the person is at CHI, by day id. */
+  days: string[]
+  /** Wants newcomer sessions kept in the plan. */
+  newcomerSessions: boolean
 }
 /** role is the position, org the university or company. */
-export type Card = { name: string; role: string; org?: string; from: string; askMeAbout: string; linkedin?: string; openToWork?: boolean }
+export type Card = { name: string; role: string; org?: string; from: string; askMeAbout: string; linkedin?: string; openToWork?: boolean; field?: string }
 export type SavedPerson = Card & {
   id: string
   /** How we met: scanned their Span code, scanned their CHI badge, or they scanned mine. */
@@ -35,6 +39,8 @@ export type State = {
   ready: boolean
   /** Resume file name and size. The file itself is kept in its own storage key on this phone. */
   resume?: { name: string; size: number }
+  /** The plan was just built: show the tentative-plan note on the agenda. */
+  planFresh?: boolean
   /** Before-CHI tasks the user has finished: profile, talks. */
   tasks: string[]
   demoTime: string
@@ -48,13 +54,14 @@ export const KENJI: Card = {
   askMeAbout: 'Accessible maps, blind navigation, Korean food in Pittsburgh',
   linkedin: 'https://www.linkedin.com/in/kenji-park-demo',
   openToWork: true,
+  field: 'Accessibility',
 }
 
 export const EMPTY_CARD: Card = { name: '', role: '', org: '', from: '', askMeAbout: '' }
 
 const defaults: State = {
   card: EMPTY_CARD,
-  prefs: { topics: [], people: [], firstChi: true, meetups: [], energy: 'medium', planBreak: true },
+  prefs: { topics: [], people: [], firstChi: true, meetups: [], energy: 'medium', planBreak: true, days: ['mon', 'tue', 'wed', 'thu', 'fri'], newcomerSessions: true },
   plan: {},
   checklist: [],
   people: [],
@@ -71,7 +78,8 @@ function load(): State {
   try {
     const raw = localStorage.getItem(KEY)
     if (raw) {
-      const saved = { ...defaults, ...JSON.parse(raw) } as State
+      const parsed = JSON.parse(raw)
+      const saved = { ...defaults, ...parsed, prefs: { ...defaults.prefs, ...parsed.prefs } } as State
       return saved
     }
   } catch {

@@ -1,9 +1,9 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
-import { ArrowDown, ArrowUp, BatteryMedium, Coffee, GripVertical, Lock, Moon, ArrowUpDown, Check, Share2, SlidersHorizontal, Sparkles, Trash2, Undo2, Utensils } from 'lucide-react'
+import { CalendarCheck, CalendarX, X, ArrowDown, ArrowUp, BatteryMedium, Coffee, GripVertical, Lock, Moon, ArrowUpDown, Check, Share2, SlidersHorizontal, Sparkles, Trash2, Undo2, Utensils } from 'lucide-react'
 import { days, durationLabel, lunch, toMin, type Session } from '../lib/data'
 import { dayById, ordinal, planDay, type PlannedBlock } from '../lib/planner'
 import { go, usePage } from '../lib/router'
-import { editBlock, useStore } from '../lib/store'
+import { editBlock, setState, useStore } from '../lib/store'
 import { resolveNow } from '../lib/time'
 import { BigTag, Tags, VenueLine } from '../components/ui'
 
@@ -30,6 +30,34 @@ export default function Agenda({ dayId }: { dayId?: string }) {
   }
 
   const energyLabel = { high: 'High', medium: 'Medium', low: 'Low' }[prefs.energy]
+  const planned = useStore((s) => s.tasks.includes('plan'))
+  const fresh = useStore((s) => s.planFresh)
+  const attending = prefs.days.includes(day.id)
+
+  if (!planned)
+    return (
+      <main id="main" className="page">
+        <div className="hello">
+          <span className="eyebrow">CHI 2027 · Pittsburgh</span>
+          <h1 tabIndex={-1}>My agenda</h1>
+        </div>
+        <div className="card empty">
+          <span className="tile-icon" aria-hidden="true">
+            <CalendarCheck size={22} />
+          </span>
+          <p>
+            <strong>Your agenda is empty</strong>
+          </p>
+          <p className="meta">Answer 3 quick questions and Span plans your days, with a 1st, 2nd and 3rd choice for every slot.</p>
+          <a className="btn btn-dark" href="#/plan">
+            <Sparkles size={18} aria-hidden="true" /> Plan my agenda
+          </a>
+          <a className="link-btn" href="#/schedule">
+            Or browse the full schedule
+          </a>
+        </div>
+      </main>
+    )
 
   return (
     <main id="main" className="page">
@@ -76,21 +104,47 @@ export default function Agenda({ dayId }: { dayId?: string }) {
               onClick={() => go(`/agenda/${d.id}`)}
               onKeyDown={(e) => onTabKey(e, i)}
             >
-              {d.short}
-              <strong>{d.date.slice(8)}</strong>
+              <strong>Day {i + 1}</strong>
+              <span className="tab-sub">
+                {Number(d.date.slice(8))}, {d.short}
+              </span>
               {d.id === todayId && <span className="today-dot" aria-label="today" />}
             </button>
           )
         })}
       </div>
 
+      {fresh && (
+        <div className="fresh-note" role="status">
+          <Sparkles size={18} aria-hidden="true" />
+          <p>
+            <strong>Here&rsquo;s your tentative plan.</strong> Reorder, swap or remove anything.
+          </p>
+          <button className="icon-btn" onClick={() => setState((s) => ({ ...s, planFresh: false }))} aria-label="Dismiss">
+            <X size={18} aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
       <section id="day-panel" role="tabpanel" aria-labelledby={`tab-${day.id}`}>
         <h2 className="sr-only">{day.label}</h2>
+        {!attending ? (
+          <div className="card empty">
+            <CalendarX size={26} aria-hidden="true" />
+            <p>
+              <strong>You&rsquo;re not at CHI on {day.label}</strong>
+            </p>
+            <button className="btn btn-soft" onClick={() => setState((s) => ({ ...s, prefs: { ...s.prefs, days: [...s.prefs.days, day.id] } }))}>
+              I&rsquo;ll be there after all
+            </button>
+          </div>
+        ) : (
         <ol className="timeline">
           {blocks.map((b) => (
             <Slot key={b.key} b={b} isNow={day.id === todayId && toMin(b.block.start) <= now.minutes && now.minutes < toMin(b.block.end)} onChange={setAnnounce} />
           ))}
         </ol>
+        )}
       </section>
       <p className="sr-only" aria-live="polite" role="status">
         {announce}

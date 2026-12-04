@@ -133,7 +133,7 @@ function QuickLinks({ onVenue }: { onVenue: () => void }) {
 export function tasksDone(s: State) {
   return [
     s.tasks.includes('profile'),
-    Object.keys(s.plan).length > 0,
+    s.tasks.includes('plan'),
     s.tasks.includes('talks'),
     s.ready || CHECKLIST.every((c) => s.checklist.includes(c.id)),
   ].filter(Boolean).length
@@ -141,12 +141,11 @@ export function tasksDone(s: State) {
 
 function RewardTasks() {
   const tasks = useStore((s) => s.tasks)
-  const plan = useStore((s) => s.plan)
   const checklist = useStore((s) => s.checklist)
   const ready = useStore((s) => s.ready)
   const items = [
     { id: 'profile', href: '#/setup', icon: <UserRoundPen size={20} />, title: 'Fill your profile', done: tasks.includes('profile') },
-    { id: 'plan', href: '#/agenda/mon', icon: <CalendarCheck size={20} />, title: 'Plan your agenda', done: Object.keys(plan).length > 0 },
+    { id: 'plan', href: tasks.includes('plan') ? '#/agenda/mon' : '#/plan', icon: <CalendarCheck size={20} />, title: 'Plan your agenda', done: tasks.includes('plan') },
     { id: 'talks', href: '#/presentations', icon: <Mic size={20} />, title: 'Add your contributions', done: tasks.includes('talks') },
     {
       id: 'check',
