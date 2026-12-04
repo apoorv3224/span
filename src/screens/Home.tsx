@@ -1,4 +1,4 @@
-import { Hand, Sprout, Star, X, Award, CalendarRange, Map, MessagesSquare, RotateCcw, UserRound, UsersRound, ScanLine, QrCode, ArrowRight, Coffee, Sparkles, ChevronRight } from 'lucide-react'
+import { Sprout, Star, X, Award, CalendarRange, Map, MessagesSquare, RotateCcw, UserRound, UsersRound, ScanLine, QrCode, ArrowRight, Coffee, Sparkles, ChevronRight } from 'lucide-react'
 import { days, isSmall, sessions, type Session } from '../lib/data'
 import { dayById, firstChoice, planDay } from '../lib/planner'
 import { usePage } from '../lib/router'
@@ -115,23 +115,9 @@ function BadgeAlert() {
 
 /* ---------------- During CHI ---------------- */
 
-/** A welcome line for each conference day. Looks different from the Day 0 countdown on purpose. */
-const DAY_LINES = ['Opening keynote at 09:00. Enjoy your first day.', 'Awards this afternoon. Pace yourself.', 'Halfway there. The CHI party is tonight.', 'Best paper session this morning.', 'Last day. Closing keynote at 16:30.']
-
+/** A plain welcome title for each conference day. */
 function DayTitle({ now }: { now: Now }) {
-  const n = now.dayIndex + 1
-  return (
-    <section className="day-welcome" aria-labelledby="day-welcome-h">
-      <span className="day-welcome-icon" aria-hidden="true">
-        <Hand size={22} />
-      </span>
-      <div>
-        <p className="day-welcome-kicker">Welcome to</p>
-        <h2 id="day-welcome-h">Day {n} of CHI 2027</h2>
-        <p className="day-welcome-line">{DAY_LINES[now.dayIndex] ?? ''}</p>
-      </div>
-    </section>
-  )
+  return <h2 className="day-title">Welcome to Day {now.dayIndex + 1} of CHI 2027</h2>
 }
 
 type Mini = 'awards' | 'discord' | null
