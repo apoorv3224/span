@@ -1,5 +1,8 @@
 import { ExternalLink, FileText, Pencil, ShieldCheck, Sprout, UserRoundPen } from 'lucide-react'
 import { usePage } from '../lib/router'
+import { myTalks } from '../lib/mine'
+import { dayById } from '../lib/planner'
+import { prettyDate } from '../lib/time'
 import { useStore } from '../lib/store'
 import { Avatar, OpenToWork } from '../components/ui'
 
@@ -9,6 +12,9 @@ export default function Me() {
   const prefs = useStore((s) => s.prefs)
   const resume = useStore((s) => s.resume)
   const filled = useStore((s) => s.tasks.includes('profile'))
+  const contribs = useStore((s) => s.contribs)
+  const mine = myTalks(card.name).filter((f) => contribs.confirmed.includes(f.talk.title))
+  const contribCount = mine.length + contribs.manual.length
 
   if (!card.name && !filled)
     return (
@@ -45,9 +51,14 @@ export default function Me() {
           <h2 style={{ fontSize: '1.375rem' }}>{card.name || 'No name yet'}</h2>
           <p className="meta">{[card.role, card.org].filter(Boolean).join(', ') || 'Add what you do'}</p>
         </div>
-        {(card.openToWork || card.linkedin) && (
+        {(card.openToWork || prefs.firstChi || card.linkedin) && (
           <div className="chips">
             {card.openToWork && <OpenToWork />}
+            {prefs.firstChi && (
+              <span className="tag tag-new">
+                <Sprout size={15} aria-hidden="true" /> First CHI
+              </span>
+            )}
             {card.linkedin && (
               <a className="chip chip-link" href={card.linkedin} target="_blank" rel="noopener noreferrer">
                 LinkedIn <ExternalLink size={13} aria-hidden="true" />
@@ -62,24 +73,72 @@ export default function Me() {
         Your card is shared only when someone scans your code. It stays on this phone.
       </p>
 
-      <section className="card">
-        <h2>My CHI</h2>
-        {prefs.firstChi && (
-          <p className="meta-row">
-            <span className="tag tag-new">
-              <Sprout size={15} aria-hidden="true" /> First CHI
-            </span>
-          </p>
-        )}
-        <p className="setup-label">Field</p>
-        <p className="meta">{card.field || 'Not added yet'}</p>
-        {card.openToWork && (
-          <>
-            <p className="setup-label">Resume</p>
-            <p className="meta" style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-              <FileText size={16} aria-hidden="true" /> {resume ? resume.name : 'Not added'}
-            </p>
-          </>
+      <section className="card profile-facts" aria-labelledby="about-h">
+        <h2 id="about-h">About me</h2>
+        <dl>
+          <div>
+            <dt>Position</dt>
+            <dd>{card.role || <span className="meta">Not added</span>}</dd>
+          </div>
+          <div>
+            <dt>Organisation</dt>
+            <dd>{card.org || <span className="meta">Not added</span>}</dd>
+          </div>
+          <div>
+            <dt>Field</dt>
+            <dd>{card.field || <span className="meta">Not added</span>}</dd>
+          </div>
+          <div>
+            <dt>CHI</dt>
+            <dd>{prefs.firstChi ? 'First time at CHI' : 'Been before'}</dd>
+          </div>
+          <div>
+            <dt>Work</dt>
+            <dd>{card.openToWork ? 'Open to work' : 'Not looking right now'}</dd>
+          </div>
+          {card.openToWork && (
+            <div>
+              <dt>Resume</dt>
+              <dd className="resume-dd">
+                <FileText size={16} aria-hidden="true" /> {resume ? resume.name : <span className="meta">Not added</span>}
+              </dd>
+            </div>
+          )}
+        </dl>
+      </section>
+
+      <section className="card" aria-labelledby="contrib-h">
+        <div className="section-head">
+          <h2 id="contrib-h">My contributions</h2>
+          <a className="link-btn" href="#/presentations">
+            {contribCount ? 'Manage' : 'Add'}
+          </a>
+        </div>
+        {contribCount === 0 ? (
+          <p className="meta">{contribs.none ? 'Just attending this year.' : 'Add your papers, posters, demos and panels.'}</p>
+        ) : (
+          <ul className="profile-contribs">
+            {mine.map(({ session: s, talk }) => (
+              <li key={talk.title}>
+                <span className="kicker">{s.type}</span>
+                <strong>{talk.title}</strong>
+                <span className="meta">
+                  {prettyDate(dayById(s.day).date)}, {talk.time} · {s.room}
+                </span>
+              </li>
+            ))}
+            {contribs.manual.map((m) => (
+              <li key={m.id}>
+                <span className="kicker">{m.kind}</span>
+                <strong>{m.title}</strong>
+                <span className="meta">
+                  {prettyDate(dayById(m.day).date)}
+                  {m.time && `, ${m.time}`}
+                  {m.room && ` · ${m.room}`}
+                </span>
+              </li>
+            ))}
+          </ul>
         )}
       </section>
 
