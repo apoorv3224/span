@@ -5,7 +5,6 @@ import { go, usePage } from '../lib/router'
 import { KENJI, setState, useStore } from '../lib/store'
 import { Option, Step, StepperShell, focusTitle } from '../components/Stepper'
 
-const TOTAL = 3
 const MAX_TOPICS = 5
 
 /** A few presenters and labs from the programme, offered as quick picks. */
@@ -33,11 +32,14 @@ export default function PlanSetup() {
   const [here, setHere] = useState<string[]>(prefs.days)
   const [error, setError] = useState('')
   const [building, setBuilding] = useState(false)
+  const flow = firstChi ? (['topics', 'people', 'first', 'newcomer', 'days'] as const) : (['topics', 'people', 'first', 'days'] as const)
+  const TOTAL = flow.length
+  const id = flow[Math.min(step, TOTAL - 1)]
   usePage(building ? 'Building your agenda' : `Plan your agenda, step ${step + 1} of ${TOTAL}`)
 
   const next = (skip = false) => {
     setError('')
-    if (!skip && step === 2 && here.length === 0) return setError('Pick at least one day, or tap Skip.')
+    if (!skip && id === 'days' && here.length === 0) return setError('Pick at least one day, or tap Skip.')
     if (step < TOTAL - 1) {
       setStep(step + 1)
       focusTitle()
@@ -63,8 +65,8 @@ export default function PlanSetup() {
       onNext={() => next()}
       nextLabel={step === TOTAL - 1 ? 'Build my agenda' : 'Continue'}
     >
-      {step === 0 && (
-        <Step title="What are you into?" hint={`Pick up to ${MAX_TOPICS}. We rank sessions by these.`}>
+      {id === 'topics' && (
+        <Step title="Your interests" hint={`Pick up to ${MAX_TOPICS}`}>
           <div className="chips setup-chips" role="group" aria-label="Interests">
             {topics
               .filter((t) => !t.hidden)
@@ -91,61 +93,57 @@ export default function PlanSetup() {
         </Step>
       )}
 
-      {step === 1 && <PeopleStep people={people} setPeople={setPeople} />}
+      {id === 'people' && <PeopleStep people={people} setPeople={setPeople} />}
 
-      {step === 2 && (
-        <Step title="Your days at CHI" hint="So we only plan the days you’re there.">
-          <fieldset className="setup-q">
-            <legend>Is this your first CHI?</legend>
-            <div className="option-list" role="radiogroup">
-              <Option on={firstChi} onClick={() => setFirstChi(true)} icon={<Sprout size={18} />}>
-                Yes, it&rsquo;s my first time
-              </Option>
-              <Option on={!firstChi} onClick={() => setFirstChi(false)} icon={<History size={18} />}>
-                No, I&rsquo;ve been before
-              </Option>
-            </div>
-          </fieldset>
-          {firstChi && (
-            <fieldset className="setup-q">
-              <legend>Add sessions for newcomers?</legend>
-              <p className="meta" style={{ marginTop: -6, fontSize: '0.875rem' }}>
-                A welcome talk, a newcomer meet-up and tips from CHI regulars.
-              </p>
-              <div className="option-list" role="radiogroup">
-                <Option on={newcomer} onClick={() => setNewcomer(true)} icon={<Check size={18} />}>
-                  Yes, add them
-                </Option>
-                <Option on={!newcomer} onClick={() => setNewcomer(false)} icon={<X size={18} />}>
-                  No, thanks
-                </Option>
-              </div>
-            </fieldset>
-          )}
-          <fieldset className="setup-q">
-            <legend>Which days will you be there?</legend>
-            <div className="day-picks">
-              {days.map((d, i) => {
-                const on = here.includes(d.id)
-                return (
-                  <button
-                    key={d.id}
-                    className="day-pick"
-                    aria-pressed={on}
-                    aria-label={`Day ${i + 1}, ${d.label}`}
-                    onClick={() => setHere((h) => (on ? h.filter((x) => x !== d.id) : [...h, d.id]))}
-                  >
-                    <span className="day-pick-n">Day {i + 1}</span>
-                    <strong>{Number(d.date.slice(8))}</strong>
-                    <span>{d.short}</span>
-                    <span className="day-pick-box" aria-hidden="true">
-                      {on && <Check size={12} strokeWidth={3} />}
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
-          </fieldset>
+      {id === 'first' && (
+        <Step title="First CHI?">
+          <div className="option-list" role="radiogroup" aria-label="First CHI?">
+            <Option on={firstChi} onClick={() => setFirstChi(true)} icon={<Sprout size={18} />}>
+              Yes, first time
+            </Option>
+            <Option on={!firstChi} onClick={() => setFirstChi(false)} icon={<History size={18} />}>
+              No, been before
+            </Option>
+          </div>
+        </Step>
+      )}
+
+      {id === 'newcomer' && (
+        <Step title="Newcomer sessions?" hint="Welcome talk and meet-up">
+          <div className="option-list" role="radiogroup" aria-label="Newcomer sessions?">
+            <Option on={newcomer} onClick={() => setNewcomer(true)} icon={<Check size={18} />}>
+              Yes, add them
+            </Option>
+            <Option on={!newcomer} onClick={() => setNewcomer(false)} icon={<X size={18} />}>
+              No, thanks
+            </Option>
+          </div>
+        </Step>
+      )}
+
+      {id === 'days' && (
+        <Step title="Your days">
+          <div className="day-picks" role="group" aria-label="Days at CHI">
+            {days.map((d, i) => {
+              const on = here.includes(d.id)
+              return (
+                <button
+                  key={d.id}
+                  className="day-pick"
+                  aria-pressed={on}
+                  aria-label={`Day ${i + 1}, ${d.label}`}
+                  onClick={() => setHere((h) => (on ? h.filter((x) => x !== d.id) : [...h, d.id]))}
+                >
+                  <span className="day-pick-n">Day {i + 1}</span>
+                  <strong>{Number(d.date.slice(8))}</strong>
+                  <span>{d.short}</span>
+                  <span className="day-pick-box" aria-hidden="true">
+                    {on && <Check size={12} strokeWidth={3} />}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
         </Step>
       )}
 
@@ -167,7 +165,7 @@ function PeopleStep({ people, setPeople }: { people: string[]; setPeople: Dispat
     setText('')
   }
   return (
-    <Step title="Anyone you want to see?" hint="Add people or labs. We put their sessions first.">
+    <Step title="People to see" hint="People or labs">
       <form
         className="add-row"
         onSubmit={(e) => {
@@ -198,7 +196,7 @@ function PeopleStep({ people, setPeople }: { people: string[]; setPeople: Dispat
         </ul>
       )}
       <div className="setup-q">
-        <p className="setup-label">Presenting at CHI 2027 (demo)</p>
+        <p className="setup-label">Suggestions</p>
         <div className="chips setup-chips">
           {ideas
             .filter((i) => !people.includes(i))

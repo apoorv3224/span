@@ -26,18 +26,18 @@ export function StepperShell({
         <button className="btn btn-dark btn-block" onClick={onNext}>
           {nextLabel}
         </button>
-        <p className="meta">Change this anytime. It stays on this phone.</p>
+        <p className="meta">You can change this later</p>
       </footer>
     </main>
   )
 }
 
-export function Step({ title, hint, children }: { title: string; hint: string; children: ReactNode }) {
+export function Step({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
   return (
     <>
       <div className="setup-head">
         <h1 tabIndex={-1}>{title}</h1>
-        <p className="meta">{hint}</p>
+        {hint && <p className="meta">{hint}</p>}
       </div>
       {children}
     </>

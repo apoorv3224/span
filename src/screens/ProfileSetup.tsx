@@ -57,14 +57,14 @@ export default function ProfileSetup() {
         nextLabel={step === TOTAL - 1 ? 'Finish' : 'Continue'}
       >
         {step === 0 && (
-          <Step title="Tell people who you are" hint="This goes on your card when someone scans your code.">
-            <Field id="s-name" label="Your name">
+          <Step title="About you">
+            <Field id="s-name" label="Name">
               <input id="s-name" className="input" value={card.name} onChange={set('name')} autoComplete="name" placeholder="Your full name" />
             </Field>
-            <Field id="s-role" label="What you do">
+            <Field id="s-role" label="Position">
               <input id="s-role" className="input" value={card.role} onChange={set('role')} placeholder="PhD student, UX researcher…" autoComplete="organization-title" />
             </Field>
-            <Field id="s-org" label="Where you work or study">
+            <Field id="s-org" label="Organisation">
               <input id="s-org" className="input" value={card.org ?? ''} onChange={set('org')} placeholder="University or company" autoComplete="organization" />
             </Field>
             <Field id="s-in" label="LinkedIn" optional>
@@ -85,8 +85,8 @@ export default function ProfileSetup() {
         )}
 
         {step === 1 && (
-          <Step title="Your work" hint="Helps people know what to talk to you about.">
-            <Field id="s-field" label="Your field or specialisation">
+          <Step title="Your field">
+            <Field id="s-field" label="Specialisation">
               <input id="s-field" className="input" value={card.field ?? ''} onChange={set('field')} placeholder="Accessible navigation, health tech…" />
             </Field>
             <div className="chips setup-chips" aria-label="Quick picks">
@@ -100,15 +100,15 @@ export default function ProfileSetup() {
         )}
 
         {step === 2 && (
-          <Step title="Is this your first CHI?" hint="We’ll point you to newcomer sessions and meet-ups.">
+          <Step title="First CHI?">
             <fieldset className="setup-q">
-              <legend className="sr-only">Is this your first CHI?</legend>
+              <legend className="sr-only">First CHI?</legend>
               <div className="option-list" role="radiogroup">
                 <Option on={firstChi === true} onClick={() => setFirstChi(true)} icon={<Sprout size={18} />}>
-                  Yes, it&rsquo;s my first time
+                  Yes, first time
                 </Option>
                 <Option on={firstChi === false} onClick={() => setFirstChi(false)} icon={<History size={18} />}>
-                  No, I&rsquo;ve been before
+                  No, been before
                 </Option>
               </div>
             </fieldset>
@@ -164,7 +164,7 @@ function WorkStep({ card, setCard, resume }: { card: Card; setCard: (c: Card) =>
     setNote('Resume removed.')
   }
   return (
-    <Step title="Open to work?" hint="Recruiters come to CHI. Let them know.">
+    <Step title="Open to work?">
       <div className="option-list" role="radiogroup" aria-label="Open to work">
         <Option on={card.openToWork === true} onClick={() => setCard({ ...card, openToWork: true })} icon={<Briefcase size={18} />}>
           Yes, I&rsquo;m open to work
@@ -202,7 +202,7 @@ function WorkStep({ card, setCard, resume }: { card: Card; setCard: (c: Card) =>
             </label>
           )}
           <p className="meta" style={{ fontSize: '0.875rem' }}>
-            You get an Open to work badge on your card. People who scan your code see it and your LinkedIn. Your resume stays on this phone, and you can share it from My code.
+            Stays on this phone. Share it from My code.
           </p>
           <p className="sr-only" role="status" aria-live="polite">
             {note}
