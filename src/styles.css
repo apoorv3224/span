@@ -477,3 +477,7 @@ textarea.input { min-height: 88px; resize: vertical; }
 
 .credit { font-size: 0.75rem; color: var(--ink-3); }
 .credit a { color: var(--ink-3); }
+
+/* Headings get focus on page change so screen readers announce the new page.
+   They are not interactive, so they show no focus ring. */
+[tabindex='-1']:focus, [tabindex='-1']:focus-visible { outline: none; }
