@@ -11,7 +11,7 @@ const VIDEO_ID = 'ZyKljdJ3CJ4'
 export function Teaser() {
   const [playing, setPlaying] = useState(false)
   return (
-    <section className="card teaser" aria-labelledby="teaser-title">
+    <section className="teaser" aria-label="CHI 2027 teaser video">
       <div className="teaser-media">
         {playing ? (
           <iframe
@@ -22,23 +22,16 @@ export function Teaser() {
             allowFullScreen
           />
         ) : (
-          <button className="teaser-play" onClick={() => setPlaying(true)} aria-label="Play the CHI 2027 teaser video">
-            <span className="teaser-art" aria-hidden="true">
-              <img src="./img/teaser.jpg" alt="" width={597} height={335} loading="lazy" />
-            </span>
-            <span className="teaser-overlay" aria-hidden="true">
-              <span className="play-dot">
-                <Play size={26} fill="currentColor" />
+          <button className="teaser-play" onClick={() => setPlaying(true)}>
+            <img className="teaser-img" src="./img/teaser.jpg" alt="" width={597} height={335} loading="lazy" />
+            <span className="glass-bar">
+              <span className="glass-text"><span className="sr-only">Play the </span>CHI 2027 teaser</span>
+              <span className="play-dot" aria-hidden="true">
+                <Play size={18} fill="currentColor" />
               </span>
             </span>
           </button>
         )}
-      </div>
-      <div className="venue-body">
-        <span className="kicker">Watch</span>
-        <h2 id="teaser-title">CHI 2027: Bridges</h2>
-        <p className="meta">The official teaser from ACM SIGCHI.</p>
-        {!playing && <p className="meta" style={{ fontSize: '0.8125rem' }}>Plays from YouTube when you tap.</p>}
       </div>
     </section>
   )

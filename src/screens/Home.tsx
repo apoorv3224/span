@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, Coffee, ScanLine, QrCode, Sparkles, Utensils, ChevronRight } from 'lucide-react'
+import { UsersRound, ArrowRight, Clock, Coffee, ScanLine, QrCode, Sparkles, Utensils, ChevronRight } from 'lucide-react'
 import { days, isSmall, lunch, sessions, type Session, type Day } from '../lib/data'
 import { dayById, firstChoice, planDay } from '../lib/planner'
 import { usePage } from '../lib/router'
@@ -23,15 +23,13 @@ export default function Home() {
   return (
     <main id="main" className="page">
       <header className="home-head">
-        <div className="topbar">
-          <a className="me-btn" href="#/me" aria-label={`My profile, ${card.name}`}>
-            <Avatar name={card.name} />
-          </a>
+        <a className="me-link" href="#/me" aria-label={`My profile, ${card.name}`}>
+          <Avatar name={card.name} />
+        </a>
+        <div className="me-text">
+          <h1 tabIndex={-1}>{now.phase === 'before' ? `Hello ${firstName}` : `${greeting(now.minutes)}, ${firstName}`}</h1>
           <DemoClock now={now} />
         </div>
-        <h1 tabIndex={-1}>
-          {now.phase === 'before' ? `Hello ${firstName}` : `${greeting(now.minutes)}, ${firstName}`}
-        </h1>
       </header>
 
       <ScanHero />
@@ -54,15 +52,12 @@ export default function Home() {
 function ScanHero() {
   return (
     <section className="scan-hero dark" aria-labelledby="scan-title">
-      <div className="scan-row">
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <h2 id="scan-title">Scan to network</h2>
-          <p>Swap cards in one scan. Nothing leaves your phone.</p>
-        </div>
-        <div className="qr-tile" aria-hidden="true">
-          <QrCode size={60} strokeWidth={1.6} />
-        </div>
-      </div>
+      <h2 id="scan-title" className="scan-title">
+        <span className="scan-icon" aria-hidden="true">
+          <UsersRound size={20} />
+        </span>
+        Scan to network
+      </h2>
       <div className="scan-actions">
         <a className="btn btn-light" href="#/scan/code">
           <QrCode size={18} aria-hidden="true" />

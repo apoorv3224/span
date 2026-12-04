@@ -82,7 +82,7 @@ function ReadyForDayOne() {
     <section className="section" aria-labelledby="ready-title">
       <div className="section-head">
         <h2 id="ready-title">Ready for Day 1?</h2>
-        <External href={OFFICIAL_ATTENDEES}>View official site</External>
+        <External href={OFFICIAL_SITE}>View official site</External>
       </div>
 
       {ready ? (
@@ -140,35 +140,29 @@ function ReadyForDayOne() {
 
 function VenueCard({ onOpen }: { onOpen: () => void }) {
   return (
-    <section className="card venue" aria-labelledby="venue-title">
-      <div className="venue-art">
-        <img src="./img/venue.jpg" alt="The David L. Lawrence Convention Center beside the river at sunset, downtown towers behind" width={1000} height={750} loading="lazy" />
-      </div>
-      <div className="venue-body">
+    <section className="card venue-row" aria-labelledby="venue-title">
+      <div className="venue-info">
         <span className="kicker">Venue</span>
         <h2 id="venue-title">{VENUE.name}</h2>
-        <p className="meta-row">
-          <span>
-            <MapPin size={16} aria-hidden="true" /> 1000 Fort Duquesne Blvd, Pittsburgh
-          </span>
+        <p className="venue-line">
+          <MapPin size={15} aria-hidden="true" /> 1000 Fort Duquesne Blvd
         </p>
-        <p className="meta-row">
-          <span>
-            <Clock size={16} aria-hidden="true" /> Mon 10 May, badges from 07:30, Hall A
-          </span>
+        <p className="venue-line">
+          <Clock size={15} aria-hidden="true" /> Badges Mon, 07:30
         </p>
-        <div>
-          <button className="link-btn" onClick={onOpen} aria-haspopup="dialog">
-            View directions <ChevronRight size={16} aria-hidden="true" />
-          </button>
-        </div>
-        <p className="credit">
+        <button className="link-btn" onClick={onOpen} aria-haspopup="dialog">
+          View directions <ChevronRight size={16} aria-hidden="true" />
+        </button>
+      </div>
+      <figure className="venue-thumb">
+        <img src="./img/venue.jpg" alt="The convention center beside the river" width={1000} height={750} loading="lazy" />
+        <figcaption className="credit">
           Photo:{' '}
           <a href="https://www.pittsburghcc.com/" target="_blank" rel="noopener noreferrer">
-            David L. Lawrence Convention Center
+            pittsburghcc.com
           </a>
-        </p>
-      </div>
+        </figcaption>
+      </figure>
     </section>
   )
 }
