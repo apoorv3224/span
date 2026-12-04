@@ -1,6 +1,6 @@
 import { useCallback, useState, type ReactNode } from 'react'
 import {
-  ArrowUpRight, Bus, CalendarCheck, CalendarDays, CalendarRange, Check, ChevronRight, Coffee, Footprints, Gift, Globe, Info, Landmark, ListChecks, Lock, MapPin, MessagesSquare, Mic, Sprout, UsersRound, UserRoundPen, Utensils,
+  ArrowUpRight, Bus, CalendarCheck, CalendarDays, CalendarRange, Check, ChevronRight, Coffee, Footprints, Gift, Info, Landmark, ListChecks, Lock, MapPin, MessagesSquare, Mic, Sprout, UsersRound, UserRoundPen, Utensils,
 } from 'lucide-react'
 import { OFFICIAL_ATTENDEES, OFFICIAL_SITE, VENUE } from '../lib/mine'
 import { useStore, type State } from '../lib/store'
@@ -23,7 +23,7 @@ export const External = ({ href, children, className = 'link-btn' }: { href: str
   </a>
 )
 
-type Drawer = 'discord' | 'about' | 'food' | 'pgh' | null
+type Drawer = 'venue' | 'discord' | 'about' | 'food' | 'pgh' | null
 
 export default function BeforeChi() {
   const [drawer, setDrawer] = useState<Drawer>(null)
@@ -32,7 +32,7 @@ export default function BeforeChi() {
     <>
       <Countdown />
       <Teaser />
-      <QuickLinks onDiscord={() => setDrawer('discord')} />
+      <QuickLinks onVenue={() => setDrawer('venue')} onDiscord={() => setDrawer('discord')} />
       <RewardTasks />
       <section className="section" aria-labelledby="good-title">
         <h2 id="good-title">Good to know</h2>
@@ -70,6 +70,7 @@ export default function BeforeChi() {
         </div>
       </section>
 
+      {drawer === 'venue' && <VenueSheet onClose={close} />}
       {drawer === 'discord' && <DiscordSheet onClose={close} />}
       {drawer === 'about' && <AboutSheet onClose={close} />}
       {drawer === 'food' && <FoodSheet onClose={close} />}
@@ -112,9 +113,15 @@ function Countdown() {
 
 /* ---------- Three quick links ---------- */
 
-function QuickLinks({ onDiscord }: { onDiscord: () => void }) {
+function QuickLinks({ onVenue, onDiscord }: { onVenue: () => void; onDiscord: () => void }) {
   return (
     <nav aria-label="Conference basics" className="grid-3">
+      <button className="tile tile-sm" onClick={onVenue} aria-haspopup="dialog">
+        <span className="tile-icon" aria-hidden="true">
+          <MapPin size={20} />
+        </span>
+        <strong>View Venue</strong>
+      </button>
       <button className="tile tile-sm" onClick={onDiscord} aria-haspopup="dialog">
         <span className="tile-icon" aria-hidden="true">
           <MessagesSquare size={20} />
@@ -126,13 +133,6 @@ function QuickLinks({ onDiscord }: { onDiscord: () => void }) {
           <CalendarRange size={20} />
         </span>
         <strong>Full agenda</strong>
-      </a>
-      <a className="tile tile-sm" href={OFFICIAL_SITE} target="_blank" rel="noopener noreferrer">
-        <span className="tile-icon" aria-hidden="true">
-          <Globe size={20} />
-        </span>
-        <strong>Official site</strong>
-        <span className="sr-only">(opens in a new tab)</span>
       </a>
     </nav>
   )
