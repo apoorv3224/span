@@ -541,20 +541,25 @@ textarea.input { min-height: 88px; resize: vertical; }
 .found-card { display: flex; gap: var(--s3); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s4); }
 .found-card .avatar { width: 48px; height: 48px; flex: none; font-size: 0.9375rem; border: 0; }
 
+/* ---------- Scan pages top bar ---------- */
+.scanner-bar { position: relative; z-index: 2; display: flex; align-items: center; gap: var(--s3); padding: calc(env(safe-area-inset-top) + 16px) var(--s5) 0; }
+.scanner-bar .scanner-switch { flex: 1; max-width: none; }
+.scanner-bar .scanner-close { flex: none; width: 48px; height: 48px; }
+.scanner-hint { position: relative; z-index: 2; text-align: center; color: var(--on-dark-2); font-size: 0.9375rem; padding-top: var(--s4); }
+
 /* ---------- My code ---------- */
 .mycode { background: radial-gradient(120% 60% at 50% 0%, #2d2390 0%, #0d0e13 60%); overflow-y: auto; }
-.code-who { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 0 var(--s5); margin-top: -8px; }
-.code-who .avatar { width: 64px; height: 64px; font-size: 1.25rem; border: 3px solid rgba(255,255,255,0.2); margin-bottom: 8px; }
-.code-who h1 { font-size: 1.5rem; }
-.code-role { color: #fff; font-weight: 550; }
-.code-org { color: var(--on-dark-2); font-size: 0.9375rem; }
-.code-card { position: relative; z-index: 1; margin: var(--s5) auto 0; width: min(78vw, 300px); background: #fff; color: var(--ink); border-radius: 28px; padding: var(--s5) var(--s5) var(--s4); display: flex; flex-direction: column; gap: var(--s2); }
+.code-sheet { position: relative; z-index: 1; margin: 64px var(--s5) 0; background: #fff; color: var(--ink); border-radius: 32px; padding: var(--s5) var(--s5) var(--s4); display: flex; flex-direction: column; align-items: center; gap: var(--s4); }
+.code-who { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; margin-top: -56px; }
+.code-who .avatar { width: 76px; height: 76px; font-size: 1.5rem; border: 4px solid #fff; box-shadow: 0 6px 20px rgba(20,22,27,0.18); margin-bottom: 4px; }
+.code-who h2 { font-size: 1.5rem; }
+.code-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--ink-2); font-size: 0.9375rem; }
+.code-facts li:first-child { color: var(--ink); font-weight: 600; }
+.qr-box { width: min(64vw, 240px); padding-top: var(--s2); border-top: 1px dashed var(--line); padding-top: var(--s4); }
 .qr-box svg { width: 100%; height: auto; display: block; }
-.code-hint { text-align: center; font-size: 0.875rem; }
-.code-actions { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); padding: var(--s5) var(--s5) 0; }
-.code-privacy { position: relative; z-index: 1; display: flex; gap: 6px; justify-content: center; align-items: center; color: var(--on-dark-2); font-size: 0.8125rem; padding: var(--s3) var(--s5) 0; text-align: center; }
-.code-privacy svg { flex: none; }
-.mycode .scanner-bottom { margin-top: auto; padding-top: var(--s4); }
+.code-hint { display: flex; gap: 6px; align-items: center; color: var(--ink-2); font-size: 0.8125rem; }
+.code-actions { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: var(--s2); padding: var(--s5) var(--s5) calc(env(safe-area-inset-bottom) + 24px); }
+.code-share { color: #d4d6de; display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
 
 /* ---------- Accordion ---------- */
 .accordion-btn { display: flex; width: 100%; align-items: center; gap: 8px; min-height: 44px; padding: 0; margin: -8px 0 -4px; border: 0; background: none; color: var(--ink-2); font-size: 0.9375rem; text-align: left; }

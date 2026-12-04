@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Pencil, QrCode, ScanLine, Share, ShieldCheck, X } from 'lucide-react'
+import { Pencil, Share, ShieldCheck } from 'lucide-react'
 import QRCode from 'qrcode'
 import { encodeCard } from '../lib/card-code'
-import { go, usePage } from '../lib/router'
+import { usePage } from '../lib/router'
+import { ScanBar } from '../components/ScanSwitch'
 import { useStore } from '../lib/store'
 import { Avatar } from '../components/ui'
 
@@ -38,54 +39,40 @@ export default function MyCode() {
     setNote('QR saved as an image.')
   }
 
+  const country = card.from.split(',').pop()?.trim()
+  const facts = [card.role, card.org, country].filter(Boolean)
+
   return (
     <main id="main" className="scanner dark mycode">
-      <header className="scanner-top">
-        <button className="icon-btn scanner-close" onClick={() => go('/')} aria-label="Close">
-          <X size={22} aria-hidden="true" />
-        </button>
-      </header>
+      <ScanBar current="code" />
 
-      <section className="code-who" aria-labelledby="code-name">
-        <Avatar name={card.name} />
-        <h1 id="code-name" tabIndex={-1}>
-          {card.name}
-        </h1>
-        {card.role && <p className="code-role">{card.role}</p>}
-        {card.org && <p className="code-org">{card.org}</p>}
-      </section>
-
-      <section className="code-card" aria-label="My Span code">
+      <section className="code-sheet" aria-label="My card">
+        <div className="code-who">
+          <Avatar name={card.name} />
+          <h2>{card.name}</h2>
+          <ul className="code-facts">
+            {facts.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+        </div>
         <div className="qr-box" role="img" aria-label={`QR code with your card, ${card.name}`} dangerouslySetInnerHTML={{ __html: svg }} />
-        <p className="meta code-hint">Let someone scan this to save your card</p>
+        <p className="code-hint">
+          <ShieldCheck size={15} aria-hidden="true" /> Only your card is in the code
+        </p>
       </section>
 
       <div className="code-actions">
-        <a className="btn btn-ghost-dark" href="#/me">
-          <Pencil size={18} aria-hidden="true" /> Edit profile
+        <a className="btn btn-light btn-block" href="#/me">
+          <Pencil size={18} aria-hidden="true" /> Edit my profile
         </a>
-        <button className="btn btn-light" onClick={share}>
-          <Share size={18} aria-hidden="true" /> Share QR
+        <button className="link-btn code-share" onClick={share}>
+          <Share size={16} aria-hidden="true" /> Share QR as image
         </button>
       </div>
-      <p className="code-privacy">
-        <ShieldCheck size={16} aria-hidden="true" />
-        Only your card is in the code. Nothing is stored on a server.
-      </p>
       <p className="sr-only" role="status" aria-live="polite">
         {note}
       </p>
-
-      <footer className="scanner-bottom">
-        <nav className="scanner-switch" aria-label="Scanner mode">
-          <a href="#/scan/camera">
-            <ScanLine size={18} aria-hidden="true" /> Scan
-          </a>
-          <a href="#/scan/code" aria-current="page">
-            <QrCode size={18} aria-hidden="true" /> My code
-          </a>
-        </nav>
-      </footer>
     </main>
   )
 }

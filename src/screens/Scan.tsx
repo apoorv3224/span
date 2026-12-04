@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Check, MapPin, MessageCircle, QrCode, ScanLine, Sparkles, X } from 'lucide-react'
+import { Check, MapPin, MessageCircle, Sparkles } from 'lucide-react'
 import jsQR from 'jsqr'
 import { decodeCode, demoBadgePerson } from '../lib/card-code'
-import { go, usePage } from '../lib/router'
+import { usePage } from '../lib/router'
+import { ScanBar } from '../components/ScanSwitch'
 import { savePerson, type SavedPerson } from '../lib/store'
 import { Avatar } from '../components/ui'
 
@@ -107,15 +108,8 @@ export default function Scan() {
       <canvas ref={canvas} hidden />
       <div className="scanner-shade" aria-hidden="true" />
 
-      <header className="scanner-top">
-        <button className="icon-btn scanner-close" onClick={() => go('/')} aria-label="Close scanner">
-          <X size={22} aria-hidden="true" />
-        </button>
-        <div className="scanner-title">
-          <h1 tabIndex={-1}>Scanning</h1>
-          <p>Place the code inside the box</p>
-        </div>
-      </header>
+      <ScanBar current="scan" />
+      <p className="scanner-hint">Place the code inside the box</p>
 
       <div className="scan-frame" aria-hidden="true">
         <span className="corner tl" />
@@ -149,14 +143,6 @@ export default function Scan() {
         <button className="btn btn-ghost-dark btn-sm" onClick={() => handle('CHI2027-BADGE-DEMO-' + Date.now() % 3)}>
           <Sparkles size={16} aria-hidden="true" /> Demo scan
         </button>
-        <nav className="scanner-switch" aria-label="Scanner mode">
-          <a href="#/scan/camera" aria-current="page">
-            <ScanLine size={18} aria-hidden="true" /> Scan
-          </a>
-          <a href="#/scan/code">
-            <QrCode size={18} aria-hidden="true" /> My code
-          </a>
-        </nav>
       </footer>
 
       {found && (
