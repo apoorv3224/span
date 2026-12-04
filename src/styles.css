@@ -753,3 +753,4 @@ button.tile { border: 0; cursor: pointer; }
 .photo-pick .photo-ring .avatar { width: 128px; height: 128px; font-size: 2.25rem; }
 .photo-pick .photo-badge { width: 40px; height: 40px; right: 2px; bottom: 2px; }
 .photo-text { align-items: center; }
+.reset-btn { margin-top: var(--s4); }

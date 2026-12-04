@@ -1,8 +1,10 @@
-import { UserRound, UsersRound, ArrowRight, Coffee, ScanLine, QrCode, Sparkles, Utensils, ChevronRight } from 'lucide-react'
+import { RotateCcw, UserRound, UsersRound, ArrowRight, Coffee, ScanLine, QrCode, Sparkles, Utensils, ChevronRight } from 'lucide-react'
 import { days, isSmall, lunch, sessions, type Session, type Day } from '../lib/data'
 import { dayById, firstChoice, planDay } from '../lib/planner'
 import { usePage } from '../lib/router'
-import { useStore } from '../lib/store'
+import { resetAll, setState, useStore } from '../lib/store'
+import { useCallback, useState } from 'react'
+import { Sheet } from '../components/Sheet'
 import { inLabel, prettyDate, resolveNow, type Now } from '../lib/time'
 import { DemoClock } from '../components/DemoClock'
 import BeforeChi from './HomeBefore'
@@ -51,6 +53,7 @@ export default function Home() {
           <p className="meta">Your saved people and notes stay on this phone.</p>
         </section>
       )}
+      <ResetDemo />
       <p className="footnote">Demo data. The CHI 2027 programme is not out yet.</p>
     </main>
   )
@@ -235,4 +238,39 @@ function findNewcomer(day: Day, now: Now) {
 function toMin(hhmm: string) {
   const [h, m] = hhmm.split(':').map(Number)
   return h * 60 + m
+}
+
+/** Clears everything and goes back to an empty Day 0, for demos. */
+function ResetDemo() {
+  const [open, setOpen] = useState(false)
+  const close = useCallback(() => setOpen(false), [])
+  return (
+    <>
+      <button className="btn btn-soft btn-block reset-btn" onClick={() => setOpen(true)} aria-haspopup="dialog">
+        <RotateCcw size={18} aria-hidden="true" /> Reset and start over
+      </button>
+      {open && (
+        <Sheet title="Start over?" onClose={close}>
+          <p className="meta">This clears your profile, photo, plan, contributions, checklist and saved people on this phone, and takes you back to Day 0.</p>
+          <div className="sheet-actions">
+            <button className="btn btn-soft" onClick={close}>
+              Cancel
+            </button>
+            <button
+              className="btn btn-dark"
+              onClick={() => {
+                resetAll()
+                setState((s) => ({ ...s, demoTime: 'before' }))
+                close()
+                window.scrollTo(0, 0)
+                document.querySelector<HTMLElement>('main h1')?.focus()
+              }}
+            >
+              Reset
+            </button>
+          </div>
+        </Sheet>
+      )}
+    </>
+  )
 }
