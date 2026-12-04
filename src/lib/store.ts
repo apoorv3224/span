@@ -33,6 +33,8 @@ export type State = {
   people: SavedPerson[]
   /** The user pressed "I'm ready" on the arrival checklist. */
   ready: boolean
+  /** Before-CHI tasks the user has finished: profile, talks. */
+  tasks: string[]
   demoTime: string
 }
 
@@ -51,6 +53,7 @@ const defaults: State = {
   checklist: [],
   people: [],
   ready: false,
+  tasks: [],
   demoTime: 'before',
 }
 
@@ -106,3 +109,5 @@ export function savePerson(p: Omit<SavedPerson, 'id' | 'savedAt' | 'note'> & { n
   setState((s) => ({ ...s, people: [person, ...s.people] }))
   return person
 }
+
+export const markTask = (id: string) => setState((s) => (s.tasks.includes(id) ? s : { ...s, tasks: [...s.tasks, id] }))

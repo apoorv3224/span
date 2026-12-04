@@ -1,4 +1,4 @@
-import { UsersRound, ArrowRight, Coffee, ScanLine, QrCode, Sparkles, Utensils, ChevronRight } from 'lucide-react'
+import { UserRound, UsersRound, ArrowRight, Coffee, ScanLine, QrCode, Sparkles, Utensils, ChevronRight } from 'lucide-react'
 import { days, isSmall, lunch, sessions, type Session, type Day } from '../lib/data'
 import { dayById, firstChoice, planDay } from '../lib/planner'
 import { usePage } from '../lib/router'
@@ -6,7 +6,6 @@ import { useStore } from '../lib/store'
 import { inLabel, prettyDate, resolveNow, type Now } from '../lib/time'
 import { DemoClock } from '../components/DemoClock'
 import BeforeChi from './HomeBefore'
-import { Teaser } from '../components/Teaser'
 import { Avatar, BigTag, NewcomerTag, SmallRoomWarning, Tags, VenueChips } from '../components/ui'
 
 const blockOf = (s: Session) => dayById(s.day).blocks.find((b) => b.id === s.block)!
@@ -24,7 +23,9 @@ export default function Home() {
     <main id="main" className="page">
       <header className="home-head">
         <a className="me-link" href="#/me" aria-label={`My profile, ${card.name}`}>
-          <Avatar name={card.name} />
+          <span className="me-icon" aria-hidden="true">
+            <UserRound size={20} />
+          </span>
         </a>
         <h1 tabIndex={-1} className="me-text">
           Hello {firstName}
@@ -34,8 +35,7 @@ export default function Home() {
         </span>
       </header>
 
-      <ScanHero />
-      {now.phase === 'before' && <Teaser />}
+      {now.phase !== 'before' && <ScanHero />}
       {now.phase === 'during' && <BadgeAlert />}
 
       {now.phase === 'before' && <BeforeChi />}

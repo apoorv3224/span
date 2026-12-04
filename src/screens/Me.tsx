@@ -78,7 +78,7 @@ function EditForm({ card, chosen, onDone }: { card: Card; chosen: string[]; onDo
     e.preventDefault()
     if (!draft.name.trim()) return setError('Please add your name.')
     if (picked.length < 2 || picked.length > 3) return setError('Pick 2 or 3 topics.')
-    setState((s) => ({ ...s, card: { ...draft, name: draft.name.trim() }, prefs: { ...s.prefs, topics: picked } }))
+    setState((s) => ({ ...s, card: { ...draft, name: draft.name.trim() }, prefs: { ...s.prefs, topics: picked }, tasks: s.tasks.includes('profile') ? s.tasks : [...s.tasks, 'profile'] }))
     onDone()
   }
   const set = (k: keyof Card) => (e: { target: { value: string } }) => setDraft({ ...draft, [k]: e.target.value })

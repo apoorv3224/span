@@ -1,15 +1,13 @@
 import { useCallback, useState, type ReactNode } from 'react'
 import {
-  ArrowUpRight, ChevronDown, Bike, Bus, CalendarCheck, CalendarRange, Car, Check, ChevronRight, Clock, Coffee, Footprints, Landmark, MapPin, Mic, Plane, UserRoundPen, Utensils,
+  ArrowUpRight, Bike, Bus, CalendarCheck, CalendarRange, Car, Check, ChevronRight, Coffee, Footprints, Gift, Globe, Landmark, ListChecks, MapPin, Mic, Plane, UserRoundPen, Utensils,
 } from 'lucide-react'
-import { sessions } from '../lib/data'
-import { dayById } from '../lib/planner'
-import { myTalks, OFFICIAL_ATTENDEES, OFFICIAL_SITE, VENUE } from '../lib/mine'
-import { setState, useStore } from '../lib/store'
-import { prettyDate } from '../lib/time'
+import { OFFICIAL_ATTENDEES, OFFICIAL_SITE, VENUE } from '../lib/mine'
+import { useStore } from '../lib/store'
 import { Sheet } from '../components/Sheet'
+import { Teaser } from '../components/Teaser'
 
-const CHECKLIST = [
+export const CHECKLIST = [
   { id: 'id', label: 'Photo ID or passport' },
   { id: 'qr', label: 'Registration QR on your phone' },
   { id: 'badge', label: 'Collect your badge early, from 07:30' },
@@ -32,9 +30,10 @@ export default function BeforeChi() {
   const close = useCallback(() => setDrawer(null), [])
   return (
     <>
-      <ReadyForDayOne />
-      <VenueCard onOpen={() => setDrawer('venue')} />
-      <QuickGrid />
+      <Countdown />
+      <Teaser />
+      <QuickLinks onVenue={() => setDrawer('venue')} />
+      <RewardTasks />
       <section className="section" aria-labelledby="good-title">
         <h2 id="good-title">Good to know</h2>
         <div className="info-list card">
@@ -68,106 +67,119 @@ export default function BeforeChi() {
   )
 }
 
-/* ---------- Ready for Day 1 ---------- */
+/* ---------- Countdown ---------- */
 
-function ReadyForDayOne() {
-  const done = useStore((s) => s.checklist)
-  const ready = useStore((s) => s.ready)
-  const count = CHECKLIST.filter((c) => done.includes(c.id)).length
-  const all = count === CHECKLIST.length
-  const [open, setOpen] = useState(true)
-  const toggle = (id: string) =>
-    setState((s) => ({ ...s, checklist: s.checklist.includes(id) ? s.checklist.filter((x) => x !== id) : [...s.checklist, id] }))
+/** Days until CHI opens, from the real date. In CHI week the app switches to the live Home. */
+export function daysLeft(today = new Date()) {
+  const start = new Date(2027, 4, 10)
+  const t = new Date(today.getFullYear(), today.getMonth(), today.getDate())
+  return Math.max(1, Math.round((start.getTime() - t.getTime()) / 86400000))
+}
 
+function Countdown() {
+  const n = daysLeft()
   return (
-    <section className="section" aria-labelledby="ready-title">
-      <div className="section-head">
-        <h2 id="ready-title">Ready for Day 1?</h2>
-        <External href={OFFICIAL_SITE}>View official site</External>
-      </div>
-
-      {ready ? (
-        <div className="card ready-done">
-          <span className="done-circle" aria-hidden="true">
-            <Check size={20} strokeWidth={3} />
-          </span>
-          <p style={{ flex: 1 }}>
-            <strong>You&rsquo;re all set</strong>
-            <span className="meta" style={{ display: 'block', fontSize: '0.875rem' }}>
-              All {CHECKLIST.length} things packed
-            </span>
-          </p>
-          <button className="link-btn" onClick={() => setState((s) => ({ ...s, ready: false }))}>
-            Show list
-          </button>
-        </div>
-      ) : (
-        <div className="card">
-          <button className="accordion-btn" aria-expanded={open} aria-controls="ready-panel" onClick={() => setOpen(!open)}>
-            <span aria-live="polite">
-              {count} of {CHECKLIST.length} done
-            </span>
-            <span className="acc-label">{open ? 'Hide' : 'Show'} list</span>
-            <ChevronDown size={20} aria-hidden="true" className="acc-chev" />
-          </button>
-          <div className="progress" aria-hidden="true">
-            <i style={{ width: `${(count / CHECKLIST.length) * 100}%` }} />
-          </div>
-          <div id="ready-panel" hidden={!open}>
-          <ul className="check-list">
-            {CHECKLIST.map((c) => {
-              const on = done.includes(c.id)
-              return (
-                <li key={c.id}>
-                  <button className="check" aria-pressed={on} onClick={() => toggle(c.id)}>
-                    <span className="box" aria-hidden="true">
-                      {on && <Check size={16} strokeWidth={3} />}
-                    </span>
-                    <span className="label">{c.label}</span>
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-          </div>
-          {all && (
-            <button className="btn btn-dark btn-block" onClick={() => setState((s) => ({ ...s, ready: true }))}>
-              <Check size={18} aria-hidden="true" /> I&rsquo;m ready
-            </button>
-          )}
-        </div>
-      )}
+    <section className="countdown" aria-label={`${n} days left until CHI 2027`}>
+      <p className="countdown-num" aria-hidden="true">
+        {n} <span>{n === 1 ? 'day' : 'days'} left</span>
+      </p>
+      <p className="meta" aria-hidden="true">
+        CHI 2027 starts Mon 10 May in Pittsburgh
+      </p>
     </section>
   )
 }
 
-/* ---------- Venue ---------- */
+/* ---------- Three quick links ---------- */
 
-function VenueCard({ onOpen }: { onOpen: () => void }) {
+function QuickLinks({ onVenue }: { onVenue: () => void }) {
   return (
-    <section className="card venue-row" aria-labelledby="venue-title">
-      <div className="venue-info">
-        <span className="kicker">Venue</span>
-        <h2 id="venue-title">{VENUE.name}</h2>
-        <p className="venue-line">
-          <MapPin size={15} aria-hidden="true" /> 1000 Fort Duquesne Blvd
-        </p>
-        <p className="venue-line">
-          <Clock size={15} aria-hidden="true" /> Badges Mon, 07:30
-        </p>
-        <button className="link-btn" onClick={onOpen} aria-haspopup="dialog">
-          View directions <ChevronRight size={16} aria-hidden="true" />
-        </button>
+    <nav aria-label="Conference basics" className="grid-3">
+      <button className="tile tile-sm" onClick={onVenue} aria-haspopup="dialog">
+        <span className="tile-icon" aria-hidden="true">
+          <MapPin size={20} />
+        </span>
+        <strong>Venue</strong>
+      </button>
+      <a className="tile tile-sm" href="#/schedule">
+        <span className="tile-icon" aria-hidden="true">
+          <CalendarRange size={20} />
+        </span>
+        <strong>Full agenda</strong>
+      </a>
+      <a className="tile tile-sm" href={OFFICIAL_SITE} target="_blank" rel="noopener noreferrer">
+        <span className="tile-icon" aria-hidden="true">
+          <Globe size={20} />
+        </span>
+        <strong>
+          Official site <ArrowUpRight size={14} aria-hidden="true" />
+        </strong>
+        <span className="sr-only">(opens in a new tab)</span>
+      </a>
+    </nav>
+  )
+}
+
+/* ---------- Four tasks for a surprise ---------- */
+
+function RewardTasks() {
+  const tasks = useStore((s) => s.tasks)
+  const plan = useStore((s) => s.plan)
+  const checklist = useStore((s) => s.checklist)
+  const ready = useStore((s) => s.ready)
+  const items = [
+    { id: 'profile', href: '#/me', icon: <UserRoundPen size={20} />, title: 'Fill your profile', done: tasks.includes('profile') },
+    { id: 'plan', href: '#/agenda/mon', icon: <CalendarCheck size={20} />, title: 'Plan your agenda', done: Object.keys(plan).length > 0 },
+    { id: 'talks', href: '#/presentations', icon: <Mic size={20} />, title: 'Add your presentation details', done: tasks.includes('talks') },
+    {
+      id: 'check',
+      href: '#/checklist',
+      icon: <ListChecks size={20} />,
+      title: 'Checklist for Day 1',
+      done: ready || CHECKLIST.every((c) => checklist.includes(c.id)),
+    },
+  ]
+  const count = items.filter((i) => i.done).length
+  const all = count === items.length
+
+  return (
+    <section className="section" aria-labelledby="reward-title">
+      <div className="reward-head">
+        <span className="reward-icon" aria-hidden="true">
+          <Gift size={22} />
+        </span>
+        <div>
+          <h2 id="reward-title">Unlock a surprise at CHI</h2>
+          <p className="meta">Finish these 4 before the conference starts.</p>
+        </div>
       </div>
-      <figure className="venue-thumb">
-        <img src="./img/venue.jpg" alt="The convention center beside the river" width={1000} height={750} loading="lazy" />
-        <figcaption className="credit">
-          Photo:{' '}
-          <a href="https://www.pittsburghcc.com/" target="_blank" rel="noopener noreferrer">
-            pittsburghcc.com
-          </a>
-        </figcaption>
-      </figure>
+      <div className="progress" aria-hidden="true">
+        <i style={{ width: `${(count / items.length) * 100}%` }} />
+      </div>
+      <p className="meta reward-count" aria-live="polite">
+        {all ? 'All done. Your surprise is waiting at CHI.' : `${count} of ${items.length} done`}
+      </p>
+      <ul className="grid-2 reward-grid">
+        {items.map((i) => (
+          <li key={i.id}>
+            <a className={`tile${i.done ? ' tile-done' : ''}`} href={i.href}>
+              <span className="tile-top">
+                <span className="tile-icon" aria-hidden="true">
+                  {i.icon}
+                </span>
+                {i.done ? (
+                  <span className="done-badge">
+                    <Check size={14} strokeWidth={3} aria-hidden="true" /> Done
+                  </span>
+                ) : (
+                  <span className="todo-badge">To do</span>
+                )}
+              </span>
+              <strong>{i.title}</strong>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
@@ -188,7 +200,7 @@ function Row({ icon, title, children }: { icon: ReactNode; title: string; childr
   )
 }
 
-function VenueSheet({ onClose }: { onClose: () => void }) {
+export function VenueSheet({ onClose }: { onClose: () => void }) {
   return (
     <Sheet title="Getting to the venue" onClose={onClose}>
       <p>
@@ -235,48 +247,6 @@ function VenueSheet({ onClose }: { onClose: () => void }) {
         </External>
       </div>
     </Sheet>
-  )
-}
-
-/* ---------- 2x2 grid ---------- */
-
-function QuickGrid() {
-  const card = useStore((s) => s.card)
-  const prefs = useStore((s) => s.prefs)
-  const talks = myTalks(card.name)
-  const first = talks[0]
-  const firstBlock = first && dayById(first.session.day).blocks.find((b) => b.id === first.session.block)
-  return (
-    <nav aria-label="Get ready" className="grid-2">
-      <a className="tile" href="#/me">
-        <span className="tile-icon" aria-hidden="true">
-          <UserRoundPen size={20} />
-        </span>
-        <strong>Fill your profile</strong>
-        <span className="meta">Shared when people scan you</span>
-      </a>
-      <a className="tile" href="#/plan">
-        <span className="tile-icon" aria-hidden="true">
-          <CalendarCheck size={20} />
-        </span>
-        <strong>Plan your agenda</strong>
-        <span className="meta">{prefs.topics.length} topics picked</span>
-      </a>
-      <a className="tile" href="#/schedule">
-        <span className="tile-icon" aria-hidden="true">
-          <CalendarRange size={20} />
-        </span>
-        <strong>See full schedule</strong>
-        <span className="meta">{sessions.length} items, 5 days</span>
-      </a>
-      <a className="tile" href="#/presentations">
-        <span className="tile-icon" aria-hidden="true">
-          <Mic size={20} />
-        </span>
-        <strong>My presentations</strong>
-        <span className="meta">{first ? `${prettyDate(dayById(first.session.day).date)}, ${first.talk.time ?? firstBlock?.start}` : 'None listed'}</span>
-      </a>
-    </nav>
   )
 }
 

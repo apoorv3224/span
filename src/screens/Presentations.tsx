@@ -2,7 +2,8 @@ import { CalendarDays, ChevronLeft, Clock, Mic } from 'lucide-react'
 import { dayById } from '../lib/planner'
 import { myTalks, OFFICIAL_PROGRAMME } from '../lib/mine'
 import { usePage } from '../lib/router'
-import { useStore } from '../lib/store'
+import { markTask, useStore } from '../lib/store'
+import { useEffect } from 'react'
 import { prettyDate } from '../lib/time'
 import { VenueChips, SmallRoomWarning } from '../components/ui'
 import { isSmall } from '../lib/data'
@@ -12,6 +13,9 @@ export default function Presentations() {
   usePage('My presentations')
   const card = useStore((s) => s.card)
   const talks = myTalks(card.name)
+  useEffect(() => {
+    if (talks.length) markTask('talks')
+  }, [talks.length])
 
   return (
     <main id="main" className="page">

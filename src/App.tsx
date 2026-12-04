@@ -8,6 +8,7 @@ import Presentations from './screens/Presentations'
 import Me from './screens/Me'
 import Scan from './screens/Scan'
 import MyCode from './screens/MyCode'
+import Checklist from './screens/Checklist'
 
 export default function App() {
   const [page = '', arg] = useRoute()
@@ -19,6 +20,7 @@ export default function App() {
   else if (page === 'schedule') screen = <Schedule dayId={arg} />
   else if (page === 'presentations') screen = <Presentations />
   else if (page === 'me') screen = <Me />
+  else if (page === 'checklist') screen = <Checklist />
   else if (page === 'scan') screen = arg === 'code' ? <MyCode /> : <Scan />
   else screen = <Soon page={page} />
 
