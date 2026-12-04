@@ -25,7 +25,7 @@ export default function Me() {
             <Avatar name={card.name} />
             <div>
               <h2 style={{ fontSize: '1.375rem' }}>{card.name}</h2>
-              <p className="meta">{card.role}</p>
+              <p className="meta">{[card.role, card.org].filter(Boolean).join(', ')}</p>
             </div>
             <p className="meta-row" style={{ color: 'var(--on-dark-2)' }}>
               <span>
@@ -91,8 +91,12 @@ function EditForm({ card, chosen, onDone }: { card: Card; chosen: string[]; onDo
         <input id="f-name" className="input" value={draft.name} onChange={set('name')} autoComplete="name" required />
       </div>
       <div className="field">
-        <label htmlFor="f-role">Role</label>
-        <input id="f-role" className="input" value={draft.role} onChange={set('role')} placeholder="PhD student, University" />
+        <label htmlFor="f-role">Position</label>
+        <input id="f-role" className="input" value={draft.role} onChange={set('role')} placeholder="PhD student" />
+      </div>
+      <div className="field">
+        <label htmlFor="f-org">Organisation</label>
+        <input id="f-org" className="input" value={draft.org ?? ''} onChange={set('org')} placeholder="University or company" autoComplete="organization" />
       </div>
       <div className="field">
         <label htmlFor="f-from">Where I&rsquo;m from</label>

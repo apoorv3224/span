@@ -5,7 +5,7 @@ import type { Card } from './store'
  * Example: {"span":1,"n":"Kenji Park","r":"PhD student","f":"Seoul","a":"Accessible maps"}
  */
 export function encodeCard(c: Card): string {
-  return JSON.stringify({ span: 1, n: c.name, r: c.role, f: c.from, a: c.askMeAbout })
+  return JSON.stringify({ span: 1, n: c.name, r: c.role, o: c.org ?? '', f: c.from, a: c.askMeAbout })
 }
 
 export type Decoded = { kind: 'span'; card: Card } | { kind: 'badge'; raw: string }
@@ -16,7 +16,7 @@ export function decodeCode(raw: string): Decoded {
   try {
     const o = JSON.parse(raw)
     if (o && o.span === 1 && typeof o.n === 'string' && o.n.trim()) {
-      return { kind: 'span', card: { name: clip(o.n, 60), role: clip(o.r, 80), from: clip(o.f, 60), askMeAbout: clip(o.a, 120) } }
+      return { kind: 'span', card: { name: clip(o.n, 60), role: clip(o.r, 80), org: clip(o.o, 80), from: clip(o.f, 60), askMeAbout: clip(o.a, 120) } }
     }
   } catch {
     /* not a Span code */
@@ -27,9 +27,9 @@ export function decodeCode(raw: string): Decoded {
 }
 
 const DEMO_BADGES: Card[] = [
-  { name: 'Nomvula Dlamini', role: 'Researcher, University of Cape Town', from: 'Cape Town, South Africa', askMeAbout: 'Community health apps, isiZulu interfaces' },
-  { name: 'Lukas Becker', role: 'UX researcher, ETH Zürich', from: 'Zürich, Switzerland', askMeAbout: 'Haptics, VR for training' },
-  { name: 'Priya Nair', role: 'Assistant professor, IIT Bombay', from: 'Mumbai, India', askMeAbout: 'Accessible education, sign language' },
+  { name: 'Nomvula Dlamini', role: 'Researcher', org: 'University of Cape Town', from: 'Cape Town, South Africa', askMeAbout: 'Community health apps, isiZulu interfaces' },
+  { name: 'Lukas Becker', role: 'UX researcher', org: 'ETH Zürich', from: 'Zürich, Switzerland', askMeAbout: 'Haptics, VR for training' },
+  { name: 'Priya Nair', role: 'Assistant professor', org: 'IIT Bombay', from: 'Mumbai, India', askMeAbout: 'Accessible education, sign language' },
 ]
 
 /** Demo: a stable attendee for a badge code, so the same badge gives the same person. */

@@ -14,7 +14,8 @@ export type Prefs = {
   energy: Energy
   planBreak: boolean
 }
-export type Card = { name: string; role: string; from: string; askMeAbout: string }
+/** role is the position, org the university or company. */
+export type Card = { name: string; role: string; org?: string; from: string; askMeAbout: string }
 export type SavedPerson = Card & {
   id: string
   /** How we met: scanned their Span code, scanned their CHI badge, or they scanned mine. */
@@ -37,7 +38,8 @@ export type State = {
 
 export const KENJI: Card = {
   name: 'Kenji Park',
-  role: 'PhD student, Seoul National University',
+  role: 'PhD student',
+  org: 'Seoul National University',
   from: 'Seoul, South Korea',
   askMeAbout: 'Accessible maps, blind navigation, Korean food in Pittsburgh',
 }
@@ -59,7 +61,12 @@ const listeners = new Set<() => void>()
 function load(): State {
   try {
     const raw = localStorage.getItem(KEY)
-    if (raw) return { ...defaults, ...JSON.parse(raw) }
+    if (raw) {
+      const saved = { ...defaults, ...JSON.parse(raw) } as State
+      // Older demo card had position and organisation in one field
+      if (saved.card.role === 'PhD student, Seoul National University' && !saved.card.org) saved.card = KENJI
+      return saved
+    }
   } catch {
     /* ignore broken storage */
   }

@@ -175,7 +175,7 @@ export default function Scan() {
               <Avatar name={found.name} />
               <div>
                 <strong>{found.name}</strong>
-                <p className="meta">{found.role}</p>
+                <p className="meta">{[found.role, found.org].filter(Boolean).join(', ')}</p>
                 {found.from && (
                   <p className="meta" style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                     <MapPin size={14} aria-hidden="true" /> {found.from}
