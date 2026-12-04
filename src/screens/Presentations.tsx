@@ -10,7 +10,7 @@ import { isSmall } from '../lib/data'
 import { External } from './HomeBefore'
 
 export default function Presentations() {
-  usePage('My presentations')
+  usePage('My contributions')
   const card = useStore((s) => s.card)
   const talks = myTalks(card.name)
   useEffect(() => {
@@ -23,14 +23,14 @@ export default function Presentations() {
         <a className="back" href="#/">
           <ChevronLeft size={20} aria-hidden="true" /> Home
         </a>
-        <h1 tabIndex={-1}>My presentations</h1>
+        <h1 tabIndex={-1}>My contributions</h1>
       </div>
 
       {talks.length === 0 ? (
         <div className="card empty">
           <Mic size={28} aria-hidden="true" />
           <p>
-            We didn&rsquo;t find &ldquo;{card.name}&rdquo; as a presenter. Check that your profile name matches your paper.
+            We didn&rsquo;t find &ldquo;{card.name}&rdquo; on any paper, poster, demo or panel. Check that your profile name matches the programme.
           </p>
           <a className="btn btn-dark" href="#/me">
             Edit my profile

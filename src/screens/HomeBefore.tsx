@@ -130,7 +130,7 @@ function RewardTasks() {
   const items = [
     { id: 'profile', href: '#/me', icon: <UserRoundPen size={20} />, title: 'Fill your profile', done: tasks.includes('profile') },
     { id: 'plan', href: '#/agenda/mon', icon: <CalendarCheck size={20} />, title: 'Plan your agenda', done: Object.keys(plan).length > 0 },
-    { id: 'talks', href: '#/presentations', icon: <Mic size={20} />, title: 'Add your presentation details', done: tasks.includes('talks') },
+    { id: 'talks', href: '#/presentations', icon: <Mic size={20} />, title: 'Add your contributions', done: tasks.includes('talks') },
     {
       id: 'check',
       href: '#/checklist',
