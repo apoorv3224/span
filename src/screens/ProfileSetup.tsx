@@ -5,11 +5,11 @@ import { tasksDone } from './HomeBefore'
 import { cleanLinkedIn, getState, KENJI, RESUME_KEY, setState, useStore, type Card } from '../lib/store'
 import { Field, focusTitle, Option, Step, StepperShell, Success } from '../components/Stepper'
 
-const TOTAL = 3
+const TOTAL = 4
 const MAX_RESUME = 2 * 1024 * 1024
 const FIELDS = ['Accessibility', 'UX research', 'Interaction design', 'AI and LLMs', 'Health tech', 'Visualisation', 'Learning sciences', 'Games']
 
-/** Fill your profile: three short steps. Every step can be skipped. Nothing leaves the phone. */
+/** Fill your profile: four short steps. Every step can be skipped. Nothing leaves the phone. */
 export default function ProfileSetup() {
   const saved = useStore((s) => s.card)
   const prefs = useStore((s) => s.prefs)
@@ -96,8 +96,13 @@ export default function ProfileSetup() {
                 </button>
               ))}
             </div>
+          </Step>
+        )}
+
+        {step === 2 && (
+          <Step title="Is this your first CHI?" hint="We’ll point you to newcomer sessions and meet-ups.">
             <fieldset className="setup-q">
-              <legend>Is this your first CHI?</legend>
+              <legend className="sr-only">Is this your first CHI?</legend>
               <div className="option-list" role="radiogroup">
                 <Option on={firstChi === true} onClick={() => setFirstChi(true)} icon={<Sprout size={18} />}>
                   Yes, it&rsquo;s my first time
@@ -110,7 +115,7 @@ export default function ProfileSetup() {
           </Step>
         )}
 
-        {step === 2 && <WorkStep card={card} setCard={setCard} resume={resume} />}
+        {step === 3 && <WorkStep card={card} setCard={setCard} resume={resume} />}
 
         {error && (
           <p className="warning" role="alert">
