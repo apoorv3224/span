@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
-import { CalendarDays, Check, ChevronLeft, Clock, Mic, Plus, Search, Trash2 } from 'lucide-react'
+import { Mascot } from '../components/Mascot'
+import { CalendarDays, Check, ChevronLeft, Clock, Plus, Search, Trash2 } from 'lucide-react'
 import { dayById } from '../lib/planner'
 import { myTalks, OFFICIAL_PROGRAMME } from '../lib/mine'
 import { go, usePage } from '../lib/router'
@@ -79,9 +80,7 @@ export default function Presentations() {
             </section>
           ) : (
             <div className="card empty">
-              <span className="tile-icon" aria-hidden="true">
-                <Mic size={22} />
-              </span>
+              <Mascot pose={card.name ? 'search' : 'write'} size={124} className="empty-mascot" />
               <p>
                 <strong>{card.name ? 'Nothing found under your name yet' : 'Add your name first'}</strong>
               </p>
@@ -128,9 +127,7 @@ export default function Presentations() {
         <>
           {total === 0 ? (
             <div className="card empty">
-              <span className="tile-icon" aria-hidden="true">
-                <Mic size={22} />
-              </span>
+              <Mascot pose="mic" size={124} className="empty-mascot" />
               <p>
                 <strong>Just attending this year</strong>
               </p>

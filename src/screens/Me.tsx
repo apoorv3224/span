@@ -1,4 +1,5 @@
-import { ExternalLink, FileText, Pencil, ShieldCheck, Sprout, UserRoundPen } from 'lucide-react'
+import { ExternalLink, FileText, Pencil, ShieldCheck, Sprout } from 'lucide-react'
+import { Mascot } from '../components/Mascot'
 import { usePage } from '../lib/router'
 import { myTalks } from '../lib/mine'
 import { dayById } from '../lib/planner'
@@ -24,9 +25,7 @@ export default function Me() {
           <h1 tabIndex={-1}>My profile</h1>
         </div>
         <div className="card empty">
-          <span className="tile-icon" aria-hidden="true">
-            <UserRoundPen size={22} />
-          </span>
+          <Mascot pose="write" size={124} className="empty-mascot" />
           <p>
             <strong>Your profile is empty</strong>
           </p>

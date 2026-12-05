@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react'
+import { Mascot } from '../components/Mascot'
 import { Check, ChevronRight, MapPin, MessageCircle, NotebookPen, ScanLine, Search, Sparkles, Trash2, UserPlus, UsersRound, X } from 'lucide-react'
 import { Sheet } from '../components/Sheet'
 import { go, usePage } from '../lib/router'
@@ -47,9 +48,7 @@ function PeopleView() {
 
       {people.length === 0 ? (
         <div className="card empty">
-          <span className="tile-icon" aria-hidden="true">
-            <UsersRound size={22} />
-          </span>
+          <Mascot pose="wave" size={124} className="empty-mascot" />
           <p>
             <strong>No one saved yet</strong>
           </p>
@@ -260,9 +259,7 @@ function SummariesView() {
   if (!planned)
     return (
       <div className="card empty">
-        <span className="tile-icon" aria-hidden="true">
-          <Sparkles size={22} />
-        </span>
+        <Mascot pose="think" size={124} className="empty-mascot" />
         <p>
           <strong>No summaries yet</strong>
         </p>

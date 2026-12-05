@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { CalendarCheck, CalendarX, ArrowUp, Check, ChevronDown, ChevronRight, Footprints, RotateCcw, Coffee, Compass, Headphones, Lock, MapPin, Moon, Plus, Search, Share2, Sparkles, Sun, Trash2, Trees, Undo2, Utensils } from 'lucide-react'
+import { ArrowUp, Check, ChevronDown, ChevronRight, Footprints, RotateCcw, Coffee, Compass, Headphones, Lock, MapPin, Moon, Plus, Search, Share2, Sparkles, Sun, Trash2, Trees, Undo2, Utensils } from 'lucide-react'
 import { Mascot } from '../components/Mascot'
 import { ShareSheet } from '../components/ShareSheet'
 import { days, durationLabel, lunch, toMin, topicName, type Session } from '../lib/data'
@@ -66,9 +66,7 @@ export default function Agenda({ dayId }: { dayId?: string }) {
           <h1 tabIndex={-1}>My agenda</h1>
         </div>
         <div className="card empty">
-          <span className="tile-icon" aria-hidden="true">
-            <CalendarCheck size={22} />
-          </span>
+          <Mascot pose="talk" size={124} className="empty-mascot" />
           <p>
             <strong>Your agenda is empty</strong>
           </p>
@@ -154,7 +152,7 @@ export default function Agenda({ dayId }: { dayId?: string }) {
         <h2 className="sr-only">{day.label}</h2>
         {!attending ? (
           <div className="card empty">
-            <CalendarX size={26} aria-hidden="true" />
+            <Mascot pose="sleep" size={124} className="empty-mascot" />
             <p>
               <strong>You&rsquo;re not at CHI on {day.label}</strong>
             </p>

@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { Hammer } from 'lucide-react'
+import { Mascot } from './components/Mascot'
 import { Intro, LogoScreen } from './components/Splash'
 import { setState, useStore } from './lib/store'
 import { Nav } from './components/Nav'
@@ -72,7 +72,7 @@ function Soon({ page }: { page: string }) {
     <main id="main" className="page">
       <h1 tabIndex={-1}>{name}</h1>
       <div className="card empty">
-        <Hammer size={28} aria-hidden="true" />
+        <Mascot pose="think" size={124} className="empty-mascot" />
         <p>This screen comes in a later step.</p>
         <a className="btn btn-dark" href="#/">
           Back to Home

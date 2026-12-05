@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Mascot } from '../components/Mascot'
 import { ChevronLeft } from 'lucide-react'
 import { sessions, type Session } from '../lib/data'
 import { dayById } from '../lib/planner'
@@ -65,6 +66,7 @@ export default function Schedule({ dayId }: { dayId?: string }) {
         </p>
         {list.length === 0 ? (
           <div className="card empty">
+            <Mascot pose="search" size={124} className="empty-mascot" />
             <p>Nothing of this type on {day.short}. Try another day or filter.</p>
           </div>
         ) : (

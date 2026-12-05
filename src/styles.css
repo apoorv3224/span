@@ -1478,3 +1478,7 @@ button.pause:hover { background: #f8e6c2; }
 .thank-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .thank-text .meta { font-size: 0.8125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .thank-list .btn { flex: none; min-height: 40px; gap: 4px; }
+
+/* Mascot in empty states: replaces the icon tile, sits on the card like a friendly host. */
+.empty .empty-mascot { margin: calc(var(--s2) * -1) 0 calc(var(--s1) * -1); }
+.empty .empty-mascot.pose-sleep { opacity: .9; }
