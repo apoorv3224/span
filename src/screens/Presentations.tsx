@@ -15,9 +15,9 @@ const KINDS = ['Paper', 'Poster', 'Demo', 'Panel', 'Journal', 'Student research'
 
 const markDone = () => setState((s) => ({ ...s, tasks: s.tasks.includes('talks') ? s.tasks : [...s.tasks, 'talks'] }))
 
-/** My contributions: find what you present in the programme, confirm it, or add it by hand. */
+/** My presentations: find what you present in the programme, confirm it, or add it by hand. */
 export default function Presentations() {
-  usePage('My contributions')
+  usePage('My presentations')
   const card = useStore((s) => s.card)
   const contribs = useStore((s) => s.contribs)
   const done = useStore((s) => s.tasks.includes('talks'))
@@ -42,7 +42,7 @@ export default function Presentations() {
         <a className="back" href="#/">
           <ChevronLeft size={20} aria-hidden="true" /> Home
         </a>
-        <h1 tabIndex={-1}>My contributions</h1>
+        <h1 tabIndex={-1}>My presentations</h1>
         <p className="meta">Papers, posters, demos, panels and anything else you present or host.</p>
       </div>
 
@@ -74,7 +74,7 @@ export default function Presentations() {
                 })}
               </ul>
               <button className="btn btn-dark btn-block" onClick={confirm}>
-                <Check size={18} aria-hidden="true" /> Confirm my contributions
+                <Check size={18} aria-hidden="true" /> Confirm my presentations
               </button>
             </section>
           ) : (
@@ -134,12 +134,12 @@ export default function Presentations() {
               <p>
                 <strong>Just attending this year</strong>
               </p>
-              <p className="meta">Enjoy CHI. If that changes, add a contribution here.</p>
+              <p className="meta">Enjoy CHI. If that changes, add a presentation here.</p>
             </div>
           ) : (
             <>
               <p className="meta">
-                {total} {total === 1 ? 'contribution' : 'contributions'}. They stay locked in your agenda.
+                {total} {total === 1 ? 'presentation' : 'presentations'}. They stay locked in your agenda.
               </p>
               {confirmed.map(({ session: s, talk }) => {
                 const day = dayById(s.day)
@@ -179,12 +179,12 @@ export default function Presentations() {
 
       {adding && <AddSheet onClose={close} />}
       {success && (
-        <Success title="Contributions saved" body={`That’s ${tasksDone(getState())} of 4 done toward your surprise at CHI.`}>
+        <Success title="Presentations saved" body={`That’s ${tasksDone(getState())} of 4 done toward your surprise at CHI.`}>
           <button className="btn btn-dark btn-block" onClick={() => go('/')}>
             Back to Home
           </button>
           <button className="btn btn-soft btn-block" onClick={() => setSuccess(false)}>
-            See my contributions
+            See my presentations
           </button>
         </Success>
       )}
@@ -269,7 +269,7 @@ function AddSheet({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <Sheet title="Add a contribution" onClose={onClose}>
+    <Sheet title="Add a presentation" onClose={onClose}>
       <div className="add-form">
         <div className="setup-q" role="group" aria-labelledby="kind-q">
           <p className="setup-label" id="kind-q">

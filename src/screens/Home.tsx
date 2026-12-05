@@ -369,7 +369,7 @@ function ResetDemo() {
       </button>
       {open && (
         <Sheet title="Start over?" onClose={close}>
-          <p className="meta">This clears your profile, photo, plan, contributions, checklist and saved people on this phone, and takes you back to Day 0.</p>
+          <p className="meta">This clears your profile, photo, plan, presentations, checklist and saved people on this phone, and takes you back to Day 0.</p>
           <div className="sheet-actions">
             <button className="btn btn-soft" onClick={close}>
               Cancel

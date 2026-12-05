@@ -117,7 +117,7 @@ export default function Me() {
 
       <section className="card" aria-labelledby="contrib-h">
         <div className="section-head">
-          <h2 id="contrib-h">My contributions</h2>
+          <h2 id="contrib-h">My presentations</h2>
           <a className="link-btn" href="#/presentations">
             {contribCount ? 'Manage' : 'Add'}
           </a>

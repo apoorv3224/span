@@ -158,7 +158,7 @@ export function useRewardTasks() {
   const items = [
     { id: 'profile', href: '#/setup', icon: <UserRoundPen size={20} />, title: 'Fill your profile', done: tasks.includes('profile') },
     { id: 'plan', href: tasks.includes('plan') ? '#/agenda/mon' : '#/plan', icon: <CalendarCheck size={20} />, title: 'Plan your agenda', done: tasks.includes('plan') },
-    { id: 'talks', href: '#/presentations', icon: <Mic size={20} />, title: 'Add your contributions', done: tasks.includes('talks') },
+    { id: 'talks', href: '#/presentations', icon: <Mic size={20} />, title: 'Add your presentations', done: tasks.includes('talks') },
     { id: 'check', href: '#/checklist', icon: <ListChecks size={20} />, title: 'Checklist for Day 1', done: ready || CHECKLIST.every((c) => checklist.includes(c.id)) },
   ]
   const count = items.filter((i) => i.done).length

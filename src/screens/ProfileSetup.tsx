@@ -176,11 +176,11 @@ function WorkStep({ card, setCard, resume }: { card: Card; setCard: (c: Card) =>
   return (
     <Step title="Are you open to work?" hint="Recruiters at CHI see a badge on your card.">
       <div className="option-list" role="radiogroup" aria-label="Open to work">
-        <Option on={card.openToWork === true} onClick={() => setCard({ ...card, openToWork: true })} icon={<Briefcase size={18} />}>
-          Yes, I&rsquo;m open to work
-        </Option>
         <Option on={card.openToWork === false} onClick={() => setCard({ ...card, openToWork: false })} icon={<UserRound size={18} />}>
           Not right now
+        </Option>
+        <Option on={card.openToWork === true} onClick={() => setCard({ ...card, openToWork: true })} icon={<Briefcase size={18} />}>
+          Yes, I&rsquo;m open to work
         </Option>
       </div>
       {card.openToWork && (
