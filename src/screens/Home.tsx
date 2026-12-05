@@ -1,4 +1,4 @@
-import { Compass, Sprout, Star, X, Award, CalendarRange, Map, MessagesSquare, RotateCcw, UserRound, UsersRound, ScanLine, QrCode, ArrowRight, Coffee, Sparkles, ChevronRight } from 'lucide-react'
+import { MapPin, Compass, Sprout, Star, X, Award, CalendarRange, Map, MessagesSquare, RotateCcw, UserRound, UsersRound, ScanLine, QrCode, ArrowRight, Coffee, Sparkles, ChevronRight } from 'lucide-react'
 import { days, isSmall, sessions, type Highlight, type Session } from '../lib/data'
 import { dayById, firstChoice, planDay } from '../lib/planner'
 import { usePage } from '../lib/router'
@@ -10,7 +10,7 @@ import { inLabel, prettyDate, resolveNow, type Now } from '../lib/time'
 import { DemoClock } from '../components/DemoClock'
 import { BeforeYouGo, LastDayHello } from '../components/LastDay'
 import { AfterTips, BridgeTo2028, SeeYou2028, ThanksRecap, WhatsNext } from '../components/AfterChi'
-import BeforeChi, { DiscordSheet, SurpriseUnlocked, useRewardTasks } from './HomeBefore'
+import BeforeChi, { VenueSheet, DiscordSheet, SurpriseUnlocked, useRewardTasks } from './HomeBefore'
 import { Stories } from '../components/Stories'
 import { usePendingScans } from './Saved'
 import { directoryCounts } from './Attendees'
@@ -138,7 +138,7 @@ function DayTitle({ now }: { now: Now }) {
   )
 }
 
-type Mini = 'awards' | 'discord' | null
+type Mini = 'awards' | 'discord' | 'venue' | null
 
 /** Small shortcut cards: site map, awards, full agenda, Discord. */
 function MiniCards({ after = false }: { after?: boolean }) {
@@ -156,21 +156,18 @@ function MiniCards({ after = false }: { after?: boolean }) {
         {after ? 'Keep exploring' : 'Around CHI'}
       </h2>
       <ul className="grid-2 mini-grid">
-        <li className="mini-wide">
-          <a className="tile tile-sm tile-row" href="#/attendees">
+        <li>
+          <a className="tile tile-sm" href="#/attendees">
             <span className="tile-icon" aria-hidden="true">
               <UsersRound size={20} />
             </span>
-            <span className="info-text">
-              <strong>Attendees</strong>
-              <span className="meta">
-                {counts.people} people from {counts.orgs} organisations
-              </span>
-            </span>
-            <ChevronRight size={20} aria-hidden="true" />
+            <strong>Attendees</strong>
+            <span className="meta">{counts.people} people</span>
           </a>
         </li>
-        {!after && <li>
+        {!after && (
+          <>
+        <li>
           <a className="tile tile-sm" href="#/map">
             <span className="tile-icon" aria-hidden="true">
               <Map size={20} />
@@ -178,7 +175,18 @@ function MiniCards({ after = false }: { after?: boolean }) {
             <strong>Site map</strong>
             <span className="meta">Rooms and floors</span>
           </a>
-        </li>}
+        </li>
+        <li>
+          <button className="tile tile-sm" onClick={() => setOpen('venue')} aria-haspopup="dialog">
+            <span className="tile-icon" aria-hidden="true">
+              <MapPin size={20} />
+            </span>
+            <strong>Venue</strong>
+            <span className="meta">Address and travel</span>
+          </button>
+        </li>
+          </>
+        )}
         <li>
           <button className="tile tile-sm" onClick={() => setOpen('awards')} aria-haspopup="dialog">
             <span className="tile-icon" aria-hidden="true">
@@ -194,35 +202,21 @@ function MiniCards({ after = false }: { after?: boolean }) {
               <CalendarRange size={20} />
             </span>
             <strong>Full agenda</strong>
-            <span className="meta">{after ? 'Look back at every session' : 'Every session'}</span>
+            <span className="meta">{after ? 'Look back' : 'Every session'}</span>
           </a>
         </li>
-        {after ? (
-          <li className="mini-wide">
-            <button className="tile tile-sm tile-row" onClick={() => setOpen('discord')} aria-haspopup="dialog">
-              <span className="tile-icon" aria-hidden="true">
-                <MessagesSquare size={20} />
-              </span>
-              <span className="info-text">
-                <strong>Your communities carry on</strong>
-                <span className="meta">Keep chatting with people on Discord</span>
-              </span>
-              <ChevronRight size={20} aria-hidden="true" />
-            </button>
-          </li>
-        ) : (
-          <li>
-            <button className="tile tile-sm" onClick={() => setOpen('discord')} aria-haspopup="dialog">
-              <span className="tile-icon" aria-hidden="true">
-                <MessagesSquare size={20} />
-              </span>
-              <strong>Discord community</strong>
-              <span className="meta">Chat with attendees</span>
-            </button>
-          </li>
-        )}
+        <li>
+          <button className="tile tile-sm" onClick={() => setOpen('discord')} aria-haspopup="dialog">
+            <span className="tile-icon" aria-hidden="true">
+              <MessagesSquare size={20} />
+            </span>
+            <strong>{after ? 'Communities' : 'Discord community'}</strong>
+            <span className="meta">{after ? 'They carry on' : 'Chat with attendees'}</span>
+          </button>
+        </li>
       </ul>
       {open === 'awards' && <AwardsSheet onClose={close} />}
+      {open === 'venue' && <VenueSheet onClose={close} />}
       {open === 'discord' && <DiscordSheet onClose={close} after={after} />}
     </section>
   )

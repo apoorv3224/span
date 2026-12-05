@@ -1645,3 +1645,15 @@ button.pause:hover { background: #f8e6c2; }
   .shell:has(.sheet-backdrop) { overflow: hidden; }
 }
 .sheet, .sheet-body, .recap-player { overscroll-behavior: contain; }
+
+.bridge-card { background: linear-gradient(180deg, #fdeaa8 0%, #fff7dc 40%, var(--surface) 80%); }
+.bridge-card .bridge-mascot { align-self: flex-start; }
+.bridge-card h2, .bridge-card p { text-align: left; }
+@media (prefers-reduced-motion: no-preference) {
+  .recap-hero-mascot, .bridge-mascot { animation: m-bob 2.6s ease-in-out infinite; }
+  .recap-hero-mascot .m-arm-r { transform-box: view-box; transform-origin: 95px 58px; animation: m-wave 1.3s ease-in-out infinite; }
+  .bridge-mascot .m-prop, .bridge-mascot .m-arm-r { transform-box: view-box; transform-origin: 95px 58px; animation: m-sway 2.6s ease-in-out infinite; }
+  @keyframes m-bob { 50% { translate: 0 -5px; } }
+  @keyframes m-wave { 50% { transform: rotate(14deg); } }
+  @keyframes m-sway { 50% { transform: rotate(-7deg); } }
+}

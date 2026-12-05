@@ -55,7 +55,6 @@ function useWeek() {
 
 /** Thanks for coming: the week in numbers, and a button that plays it as colourful cards. */
 export function ThanksRecap() {
-  const w = useWeek()
   const [open, setOpen] = useState(false)
   const close = useCallback(() => setOpen(false), [])
   return (
@@ -67,22 +66,6 @@ export function ThanksRecap() {
         </div>
         <Mascot pose="wave" size={92} halo className="recap-hero-mascot" />
       </div>
-      <ul className="recap-stats">
-        <li>
-          <strong>{w.daysThere}</strong> {w.daysThere === 1 ? 'day' : 'days'}
-        </li>
-        <li>
-          <strong>{w.sessions}</strong> sessions
-        </li>
-        <li>
-          <strong>{w.people.length}</strong> {w.people.length === 1 ? 'person' : 'people'}
-        </li>
-        {w.talks.length > 0 && (
-          <li>
-            <strong>{w.talks.length}</strong> {w.talks.length === 1 ? 'talk given' : 'talks given'}
-          </li>
-        )}
-      </ul>
       <button className="btn btn-light btn-block" onClick={() => setOpen(true)} aria-haspopup="dialog">
         <Play size={18} aria-hidden="true" /> Play my recap
       </button>
