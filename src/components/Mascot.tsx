@@ -1,36 +1,71 @@
-/** Span's mascot: a little bridge with a face. Drawn in SVG so it stays crisp and can move. */
-export function Mascot({ pose = 'wave', size = 120, className = '' }: { pose?: 'wave' | 'sleep' | 'cheer'; size?: number; className?: string }) {
-  if (pose === 'sleep')
-    return (
-      <svg className={`mascot ${className}`} width={size} height={size * 0.75} viewBox="-4 0 128 96" aria-hidden="true" focusable="false">
-        <line x1="10" y1="34" x2="10" y2="88" stroke="#10173a" strokeWidth="5" strokeLinecap="round" />
-        <line x1="110" y1="34" x2="110" y2="88" stroke="#10173a" strokeWidth="5" strokeLinecap="round" />
-        {/* Navy outline under the yellow keeps the shape at 15:1 contrast on light backgrounds. */}
-        <path d="M10 40 Q60 96 110 40" fill="none" stroke="#10173a" strokeWidth="24" strokeLinecap="round" />
-        <path d="M10 40 Q60 96 110 40" fill="none" stroke="#fdc52c" strokeWidth="18" strokeLinecap="round" />
-        <path d="M50 66 q4 3 8 0" stroke="#10173a" strokeWidth="2.8" fill="none" strokeLinecap="round" />
-        <path d="M64 66 q4 3 8 0" stroke="#10173a" strokeWidth="2.8" fill="none" strokeLinecap="round" />
-        <circle cx="45" cy="70" r="3" fill="#f28ab8" opacity=".85" />
-        <circle cx="77" cy="70" r="3" fill="#f28ab8" opacity=".85" />
-      </svg>
-    )
+/**
+ * Span's mascot: a little bridge with a face.
+ * One body, always two arms (drawn over the outline so they read as attached) with round hands, always the same face parts. Only the arm angles and the expression change.
+ * Navy outline on the yellow keeps the shape at 15:1 contrast on light backgrounds (yellow alone is 1.4:1).
+ */
+export type Pose = 'idle' | 'wave' | 'cheer' | 'sleep'
+
+const NAVY = '#10173a'
+const YELLOW = '#fdc52c'
+const BLUSH = '#f28ab8'
+
+// Shoulders sit on the outer edge of the arch, where it meets y = 58.
+const ARMS: Record<Pose, { l: string; r: string; lh: [number, number]; rh: [number, number] }> = {
+  idle: { l: 'M25 58 Q14 57 7 64', r: 'M95 58 Q106 57 113 64', lh: [7, 64], rh: [113, 64] },
+  wave: { l: 'M25 58 Q14 57 7 64', r: 'M95 58 Q108 52 110 36', lh: [7, 64], rh: [110, 36] },
+  cheer: { l: 'M25 58 Q12 52 10 36', r: 'M95 58 Q108 52 110 36', lh: [10, 36], rh: [110, 36] },
+  sleep: { l: 'M25 58 Q13 60 9 69', r: 'M95 58 Q107 60 111 69', lh: [9, 69], rh: [111, 69] },
+}
+
+export function Mascot({ pose = 'wave', size = 120, className = '' }: { pose?: Pose; size?: number; className?: string }) {
+  const a = ARMS[pose]
+  const asleep = pose === 'sleep'
   return (
-    <svg className={`mascot ${className}`} width={size} height={size * 0.75} viewBox="-4 0 128 96" aria-hidden="true" focusable="false">
-      {pose === 'cheer' && <path className="m-arm m-arm-l" d="M18 62 q-12 -8 -10 -24" stroke="#10173a" strokeWidth="4" fill="none" strokeLinecap="round" />}
-      <path className="m-arm m-arm-r" d="M102 62 q12 -8 10 -24" stroke="#10173a" strokeWidth="4" fill="none" strokeLinecap="round" />
+    <svg className={`mascot pose-${pose} ${className}`} width={size} height={size * 0.75} viewBox="-4 0 128 96" aria-hidden="true" focusable="false">
       <g className="m-body">
-        {/* Navy outline: yellow alone is 1.4:1 on the page, the outline is 15:1. */}
-        <path d="M12 78 Q60 -6 108 78 L88 78 Q60 34 32 78 Z" fill="#fdc52c" stroke="#10173a" strokeWidth="3" strokeLinejoin="round" />
-        <path d="M32 78 Q60 34 88 78" fill="none" stroke="#e9a800" strokeWidth="3" opacity=".55" />
+        <path d="M12 78 Q60 -6 108 78 L88 78 Q60 34 32 78 Z" fill={YELLOW} stroke={NAVY} strokeWidth="3" strokeLinejoin="round" />
         <g className="m-face">
-          <path d="M47 40 q4 -5 8 0" stroke="#10173a" strokeWidth="3" fill="none" strokeLinecap="round" />
-          <path d="M65 40 q4 -5 8 0" stroke="#10173a" strokeWidth="3" fill="none" strokeLinecap="round" />
-          <path d="M54 47 q6 5 12 0" stroke="#10173a" strokeWidth="3" fill="none" strokeLinecap="round" />
-          <circle className="m-blush" cx="43" cy="47" r="3.5" fill="#f28ab8" opacity=".85" />
-          <circle className="m-blush" cx="77" cy="47" r="3.5" fill="#f28ab8" opacity=".85" />
+          {asleep ? (
+            <>
+              <path d="M46 44 q4 3 8 0" stroke={NAVY} strokeWidth="2.8" fill="none" strokeLinecap="round" />
+              <path d="M66 44 q4 3 8 0" stroke={NAVY} strokeWidth="2.8" fill="none" strokeLinecap="round" />
+              <path d="M57 51 q3 2 6 0" stroke={NAVY} strokeWidth="2.6" fill="none" strokeLinecap="round" />
+            </>
+          ) : (
+            <>
+              <g className="m-eyes">
+                <ellipse cx="50" cy="42" rx="3.2" ry="4" fill={NAVY} />
+                <ellipse cx="70" cy="42" rx="3.2" ry="4" fill={NAVY} />
+                <circle cx="51.2" cy="40.4" r="1.2" fill="#fff" />
+                <circle cx="71.2" cy="40.4" r="1.2" fill="#fff" />
+              </g>
+              {pose === 'cheer' ? (
+                <path d="M54 49 q6 7 12 0 Z" fill={NAVY} stroke={NAVY} strokeWidth="2" strokeLinejoin="round" />
+              ) : (
+                <path d="M54 49 q6 5 12 0" stroke={NAVY} strokeWidth="3" fill="none" strokeLinecap="round" />
+              )}
+            </>
+          )}
+          <circle className="m-blush" cx="42" cy="49" r="3.5" fill={BLUSH} opacity=".85" />
+          <circle className="m-blush" cx="78" cy="49" r="3.5" fill={BLUSH} opacity=".85" />
         </g>
       </g>
-      <rect className="m-deck" x="4" y="76" width="112" height="9" rx="4.5" fill="#10173a" />
+      <g className="m-arm m-arm-l">
+        <path d={a.l} stroke={NAVY} strokeWidth="4" fill="none" strokeLinecap="round" />
+        <circle cx={a.lh[0]} cy={a.lh[1]} r="4" fill={NAVY} />
+      </g>
+      <g className="m-arm m-arm-r">
+        <path d={a.r} stroke={NAVY} strokeWidth="4" fill="none" strokeLinecap="round" />
+        <circle cx={a.rh[0]} cy={a.rh[1]} r="4" fill={NAVY} />
+      </g>
+      <rect className="m-deck" x="4" y="76" width="112" height="9" rx="4.5" fill={NAVY} />
+      {asleep && (
+        <g fill={NAVY} fontWeight="800" fontFamily="inherit" className="m-z">
+          <text x="84" y="30" fontSize="13">z</text>
+          <text x="95" y="19" fontSize="10">z</text>
+          <text x="103" y="10" fontSize="8">z</text>
+        </g>
+      )}
     </svg>
   )
 }

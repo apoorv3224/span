@@ -70,7 +70,7 @@ export function Intro({ onDone }: { onDone: () => void }) {
     <div className="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <div className="intro-top">
         <span className="intro-brand" aria-hidden="true">
-          <Mascot size={36} /> Span
+          <Mascot pose="idle" size={36} /> Span
         </span>
         <button className="intro-skip" onClick={onDone}>
           Skip

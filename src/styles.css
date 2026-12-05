@@ -1121,7 +1121,7 @@ a.reward-step:hover strong { text-decoration: underline; }
 .logo-tag { margin-top: var(--s2); font-size: 1rem; color: var(--ink-2); }
 .logo-foot { position: absolute; bottom: calc(32px + env(safe-area-inset-bottom)); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
 
-.mascot .m-arm, .mascot .m-body, .mascot .m-blush, .mascot .m-deck { transform-box: fill-box; }
+.mascot .m-arm, .mascot .m-body, .mascot .m-blush, .mascot .m-deck, .mascot .m-eyes { transform-box: fill-box; }
 @media (prefers-reduced-motion: no-preference) {
   .logo-glow { animation: glow-in 1.2s ease-out both; }
   .logo-mascot .m-deck { transform-origin: center; animation: deck-in 0.45s cubic-bezier(.2,.8,.2,1) both; }
@@ -1131,6 +1131,10 @@ a.reward-step:hover strong { text-decoration: underline; }
   .logo-name { animation: rise-in 0.5s 1.05s ease-out both; }
   .logo-tag { animation: rise-in 0.5s 1.4s ease-out both; }
   .logo-foot { animation: fade-in 0.6s 1.8s ease-out both; }
+  .logo-mascot .m-arm-l { transform-origin: 100% 0%; animation: arm-in 0.2s 0.8s ease-out both; }
+  .logo-mascot .m-eyes { transform-origin: center; animation: blink 0.22s 2.2s ease-in-out; }
+  @keyframes blink { 50% { transform: scaleY(0.1); } }
+  @keyframes wave-l { from { transform: rotate(0deg); } to { transform: rotate(28deg); } }
   @keyframes glow-in { from { opacity: 0; scale: 0.6; } }
   @keyframes deck-in { from { transform: scaleX(0); } }
   @keyframes body-rise { from { transform: translateY(40%) scaleY(0.2); opacity: 0; } }
@@ -1185,7 +1189,7 @@ a.reward-step:hover strong { text-decoration: underline; }
   .intro-art .art-card:nth-of-type(3), .intro-art .art-steps li:nth-child(2) { animation-delay: 0.12s; }
   .intro-art .art-steps li:nth-child(3) { animation-delay: 0.24s; }
   .intro-copy { animation: rise-in 0.4s 0.1s ease-out both; }
-  .art-mascot .m-arm { transform-origin: 0% 100%; animation: wave 0.5s 0.4s ease-in-out 4 alternate; }
-  .art-mascot .m-arm-l { transform-origin: 100% 100%; }
+  .art-mascot .m-arm-r { transform-origin: 0% 100%; animation: wave 0.5s 0.4s ease-in-out 4 alternate; }
+  .art-mascot .m-arm-l { transform-origin: 100% 100%; animation: wave-l 0.5s 0.4s ease-in-out 4 alternate; }
   @keyframes art-in { from { opacity: 0; scale: 0.94; } }
 }
