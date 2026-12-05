@@ -1454,3 +1454,27 @@ button.pause:hover { background: #f8e6c2; }
 .gcal-time { flex: none; width: 44px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .gcal-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .gcal a > svg { flex: none; color: var(--accent-ink); }
+
+/* Day 5: mascot goodbye and Before you go */
+.last-day { display: flex; align-items: flex-end; gap: var(--s2); }
+.last-mascot { flex: none; margin-bottom: -4px; }
+.last-bubble { position: relative; flex: 1; min-width: 0; background: var(--big-soft); border: 1px solid #f1dfa3; border-radius: 18px 18px 18px 4px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.last-bubble::before { content: ''; position: absolute; left: -7px; bottom: 10px; width: 12px; height: 12px; background: var(--big-soft); border-left: 1px solid #f1dfa3; border-bottom: 1px solid #f1dfa3; transform: rotate(45deg); }
+.last-bubble h2 { font-size: 1.0625rem; margin: 0; }
+.last-bubble p { margin: 0; font-size: 0.875rem; color: #5a4a2e; line-height: 1.4; }
+.last-stat strong { color: var(--ink); }
+.bye-list { list-style: none; padding: 0 14px; margin: 0; display: block; }
+.bye-list > li + li { border-top: 1px solid var(--line); }
+.bye-row { display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: 64px; padding: 10px 0; border: 0; background: none; text-align: left; font: inherit; color: var(--ink); text-decoration: none; cursor: pointer; }
+.bye-row > svg { flex: none; color: var(--ink-3); }
+.bye-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.bye-text strong { font-size: 0.9375rem; }
+.bye-text .meta { font-size: 0.8125rem; }
+.bye-row .tile-icon.done { background: var(--new-soft); color: var(--new); }
+.reflect-list { display: flex; flex-direction: column; gap: var(--s3); }
+.thank-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.thank-list li { display: flex; align-items: center; gap: var(--s3); padding: 10px 0; border-top: 1px solid var(--line); }
+.thank-list li:first-child { border-top: 0; }
+.thank-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.thank-text .meta { font-size: 0.8125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.thank-list .btn { flex: none; min-height: 40px; gap: 4px; }

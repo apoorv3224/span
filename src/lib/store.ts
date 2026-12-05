@@ -57,6 +57,10 @@ export type State = {
   demoTime: string
   /** The 3 intro screens were seen or skipped. */
   introSeen?: boolean
+  /** Last day: one word or line that stuck, per day id. */
+  words?: Record<string, string>
+  /** Last day: speakers the user marked as thanked. */
+  thanked?: string[]
 }
 
 export const KENJI: Card = {

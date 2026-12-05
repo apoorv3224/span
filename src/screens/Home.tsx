@@ -8,6 +8,7 @@ import { Sheet } from '../components/Sheet'
 import { Mascot } from '../components/Mascot'
 import { inLabel, prettyDate, resolveNow, type Now } from '../lib/time'
 import { DemoClock } from '../components/DemoClock'
+import { BeforeYouGo, LastDayHello } from '../components/LastDay'
 import BeforeChi, { DiscordSheet, SurpriseUnlocked, useRewardTasks } from './HomeBefore'
 import { Stories } from '../components/Stories'
 import { usePendingScans } from './Saved'
@@ -242,6 +243,7 @@ function DuringChi({ now }: { now: Now }) {
   const heroSession = hero && firstChoice(hero)
   const onNow = hero && toMin(hero.block.start) <= now.minutes
   const yesterday = now.dayIndex > 0 ? day : undefined
+  const isLast = now.dayIndex === days.length - 1
   const [hl, setHl] = useState<Highlight | null>(null)
   const closeHl = useCallback(() => setHl(null), [])
 
@@ -301,7 +303,10 @@ function DuringChi({ now }: { now: Now }) {
         </section>
       )}
 
-      {rows.length > 0 && (
+      {isLast && <LastDayHello now={now} />}
+      {isLast && <BeforeYouGo now={now} />}
+
+      {!isLast && rows.length > 0 && (
         <section className="section" aria-labelledby="today-h">
           <h2 id="today-h">Today&rsquo;s highlights</h2>
           <ul className="info-list card">
@@ -325,7 +330,7 @@ function DuringChi({ now }: { now: Now }) {
         </section>
       )}
 
-      {!hero && rows.length === 0 && (
+      {!isLast && !hero && rows.length === 0 && (
         <section className="card">
           <Coffee size={22} aria-hidden="true" />
           <h2>That&rsquo;s it for today</h2>
