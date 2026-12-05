@@ -33,6 +33,8 @@ function PeopleView() {
   const [q, setQ] = useState('')
   const [openId, setOpenId] = useState<string | null>(null)
   const close = useCallback(() => setOpenId(null), [])
+  const [scansOpen, setScansOpen] = useState(false)
+  const closeScans = useCallback(() => setScansOpen(false), [])
   const words = q.trim().toLowerCase()
   const shown = words
     ? people.filter((p) => [p.name, p.role, p.org, p.field, p.from, p.note, p.askMeAbout].filter(Boolean).join(' ').toLowerCase().includes(words))
@@ -41,41 +43,6 @@ function PeopleView() {
 
   return (
     <>
-
-      {pending.length > 0 && (
-        <section className="card scanned-card" aria-labelledby="scanned-h">
-          <div>
-            <h2 id="scanned-h">
-              {pending.length} {pending.length === 1 ? 'person' : 'people'} scanned your badge
-            </h2>
-          </div>
-          <p className="meta">Save the ones you want to remember. They already have your card.</p>
-          <ul className="people-list">
-            {pending.map((c, i) => (
-              <li key={c.name} className="scan-row">
-                <Avatar name={c.name} i={i} />
-                <span className="scan-text">
-                  <strong>{c.name}</strong>
-                  <span className="meta">{[c.role, c.org].filter(Boolean).join(', ')}</span>
-                </span>
-                <span className="scan-actions">
-                  <button className="btn btn-dark btn-sm" onClick={() => save(c)} aria-label={`Save ${c.name}`}>
-                    <UserPlus size={16} aria-hidden="true" /> Save
-                  </button>
-                  <button className="btn btn-soft btn-sm" onClick={() => dismiss(c)} aria-label={`Dismiss ${c.name}`}>
-                    <X size={16} aria-hidden="true" /> Dismiss
-                  </button>
-                </span>
-              </li>
-            ))}
-          </ul>
-          {pending.length > 1 && (
-            <button className="btn btn-soft btn-block" onClick={() => pending.forEach(save)}>
-              <Check size={18} aria-hidden="true" /> Save all {pending.length}
-            </button>
-          )}
-        </section>
-      )}
 
       {people.length === 0 ? (
         <div className="card empty">
@@ -139,9 +106,67 @@ function PeopleView() {
           </ul>
         </section>
       )}
+      {pending.length > 0 && (
+        <button className="card scanned-teaser" onClick={() => setScansOpen(true)} aria-haspopup="dialog">
+          <span className="avatar-stack" aria-hidden="true">
+            {pending.slice(0, 3).map((c) => (
+              <Avatar key={c.name} name={c.name} i={SCANNED_ME.indexOf(c)} />
+            ))}
+          </span>
+          <span className="scanned-teaser-text">
+            <strong>
+              {pending.length} {pending.length === 1 ? 'person' : 'people'} scanned your badge
+            </strong>
+            <span className="meta">Save the ones you want to remember</span>
+          </span>
+          <ChevronRight size={20} aria-hidden="true" />
+        </button>
+      )}
+      {scansOpen && pending.length > 0 && <ScansSheet pending={pending} onSave={save} onDismiss={dismiss} onClose={closeScans} />}
       {open && <PersonSheet p={open} onClose={close} />}
       <p className="footnote">Saved people stay on this phone.</p>
     </>
+  )
+}
+
+/** Everyone who scanned my badge: save or dismiss each, or save them all. */
+function ScansSheet({ pending, onSave, onDismiss, onClose }: { pending: Card[]; onSave: (c: Card) => void; onDismiss: (c: Card) => void; onClose: () => void }) {
+  return (
+    <Sheet title="Scanned your badge" onClose={onClose}>
+      <p className="meta">They already have your card. Save the ones you want to remember.</p>
+      {pending.length > 1 && (
+        <button className="btn btn-dark btn-block scans-all" onClick={() => pending.forEach(onSave)}>
+          <Check size={18} aria-hidden="true" /> Save all {pending.length}
+        </button>
+      )}
+      <ul className="scan-list">
+        {pending.map((c) => (
+          <li key={c.name} className="scan-card">
+            <div className="scan-who">
+              <Avatar name={c.name} i={SCANNED_ME.indexOf(c)} />
+              <span className="scan-text">
+                <strong>{c.name}</strong>
+                <span>{[c.role, c.org].filter(Boolean).join(' at ')}</span>
+                {c.openToWork && <OpenToWork />}
+              </span>
+            </div>
+            {c.askMeAbout && (
+              <p className="scan-ask">
+                <MessageCircle size={14} aria-hidden="true" /> Ask about {c.askMeAbout.charAt(0).toLowerCase() + c.askMeAbout.slice(1)}
+              </p>
+            )}
+            <div className="scan-btns">
+              <button className="btn btn-soft" onClick={() => onDismiss(c)} aria-label={`Dismiss ${c.name}`}>
+                <X size={16} aria-hidden="true" /> Dismiss
+              </button>
+              <button className="btn btn-dark" onClick={() => onSave(c)} aria-label={`Save ${c.name}`}>
+                <UserPlus size={16} aria-hidden="true" /> Save
+              </button>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Sheet>
   )
 }
 

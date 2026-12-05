@@ -1341,3 +1341,30 @@ button.pause:hover { background: #f8e6c2; }
 .slot-dot { font-size: 0.6875rem; font-weight: 650; letter-spacing: 0; }
 .btn-redo { padding: 0 12px; font-size: 0.8125rem; }
 .agenda-top h1, .agenda-top .eyebrow { white-space: nowrap; }
+
+/* Saved: people who scanned my badge, as a secondary card that opens a drawer */
+.scanned-teaser { display: flex; align-items: center; gap: var(--s3); width: 100%; margin-top: var(--s4); padding: 12px 14px; text-align: left; font: inherit; color: var(--ink); cursor: pointer; border: 1px solid var(--line); box-shadow: none; }
+.scanned-teaser > svg { flex: none; color: var(--ink-3); }
+.avatar-stack { display: flex; flex: none; }
+.avatar-stack .avatar { width: 36px; height: 36px; font-size: 0.75rem; border: 2px solid var(--surface); }
+.avatar-stack .avatar + .avatar { margin-left: -12px; }
+.scanned-teaser-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.scanned-teaser-text strong { font-size: 0.9375rem; }
+.scanned-teaser-text .meta { font-size: 0.8125rem; }
+
+.scans-all { margin: var(--s3) 0; }
+.scan-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s2); }
+.scan-card { display: flex; flex-direction: column; gap: var(--s3); padding: 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.scan-who { display: flex; align-items: center; gap: var(--s3); }
+.scan-who .avatar { flex: none; }
+.scan-who .scan-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.scan-who .scan-text strong { font-size: 1rem; line-height: 1.25; }
+.scan-who .scan-text span { font-size: 0.875rem; color: var(--ink-2); }
+.scan-ask { display: flex; gap: 6px; align-items: flex-start; margin: 0; font-size: 0.875rem; color: var(--ink-2); }
+.scan-ask svg { flex: none; margin-top: 3px; color: var(--accent); }
+.scan-btns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+.scan-btns .btn { min-height: 44px; gap: 6px; }
+.scan-who .avatar { width: 44px; height: 44px; font-size: 0.875rem; border: 0; }
+.scanned-teaser { flex-direction: row; align-items: center; justify-content: flex-start; }
+.scan-who .scan-text .chip { align-self: flex-start; margin-top: 4px; }
+.scan-who .scan-text .tag-work { align-self: flex-start; width: auto; margin-top: 4px; color: var(--new); font-size: 0.75rem; }
