@@ -55,6 +55,8 @@ export type State = {
   /** Before-CHI tasks the user has finished: profile, talks. */
   tasks: string[]
   demoTime: string
+  /** The 3 intro screens were seen or skipped. */
+  introSeen?: boolean
 }
 
 export const KENJI: Card = {

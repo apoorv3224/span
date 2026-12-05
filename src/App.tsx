@@ -1,4 +1,7 @@
+import { useCallback, useState } from 'react'
 import { Hammer } from 'lucide-react'
+import { Intro, LogoScreen } from './components/Splash'
+import { setState, useStore } from './lib/store'
 import { Nav } from './components/Nav'
 import { useRoute, usePage } from './lib/router'
 import Home from './screens/Home'
@@ -18,6 +21,12 @@ import Attendees from './screens/Attendees'
 
 export default function App() {
   const [page = '', arg, arg2] = useRoute()
+  // The logo screen plays each time the app opens. The intro shows once, until Reset.
+  const [logo, setLogo] = useState(true)
+  const endLogo = useCallback(() => setLogo(false), [])
+  const introSeen = useStore((s) => !!s.introSeen)
+  if (logo) return <LogoScreen onDone={endLogo} />
+  if (!introSeen) return <Intro onDone={() => setState((s) => ({ ...s, introSeen: true }))} />
   const tab = ['agenda', 'plan', 'share', 'session'].includes(page) ? 'agenda' : ['saved'].includes(page) ? 'saved' : page === 'me' ? 'me' : ''
 
   let screen
