@@ -18,6 +18,7 @@ export function usePage(title: string) {
   useEffect(() => {
     document.title = `${title} · Span`
     window.scrollTo(0, 0)
+    document.querySelector('.shell')?.scrollTo(0, 0)
     const h = document.querySelector<HTMLElement>('main h1')
     h?.focus({ preventScroll: true })
   }, [title])

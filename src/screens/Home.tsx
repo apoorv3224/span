@@ -423,6 +423,7 @@ function ResetDemo() {
                 setState((s) => ({ ...s, demoTime: 'before' }))
                 close()
                 window.scrollTo(0, 0)
+                document.querySelector('.shell')?.scrollTo(0, 0)
                 document.querySelector<HTMLElement>('main h1')?.focus()
               }}
             >

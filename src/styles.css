@@ -1636,3 +1636,12 @@ button.pause:hover { background: #f8e6c2; }
 
 .reward-mascot, .unlocked-mascot { flex: none; margin-left: -6px; }
 .reward-top { gap: var(--s2); }
+
+/* Phones: the page itself never scrolls; only the app column does. This stops iPhone browsers
+   dragging the whole page past its ends and showing a grey slab under the nav. */
+@media (max-width: 519px) {
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  .shell { position: fixed; inset: 0; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: none; -webkit-overflow-scrolling: touch; }
+  .shell:has(.sheet-backdrop) { overflow: hidden; }
+}
+.sheet, .sheet-body, .recap-player { overscroll-behavior: contain; }
