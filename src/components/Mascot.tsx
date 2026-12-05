@@ -1,13 +1,14 @@
 /**
  * Span's mascot: a little bridge with a face.
- * One body, always two arms (drawn over the outline so they read as attached) with round hands, always the same face parts. Only the arm angles and the expression change.
- * Navy outline on the yellow keeps the shape at 15:1 contrast on light backgrounds (yellow alone is 1.4:1).
+ * One body, always two arms (they come out from behind the body) with round hands, always the same face parts. Only the arm angles and the expression change.
+ * Navy outline gives 15:1 on light backgrounds (yellow alone is 1.4:1); a white halo outside it does the same on dark ones.
  */
 export type Pose = 'idle' | 'wave' | 'cheer' | 'sleep'
 
 const NAVY = '#10173a'
 const YELLOW = '#fdc52c'
 const BLUSH = '#f28ab8'
+const BODY = 'M12 78 Q60 -6 108 78 L88 78 Q60 34 32 78 Z'
 
 // Shoulders sit on the outer edge of the arch, where it meets y = 58.
 const ARMS: Record<Pose, { l: string; r: string; lh: [number, number]; rh: [number, number] }> = {
@@ -22,8 +23,25 @@ export function Mascot({ pose = 'wave', size = 120, className = '' }: { pose?: P
   const asleep = pose === 'sleep'
   return (
     <svg className={`mascot pose-${pose} ${className}`} width={size} height={size * 0.75} viewBox="-4 0 128 96" aria-hidden="true" focusable="false">
+      {/* White halo under everything: keeps the mascot visible on dark backgrounds too. */}
+      <g className="m-halo" fill="#fff" stroke="#fff" strokeLinejoin="round">
+        <path d={BODY} strokeWidth="9" />
+        <rect x="4" y="76" width="112" height="9" rx="4.5" strokeWidth="6" />
+      </g>
+      <g className="m-arm m-arm-l">
+        <path d={a.l} stroke="#fff" strokeWidth="10" fill="none" strokeLinecap="round" />
+        <circle cx={a.lh[0]} cy={a.lh[1]} r="7" fill="#fff" />
+        <path d={a.l} stroke={NAVY} strokeWidth="4" fill="none" strokeLinecap="round" />
+        <circle cx={a.lh[0]} cy={a.lh[1]} r="4" fill={NAVY} />
+      </g>
+      <g className="m-arm m-arm-r">
+        <path d={a.r} stroke="#fff" strokeWidth="10" fill="none" strokeLinecap="round" />
+        <circle cx={a.rh[0]} cy={a.rh[1]} r="7" fill="#fff" />
+        <path d={a.r} stroke={NAVY} strokeWidth="4" fill="none" strokeLinecap="round" />
+        <circle cx={a.rh[0]} cy={a.rh[1]} r="4" fill={NAVY} />
+      </g>
       <g className="m-body">
-        <path d="M12 78 Q60 -6 108 78 L88 78 Q60 34 32 78 Z" fill={YELLOW} stroke={NAVY} strokeWidth="3" strokeLinejoin="round" />
+        <path d={BODY} fill={YELLOW} stroke={NAVY} strokeWidth="3" strokeLinejoin="round" />
         <g className="m-face">
           {asleep ? (
             <>
@@ -50,17 +68,9 @@ export function Mascot({ pose = 'wave', size = 120, className = '' }: { pose?: P
           <circle className="m-blush" cx="78" cy="49" r="3.5" fill={BLUSH} opacity=".85" />
         </g>
       </g>
-      <g className="m-arm m-arm-l">
-        <path d={a.l} stroke={NAVY} strokeWidth="4" fill="none" strokeLinecap="round" />
-        <circle cx={a.lh[0]} cy={a.lh[1]} r="4" fill={NAVY} />
-      </g>
-      <g className="m-arm m-arm-r">
-        <path d={a.r} stroke={NAVY} strokeWidth="4" fill="none" strokeLinecap="round" />
-        <circle cx={a.rh[0]} cy={a.rh[1]} r="4" fill={NAVY} />
-      </g>
       <rect className="m-deck" x="4" y="76" width="112" height="9" rx="4.5" fill={NAVY} />
       {asleep && (
-        <g fill={NAVY} fontWeight="800" fontFamily="inherit" className="m-z">
+        <g fill={NAVY} stroke="#fff" strokeWidth="3" paintOrder="stroke" strokeLinejoin="round" fontWeight="800" fontFamily="inherit" className="m-z">
           <text x="84" y="30" fontSize="13">z</text>
           <text x="95" y="19" fontSize="10">z</text>
           <text x="103" y="10" fontSize="8">z</text>

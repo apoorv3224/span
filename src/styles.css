@@ -1121,11 +1121,12 @@ a.reward-step:hover strong { text-decoration: underline; }
 .logo-tag { margin-top: var(--s2); font-size: 1rem; color: var(--ink-2); }
 .logo-foot { position: absolute; bottom: calc(32px + env(safe-area-inset-bottom)); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
 
-.mascot .m-arm, .mascot .m-body, .mascot .m-blush, .mascot .m-deck, .mascot .m-eyes { transform-box: fill-box; }
+.mascot .m-halo, .mascot .m-arm, .mascot .m-body, .mascot .m-blush, .mascot .m-deck, .mascot .m-eyes { transform-box: fill-box; }
 @media (prefers-reduced-motion: no-preference) {
   .logo-glow { animation: glow-in 1.2s ease-out both; }
   .logo-mascot .m-deck { transform-origin: center; animation: deck-in 0.45s cubic-bezier(.2,.8,.2,1) both; }
   .logo-mascot .m-body { transform-origin: 50% 100%; animation: body-rise 0.7s 0.2s cubic-bezier(.34,1.56,.64,1) both; }
+  .logo-mascot .m-halo { animation: fade-in 0.3s 0.7s ease-out both; }
   .logo-mascot .m-blush { transform-origin: center; animation: blush 0.3s 0.85s ease-out both; }
   .logo-mascot .m-arm-r { transform-origin: 0% 100%; animation: arm-in 0.2s 0.8s ease-out both, wave 0.5s 1s ease-in-out 3 alternate; }
   .logo-name { animation: rise-in 0.5s 1.05s ease-out both; }
