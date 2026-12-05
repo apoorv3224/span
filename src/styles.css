@@ -1193,3 +1193,30 @@ a.reward-step:hover strong { text-decoration: underline; }
   @keyframes art-in { from { opacity: 0; scale: 0.94; } }
 }
 .venue-sitemap { width: 100%; }
+
+/* ---------- Agenda: backups as name rows, breather card ---------- */
+.plan-card .backups { list-style: none; margin: 0 calc(-1 * var(--pad)); padding: 0; background: var(--surface-2); display: block; }
+.backup { border-top: 1px solid var(--line); }
+.backup-row { display: flex; align-items: center; gap: var(--s2); width: 100%; min-height: 52px; padding: var(--s2) var(--pad); border: 0; background: transparent; text-align: left; color: var(--ink); }
+.backup-row .rank { flex: none; background: var(--line); color: var(--ink-2); border-color: var(--line); padding: 3px 8px; font-size: 0.75rem; font-weight: 600; }
+.backup-title { flex: 1; min-width: 0; font-weight: 600; font-size: 0.9375rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.backup.open .backup-title { white-space: normal; }
+.backup-row .chev { flex: none; color: var(--accent-ink); transition: transform 0.15s; }
+.backup-row[aria-expanded='true'] .chev { transform: rotate(180deg); }
+.backup-body { display: flex; flex-direction: column; gap: 6px; padding: 0 var(--pad) var(--s3); }
+.backup-body .menu { align-items: center; padding-top: 4px; }
+.backup-body .btn-soft { background: var(--accent-soft); color: var(--accent-ink); border-radius: var(--pill); }
+.plan-card .backups + .block-foot { margin: 0 calc(-1 * var(--pad)); padding-left: var(--pad); padding-right: var(--pad); }
+
+.rest-card { align-items: flex-start; }
+.rest-mascot { display: block; margin-bottom: 2px; }
+.explore { width: 100%; border-top: 1px solid rgba(68,54,201,0.15); }
+.explore summary { list-style: none; display: flex; align-items: center; gap: var(--s2); min-height: 48px; font-weight: 600; font-size: 0.9375rem; color: var(--accent-ink); cursor: pointer; }
+.explore summary::-webkit-details-marker { display: none; }
+.explore summary .chev { margin-left: auto; transition: transform 0.15s; }
+.explore[open] summary .chev { transform: rotate(180deg); }
+.explore ul { list-style: none; margin: 0 0 var(--s2); padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.explore a { display: flex; gap: var(--s3); align-items: flex-start; padding: var(--s3); border-radius: 14px; background: #fff; color: var(--ink); text-decoration: none; font-size: 0.875rem; }
+.explore a > svg { flex: none; margin-top: 2px; color: var(--accent); }
+.explore a > span { display: flex; flex-direction: column; gap: 2px; }
+.explore a > span > span { color: var(--ink-2); }

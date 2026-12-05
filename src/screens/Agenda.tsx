@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { CalendarCheck, CalendarX, ArrowUp, Coffee, Lock, MapPin, Moon, Plus, Search, Share2, Sparkles, Trash2, Undo2, Utensils } from 'lucide-react'
+import { CalendarCheck, CalendarX, ArrowUp, ChevronDown, Coffee, Compass, Headphones, Lock, MapPin, Moon, Plus, Search, Share2, Sparkles, Sun, Trash2, Trees, Undo2, Utensils } from 'lucide-react'
+import { Mascot } from '../components/Mascot'
 import { days, lunch, toMin, topicName, type Session } from '../lib/data'
 import { dayById, ordinal, planDay, reasonFor, type PlannedBlock } from '../lib/planner'
 import { go, usePage } from '../lib/router'
@@ -224,8 +225,8 @@ function PauseBlock({ b, isNow }: { b: PlannedBlock; isNow?: boolean }) {
             <span className="pause-sub">
               {isLunch ? `Lunch boxes at ${lunch.where}, or eat out` : 'Coffee and snacks in every hall'}
             </span>
-            <a className="pause-link" href={isLunch ? '#/map/lunch' : '#/map/coffee'}>
-              <MapPin size={14} aria-hidden="true" /> {isLunch ? 'Find the lunch desk' : 'Find coffee'} on the site map
+            <a className="pause-link" href={isLunch ? '#/map/lunch' : '#/map/coffee'} aria-label={isLunch ? 'Directions to the lunch desk' : 'Directions to coffee'}>
+              <MapPin size={14} aria-hidden="true" /> Directions
             </a>
           </span>
         </div>
@@ -242,9 +243,6 @@ function ExtraCard({ s }: { s: Session }) {
     <div className={`card tap-card ${s.bigMoment ? 'card-big' : 'card-new'}`}>
       <div className="card-head">
         <Tags s={s} />
-        <span className="meta" style={{ display: 'inline-flex', gap: 4, alignItems: 'center', fontSize: '0.8125rem' }}>
-          <Lock size={13} aria-hidden="true" /> Stays in your plan
-        </span>
       </div>
       <a className="opt-title" href={`#/session/${s.id}`}>
         {s.title}
@@ -255,7 +253,7 @@ function ExtraCard({ s }: { s: Session }) {
 }
 
 function SessionBlock({ b, prefs, change }: { b: PlannedBlock; prefs: Prefs; change: Change }) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState<string | null>(null)
   const [picking, setPicking] = useState(false)
 
   if (b.plenary) {
@@ -264,14 +262,10 @@ function SessionBlock({ b, prefs, change }: { b: PlannedBlock; prefs: Prefs; cha
       <div className="card plenary-card tap-card">
         <div className="card-head">
           <BigTag s={s} />
-          <span className="meta" style={{ display: 'inline-flex', gap: 4, alignItems: 'center', fontSize: '0.8125rem' }}>
-            <Lock size={13} aria-hidden="true" /> Stays in your plan
-          </span>
         </div>
         <a className="opt-title plenary-title" href={`#/session/${s.id}`}>
           {s.title}
         </a>
-        <p className="meta">{s.type} · everyone together</p>
         <VenueLine s={s} />
       </div>
     )
@@ -280,13 +274,54 @@ function SessionBlock({ b, prefs, change }: { b: PlannedBlock; prefs: Prefs; cha
   if (b.rest) {
     return (
       <div className="rest-card">
-        <div className="card-head">
-          <span className="icon-circle" aria-hidden="true">
-            <Moon size={20} />
-          </span>
-        </div>
-        <h3>{b.autoRest ? 'A break, planned for you' : 'Slot off. Enjoy the rest.'}</h3>
-        <p className="meta">Resting is part of CHI. We&rsquo;ll send you a 2-minute summary of what you skip.</p>
+        <Mascot pose="sleep" size={96} className="rest-mascot" />
+        <h3>{b.autoRest ? 'We saved you a breather' : 'Slot off. Enjoy the rest.'}</h3>
+        <p className="meta">The sessions will still be here. We&rsquo;ll send you a 2-minute summary of what you skip.</p>
+        <details className="explore">
+          <summary>
+            <Compass size={16} aria-hidden="true" /> Or explore around CHI
+            <ChevronDown size={18} aria-hidden="true" className="chev" />
+          </summary>
+          <ul>
+            <li>
+              <a href="#/map/coffee">
+                <Coffee size={18} aria-hidden="true" />
+                <span>
+                  <strong>Grab a coffee and sit a while</strong>
+                  <span>Quietest once the sessions have started</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#/map/quiet">
+                <Headphones size={18} aria-hidden="true" />
+                <span>
+                  <strong>Quiet room, Level 3</strong>
+                  <span>Low light, no talking, open all day</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#/map/terrace">
+                <Sun size={18} aria-hidden="true" />
+                <span>
+                  <strong>River terrace, Level 4</strong>
+                  <span>Fresh air and a view of the bridges</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.google.com/maps/search/?api=1&query=Point+State+Park+Pittsburgh" target="_blank" rel="noopener noreferrer">
+                <Trees size={18} aria-hidden="true" />
+                <span>
+                  <strong>Walk to Point State Park</strong>
+                  <span>10 minutes, where the three rivers meet</span>
+                </span>
+                <span className="sr-only">(opens Google Maps in a new tab)</span>
+              </a>
+            </li>
+          </ul>
+        </details>
         <div>
           <button className="btn btn-soft btn-sm" onClick={() => change(b.key, (e) => ({ ...e, rest: false }), `Sessions are back at ${b.block.start}.`)}>
             <Undo2 size={16} aria-hidden="true" /> Show sessions again
@@ -361,28 +396,23 @@ function SessionBlock({ b, prefs, change }: { b: PlannedBlock; prefs: Prefs; cha
       )}
 
       {backups.length > 0 && (
-        <>
-          <button className="backup-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
-            <strong>{backups.length === 1 ? '1 backup' : `${backups.length} backups`}</strong>
-            <span className="backup-names">{backups.map((o) => o.session.title).join(' · ')}</span>
-            <span className="backup-word" aria-hidden="true">
-              {open ? 'Hide' : 'Show'}
-            </span>
-          </button>
-          {open && (
-            <ul className="option-list backups" aria-label={`Backups at ${b.block.start}`}>
-              {backups.map((o, j) => {
-                const i = j + 1
-                const s = o.session
-                return (
-                  <li key={s.id} className="option">
+        <ul className="backups" aria-label={`Backups at ${b.block.start}`}>
+          {backups.map((o, j) => {
+            const i = j + 1
+            const s = o.session
+            const isOpen = open === s.id
+            return (
+              <li key={s.id} className={`backup${isOpen ? ' open' : ''}`}>
+                <button className="backup-row" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : s.id)}>
+                  <span className="rank">{ordinal(i)} choice</span>
+                  <span className="backup-title">{s.title}</span>
+                  <ChevronDown size={18} aria-hidden="true" className="chev" />
+                </button>
+                {isOpen && (
+                  <div className="backup-body">
                     <div className="opt-head">
-                      <span className="rank">{ordinal(i)} choice</span>
                       <Tags s={s} />
                     </div>
-                    <a className="opt-title" href={`#/session/${s.id}`}>
-                      {s.title}
-                    </a>
                     <VenueLine s={s} />
                     <span className="reason">
                       <Sparkles size={14} aria-hidden="true" />
@@ -399,16 +429,19 @@ function SessionBlock({ b, prefs, change }: { b: PlannedBlock; prefs: Prefs; cha
                           <ArrowUp size={18} aria-hidden="true" />
                         </button>
                       )}
+                      <a className="link-btn" href={`#/session/${s.id}`}>
+                        Details
+                      </a>
                       <button className="icon-btn" style={{ marginLeft: 'auto' }} aria-label={`Remove ${s.title}`} onClick={() => remove(s.id, s.title)}>
                         <Trash2 size={18} aria-hidden="true" />
                       </button>
                     </div>
-                  </li>
-                )
-              })}
-            </ul>
-          )}
-        </>
+                  </div>
+                )}
+              </li>
+            )
+          })}
+        </ul>
       )}
 
       <div className="block-foot">
