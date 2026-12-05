@@ -267,6 +267,21 @@ export function ShareSheet({ dayId, onClose }: { dayId: string; onClose: () => v
     }
   }
 
+  // A real file download works on iPhone too: Safari asks to download it, then opening it offers "Add all" in Calendar.
+  // (A data: link does nothing on iPhone, which is why the first version failed there.)
+  const addToCalendar = () => {
+    const blob = new Blob([icsFor(day.date, day.id, rows)], { type: 'text/calendar;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `chi-2027-${day.id}.ics`
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 60000)
+    setMsg(isIOS ? 'Tap Download, then open the file and tap Add all.' : 'Calendar file downloaded. Open it to add the sessions.')
+  }
+
   return (
     <Sheet title="Share your plan" onClose={onClose} className="share-sheet">
       <p className="meta">Pick a day to share as an image or add to your calendar.</p>
@@ -291,18 +306,12 @@ export function ShareSheet({ dayId, onClose }: { dayId: string; onClose: () => v
             <Download size={18} aria-hidden="true" /> Save image
           </a>
         )}
-        <a
-          className="btn btn-soft"
-          href={`data:text/calendar;charset=utf-8,${encodeURIComponent(icsFor(day.date, day.id, rows))}`}
-          // iPhone opens the file straight in Calendar; elsewhere it downloads and opens in the calendar app
-          download={isIOS ? undefined : `chi-2027-${day.id}.ics`}
-          onClick={() => setMsg(`Calendar file for ${day.label} ready. Open it to add the sessions.`)}
-        >
+        <button className="btn btn-soft" onClick={addToCalendar}>
           <CalendarPlus size={18} aria-hidden="true" /> Add to calendar
-        </a>
+        </button>
       </div>
 
-      <p className="sr-only" role="status">
+      <p className={msg ? 'meta share-status' : 'sr-only'} role="status">
         {msg}
       </p>
     </Sheet>

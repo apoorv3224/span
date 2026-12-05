@@ -1418,3 +1418,4 @@ button.pause:hover { background: #f8e6c2; }
 .share-sheet .share-preview { max-height: 56dvh; min-height: 160px; padding: var(--s2); }
 .share-sheet .share-note { margin: 0; }
 .share-sheet .share-actions { margin-top: 0; }
+.share-status { font-size: 0.8125rem; color: var(--new); font-weight: 600; margin: 0; }
