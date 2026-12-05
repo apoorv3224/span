@@ -22,7 +22,7 @@ function rowsFor(blocks: PlannedBlock[]): Row[] {
     }
     if (b.rest) out.push({ time, end, title: 'Slot off, a breather', sub: '', kind: 'rest' })
     else if (b.plenary) out.push({ time, end, title: b.plenary.title, sub: b.plenary.room, kind: 'plenary' })
-    else if (b.options[0]) out.push({ time, end, title: b.options[0].session.title, sub: b.options[0].session.room, alt: b.options.slice(1).map((o) => o.session.title), kind: 'pick' })
+    else if (b.options[0]) out.push({ time, end, title: b.options[0].session.title, sub: b.options[0].session.room, alt: b.options.slice(1).map((o) => `${o.session.title} (${o.session.room})`), kind: 'pick' })
   }
   return out
 }
@@ -268,7 +268,7 @@ export function ShareSheet({ dayId, onClose }: { dayId: string; onClose: () => v
   }
 
   return (
-    <Sheet title="Share your plan" onClose={onClose}>
+    <Sheet title="Share your plan" onClose={onClose} className="share-sheet">
       <p className="meta">Pick a day to share as an image or add to your calendar.</p>
       <div className="share-days" role="group" aria-label="Day to share">
         {list.map((d) => (
@@ -280,6 +280,7 @@ export function ShareSheet({ dayId, onClose }: { dayId: string; onClose: () => v
       <div className="share-preview">
         {img ? <img src={img.url} alt={`Your plan for ${day.label}: ${summary}.`} /> : <p className="meta">Making the image…</p>}
       </div>
+      <p className="meta share-note">Add to calendar puts your 1st choices in your phone&rsquo;s calendar, with backups in the notes.</p>
       <div className="share-actions">
         {canShare ? (
           <button className="btn btn-dark" onClick={share}>
@@ -300,7 +301,7 @@ export function ShareSheet({ dayId, onClose }: { dayId: string; onClose: () => v
           <CalendarPlus size={18} aria-hidden="true" /> Add to calendar
         </a>
       </div>
-      <p className="meta share-note">Add to calendar puts your 1st choices for {day.short} in your phone&rsquo;s calendar, with backups in the notes.</p>
+
       <p className="sr-only" role="status">
         {msg}
       </p>

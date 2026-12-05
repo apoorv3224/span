@@ -1410,3 +1410,11 @@ button.pause:hover { background: #f8e6c2; }
 .person-link { color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; display: inline-block; min-height: 24px; }
 .person-met { display: flex; align-items: center; gap: 6px; font-size: 0.8125rem; margin: var(--s2) 0 var(--s3); }
 .found-profile { max-height: 52vh; overflow: auto; margin: var(--s2) 0 var(--s3); }
+/* Share drawer: taller, tighter */
+.share-sheet { max-height: 94dvh; gap: var(--s2); }
+.share-sheet .sheet-body { gap: var(--s3); }
+.share-sheet .sheet-body > .meta:first-child { margin: 0; }
+.share-sheet .share-days { margin: 0; }
+.share-sheet .share-preview { max-height: 56dvh; min-height: 160px; padding: var(--s2); }
+.share-sheet .share-note { margin: 0; }
+.share-sheet .share-actions { margin-top: 0; }
