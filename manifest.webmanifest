@@ -1,0 +1,11 @@
+{
+  "name": "Span · CHI 2027",
+  "short_name": "Span",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#14213D",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
