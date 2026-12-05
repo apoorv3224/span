@@ -94,6 +94,8 @@ function load(): State {
     if (raw) {
       const parsed = JSON.parse(raw)
       const saved = { ...defaults, ...parsed, prefs: { ...defaults.prefs, ...parsed.prefs } } as State
+      // Day 3 and Day 4 are no longer demo states: open those phones on Day 2.
+      if (saved.demoTime === 'wed' || saved.demoTime === 'thu') saved.demoTime = 'tue'
       return saved
     }
   } catch {

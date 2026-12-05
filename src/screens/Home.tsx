@@ -7,7 +7,7 @@ import { useCallback, useState, type ReactNode } from 'react'
 import { Sheet } from '../components/Sheet'
 import { inLabel, prettyDate, resolveNow, type Now } from '../lib/time'
 import { DemoClock } from '../components/DemoClock'
-import BeforeChi, { DiscordSheet } from './HomeBefore'
+import BeforeChi, { DiscordSheet, SurpriseUnlocked, useRewardTasks } from './HomeBefore'
 import { Stories } from '../components/Stories'
 import { usePendingScans } from './Saved'
 import { directoryCounts } from './Attendees'
@@ -53,6 +53,7 @@ export default function Home() {
       {now.phase === 'during' && <Stories />}
       {now.phase !== 'before' && <ScanHero />}
       {now.phase === 'during' && <BadgeAlert />}
+      {now.phase === 'during' && <UnlockedOnDay />}
 
       {now.phase === 'before' && <BeforeChi />}
       {now.phase === 'during' && <DuringChi now={now} />}
@@ -111,6 +112,12 @@ function BadgeAlert() {
       </button>
     </div>
   )
+}
+
+/** On conference days, remind people who finished all 4 tasks to collect their surprise. */
+function UnlockedOnDay() {
+  const { all } = useRewardTasks()
+  return all ? <SurpriseUnlocked /> : null
 }
 
 /* ---------------- During CHI ---------------- */

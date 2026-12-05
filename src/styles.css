@@ -965,3 +965,36 @@ a.info-row:hover strong { text-decoration: underline; }
 .org-people { list-style: none; margin: 0; padding: 0 var(--s5) var(--s3); }
 .org-people li + li .info-row { border-top: 1px solid var(--line); }
 .org-people .info-row:first-child { border-top: 1px solid var(--line); }
+
+/* ---------- Surprise for finishing the 4 tasks ---------- */
+.reward, .reward-unlocked { background: #fff7dc; border: 1px solid #f1dfa3; border-radius: var(--r-lg); padding: var(--s5); display: flex; flex-direction: column; gap: var(--s4); }
+.reward-top, .reward-unlocked { display: flex; align-items: center; gap: var(--s3); }
+.reward-unlocked { flex-direction: row; align-items: flex-start; }
+.reward-gift { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--chi-yellow); color: var(--ink); }
+.reward-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.reward-text h2 { font-size: 1.125rem; }
+.reward-text .meta { font-size: 0.875rem; color: var(--ink-2); }
+.reward-see { align-self: flex-start; padding: 0; min-height: 44px; }
+.reward-ring { position: relative; flex: none; width: 56px; height: 56px; display: grid; place-items: center; }
+.reward-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.ring-track { fill: none; stroke: rgba(20,22,27,0.1); stroke-width: 6; }
+.ring-fill { fill: none; stroke: var(--new); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 0.4s ease; }
+.ring-text { position: relative; font-weight: 700; font-size: 0.9375rem; }
+.reward-steps { list-style: none; margin: 0; padding: 0; background: #fff; border-radius: var(--r-md); box-shadow: 0 1px 2px rgba(20,22,27,0.06); }
+.reward-steps li + li { border-top: 1px solid #f1e6c4; }
+.reward-step { display: flex; align-items: center; gap: var(--s3); min-height: 64px; padding: var(--s3) var(--s4); color: var(--ink); text-decoration: none; }
+a.reward-step:hover strong { text-decoration: underline; }
+.step-num { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.875rem; background: var(--ink); color: #fff; }
+.reward-step.done .step-num { background: var(--new); }
+.reward-step.locked .step-num { background: var(--line); color: var(--ink-3); }
+.step-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.step-text strong { font-weight: 600; }
+.step-status { font-size: 0.8125rem; color: var(--ink-3); }
+.reward-step.done .step-status { color: var(--new); font-weight: 600; }
+.reward-step.locked strong { color: var(--ink-3); font-weight: 500; }
+.reward-step.next { background: #fffcf1; }
+.reward-steps li:first-child .reward-step { border-radius: var(--r-md) var(--r-md) 0 0; }
+.reward-steps li:last-child .reward-step { border-radius: 0 0 var(--r-md) var(--r-md); }
+.step-start { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--s4); border-radius: var(--pill); background: var(--ink); color: #fff; font-weight: 600; font-size: 0.875rem; }
+.step-chev { flex: none; color: var(--ink-3); }
+@media (prefers-reduced-motion: reduce) { .ring-fill { transition: none; } }

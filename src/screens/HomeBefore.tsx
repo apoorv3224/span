@@ -150,7 +150,8 @@ export function tasksDone(s: State) {
   ].filter(Boolean).length
 }
 
-function RewardTasks() {
+/** The 4 tasks that unlock the surprise, in order. Shared by Day 0 Home and the unlocked card on conference days. */
+export function useRewardTasks() {
   const tasks = useStore((s) => s.tasks)
   const checklist = useStore((s) => s.checklist)
   const ready = useStore((s) => s.ready)
@@ -158,85 +159,115 @@ function RewardTasks() {
     { id: 'profile', href: '#/setup', icon: <UserRoundPen size={20} />, title: 'Fill your profile', done: tasks.includes('profile') },
     { id: 'plan', href: tasks.includes('plan') ? '#/agenda/mon' : '#/plan', icon: <CalendarCheck size={20} />, title: 'Plan your agenda', done: tasks.includes('plan') },
     { id: 'talks', href: '#/presentations', icon: <Mic size={20} />, title: 'Add your contributions', done: tasks.includes('talks') },
-    {
-      id: 'check',
-      href: '#/checklist',
-      icon: <ListChecks size={20} />,
-      title: 'Checklist for Day 1',
-      done: ready || CHECKLIST.every((c) => checklist.includes(c.id)),
-    },
+    { id: 'check', href: '#/checklist', icon: <ListChecks size={20} />, title: 'Checklist for Day 1', done: ready || CHECKLIST.every((c) => checklist.includes(c.id)) },
   ]
   const count = items.filter((i) => i.done).length
-  const all = count === items.length
+  return { items, count, all: count === items.length }
+}
+
+function ProgressRing({ count, total }: { count: number; total: number }) {
+  const r = 24
+  const c = 2 * Math.PI * r
+  return (
+    <span className="reward-ring">
+      <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+        <circle cx="28" cy="28" r={r} className="ring-track" />
+        <circle cx="28" cy="28" r={r} className="ring-fill" strokeDasharray={c} strokeDashoffset={c * (1 - count / total)} />
+      </svg>
+      <span className="ring-text" aria-hidden="true">
+        {count}/{total}
+      </span>
+      <span className="sr-only" aria-live="polite">
+        {count} of {total} done
+      </span>
+    </span>
+  )
+}
+
+/** The collapsed card once all 4 tasks are done. */
+export function SurpriseUnlocked({ onSeeTasks }: { onSeeTasks?: () => void }) {
+  return (
+    <section className="reward-unlocked" aria-labelledby="unlocked-title">
+      <span className="reward-gift" aria-hidden="true">
+        <Gift size={24} />
+      </span>
+      <div className="reward-text">
+        <h2 id="unlocked-title">You&rsquo;ve unlocked a surprise at CHI</h2>
+        <p className="meta">Pick it up at the reception desk.</p>
+        {onSeeTasks && (
+          <button type="button" className="link-btn reward-see" onClick={onSeeTasks}>
+            See tasks
+          </button>
+        )}
+      </div>
+    </section>
+  )
+}
+
+function RewardTasks() {
+  const { items, count, all } = useRewardTasks()
+  const [showTasks, setShowTasks] = useState(false)
+  if (all && !showTasks) return <SurpriseUnlocked onSeeTasks={() => setShowTasks(true)} />
+  const next = items.findIndex((i) => !i.done)
 
   return (
-    <section className="section reward-panel" aria-labelledby="reward-title">
-      <div className="reward-head">
-        <span className="reward-icon" aria-hidden="true">
-          <Gift size={22} />
+    <section className="reward" aria-labelledby="reward-title">
+      <div className="reward-top">
+        <span className="reward-gift" aria-hidden="true">
+          <Gift size={26} />
         </span>
-        <div>
+        <div className="reward-text">
           <h2 id="reward-title">Unlock a surprise at CHI</h2>
-          <p className="meta">Finish these 4 in order before the conference starts.</p>
+          <p className="meta">Finish 4 steps before CHI starts.</p>
         </div>
+        <ProgressRing count={count} total={items.length} />
       </div>
-      <div className="progress" aria-hidden="true">
-        <i style={{ width: `${(count / items.length) * 100}%` }} />
-      </div>
-      <p className="meta reward-count" aria-live="polite">
-        {all ? 'All done. Your surprise is waiting at CHI.' : `${count} of ${items.length} done`}
-      </p>
-      <ol className="grid-2 reward-grid">
+      <ol className="reward-steps">
         {items.map((i, n) => {
-          const locked = !i.done && items.slice(0, n).some((x) => !x.done)
-          const top = (
-            <span className="tile-top">
-              <span className="tile-num" aria-hidden="true">
-                {n + 1}
+          const locked = !i.done && n > next
+          const isNext = n === next
+          const inner = (
+            <>
+              <span className="step-num" aria-hidden="true">
+                {i.done ? <Check size={16} strokeWidth={3} /> : locked ? <Lock size={14} /> : n + 1}
               </span>
-              {i.done ? (
-                <span className="done-badge">
-                  <Check size={14} strokeWidth={3} aria-hidden="true" /> Done
-                </span>
-              ) : locked ? (
-                <span className="lock-badge">
-                  <Lock size={13} aria-hidden="true" /> Locked
+              <span className="step-text">
+                <strong>
+                  <span className="sr-only">Step {n + 1}. </span>
+                  {i.title}
+                </strong>
+                <span className="step-status">{i.done ? 'Done' : locked ? `Locked. Finish step ${n} first` : 'Pending'}</span>
+              </span>
+              {isNext ? (
+                <span className="step-start" aria-hidden="true">
+                  Start
                 </span>
               ) : (
-                <span className="todo-badge">Pending</span>
+                !locked && <ChevronRight size={18} aria-hidden="true" className="step-chev" />
               )}
-            </span>
+            </>
           )
+          const cls = `reward-step${i.done ? ' done' : ''}${locked ? ' locked' : ''}${isNext ? ' next' : ''}`
           return (
             <li key={i.id}>
               {locked ? (
-                <div className="tile tile-locked" aria-disabled="true">
-                  {top}
-                  <span className="tile-icon" aria-hidden="true">
-                    {i.icon}
-                  </span>
-                  <strong>
-                    <span className="sr-only">Step {n + 1}, locked. </span>
-                    {i.title}
-                  </strong>
-                  <span className="tile-hint">Finish step {n} first</span>
+                <div className={cls} aria-disabled="true">
+                  {inner}
                 </div>
               ) : (
-                <a className={`tile${i.done ? ' tile-done' : ''}`} href={i.href}>
-                  {top}
-                  <span className="tile-icon" aria-hidden="true">
-                    {i.icon}
-                  </span>
-                  <strong>
-                    <span className="sr-only">Step {n + 1}{i.done ? ', done' : ', pending'}. </span>
-                    {i.title}
-                  </strong>
+                <a className={cls} href={i.href}>
+                  {inner}
                 </a>
               )}
             </li>
           )
         })}
       </ol>
+      {all && (
+        <button type="button" className="link-btn" onClick={() => setShowTasks(false)}>
+          Hide tasks
+        </button>
+      )}
     </section>
   )
 }
