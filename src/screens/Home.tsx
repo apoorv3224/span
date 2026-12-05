@@ -5,6 +5,7 @@ import { usePage } from '../lib/router'
 import { KENJI, resetAll, setState, useStore } from '../lib/store'
 import { useCallback, useState, type ReactNode } from 'react'
 import { Sheet } from '../components/Sheet'
+import { Mascot } from '../components/Mascot'
 import { inLabel, prettyDate, resolveNow, type Now } from '../lib/time'
 import { DemoClock } from '../components/DemoClock'
 import BeforeChi, { DiscordSheet, SurpriseUnlocked, useRewardTasks } from './HomeBefore'
@@ -28,7 +29,7 @@ export default function Home() {
   return (
     <main id="main" className="page">
       <p className="brand" aria-label="Span">
-        <span className="brand-mark" aria-hidden="true" />
+        <Mascot pose="idle" size={48} className="brand-mascot" />
         Span
       </p>
       <header className="home-head">

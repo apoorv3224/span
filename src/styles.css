@@ -1220,3 +1220,4 @@ a.reward-step:hover strong { text-decoration: underline; }
 .explore a > svg { flex: none; margin-top: 2px; color: var(--accent); }
 .explore a > span { display: flex; flex-direction: column; gap: 2px; }
 .explore a > span > span { color: var(--ink-2); }
+.brand-mascot { display: block; flex: none; margin: -4px 0; }
