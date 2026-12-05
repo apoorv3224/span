@@ -1,11 +1,12 @@
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
-import { RotateCcw, CalendarCheck, CalendarX, X, ArrowDown, ArrowUp, BatteryMedium, Coffee, GripVertical, Lock, MapPin, Moon, ArrowUpDown, Check, Share2, SlidersHorizontal, Sparkles, Trash2, Undo2, Utensils } from 'lucide-react'
-import { days, durationLabel, lunch, toMin, type Session } from '../lib/data'
-import { dayById, ordinal, planDay, type PlannedBlock } from '../lib/planner'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { RotateCcw, CalendarCheck, CalendarX, ArrowUp, BatteryMedium, ChevronDown, Coffee, Lock, MapPin, Moon, Plus, Search, Share2, SlidersHorizontal, Sparkles, Trash2, Undo2, Utensils } from 'lucide-react'
+import { days, durationLabel, lunch, toMin, topicName, type Session } from '../lib/data'
+import { dayById, ordinal, planDay, reasonFor, type PlannedBlock } from '../lib/planner'
 import { go, usePage } from '../lib/router'
-import { editBlock, setState, useStore } from '../lib/store'
+import { editBlock, getState, setState, useStore, type BlockEdit, type Prefs } from '../lib/store'
 import { resolveNow } from '../lib/time'
 import { BigTag, Tags, VenueLine } from '../components/ui'
+import { Sheet } from '../components/Sheet'
 
 export default function Agenda({ dayId }: { dayId?: string }) {
   const demoTime = useStore((s) => s.demoTime)
@@ -18,6 +19,26 @@ export default function Agenda({ dayId }: { dayId?: string }) {
   const plan = useStore((s) => s.plan)
   const blocks = planDay(day, prefs, plan)
   const [announce, setAnnounce] = useState('')
+  // Every change saves at once. The toast offers one step back.
+  const [toast, setToast] = useState<{ msg: string; prev: Record<string, BlockEdit> } | null>(null)
+  useEffect(() => {
+    if (!toast) return
+    const t = setTimeout(() => setToast(null), 7000)
+    return () => clearTimeout(t)
+  }, [toast])
+  const change: Change = (key, fn, msg) => {
+    const prev = getState().plan
+    editBlock(key, fn)
+    setToast({ msg, prev })
+    setAnnounce(msg)
+  }
+  const undo = () => {
+    if (!toast) return
+    const prev = toast.prev
+    setState((s) => ({ ...s, plan: prev }))
+    setToast(null)
+    setAnnounce('Undone.')
+  }
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
 
   const onTabKey = (e: KeyboardEvent, i: number) => {
@@ -122,16 +143,21 @@ export default function Agenda({ dayId }: { dayId?: string }) {
         <div className="fresh-note" role="status">
           <Sparkles size={18} aria-hidden="true" />
           <p>
-            <strong>Here&rsquo;s your tentative plan.</strong> Reorder, swap or remove anything, or redo it from the top.
+            <strong>Your plan is ready.</strong> A 1st choice and 2 backups for each slot. Change anything; it saves as you go.
           </p>
-          <button className="icon-btn" onClick={() => setState((s) => ({ ...s, planFresh: false }))} aria-label="Dismiss">
-            <X size={18} aria-hidden="true" />
+          <button className="btn btn-dark btn-sm" onClick={() => setState((s) => ({ ...s, planFresh: false }))}>
+            Looks good
           </button>
         </div>
       )}
 
       <section id="day-panel" role="tabpanel" aria-labelledby={`tab-${day.id}`}>
         <h2 className="sr-only">{day.label}</h2>
+        {attending && (
+          <p className="day-summary">
+            <strong>{day.label}</strong> · {daySummary(blocks)}
+          </p>
+        )}
         {!attending ? (
           <div className="card empty">
             <CalendarX size={26} aria-hidden="true" />
@@ -145,11 +171,19 @@ export default function Agenda({ dayId }: { dayId?: string }) {
         ) : (
         <ol className="timeline">
           {blocks.map((b) => (
-            <Slot key={b.key} b={b} isNow={day.id === todayId && toMin(b.block.start) <= now.minutes && now.minutes < toMin(b.block.end)} onChange={setAnnounce} />
+            <Slot key={b.key} b={b} isNow={day.id === todayId && toMin(b.block.start) <= now.minutes && now.minutes < toMin(b.block.end)} prefs={prefs} change={change} />
           ))}
         </ol>
         )}
       </section>
+      {toast && (
+        <div className="toast">
+          <p>{toast.msg}</p>
+          <button className="toast-undo" onClick={undo}>
+            <Undo2 size={16} aria-hidden="true" /> Undo
+          </button>
+        </div>
+      )}
       <p className="sr-only" aria-live="polite" role="status">
         {announce}
       </p>
@@ -157,14 +191,27 @@ export default function Agenda({ dayId }: { dayId?: string }) {
   )
 }
 
-function Slot({ b, isNow, onChange }: { b: PlannedBlock; isNow: boolean; onChange: (msg: string) => void }) {
+type Change = (key: string, fn: (e: BlockEdit) => BlockEdit, msg: string) => void
+
+function daySummary(blocks: PlannedBlock[]) {
+  const sessions = blocks.filter((b) => b.block.kind === 'session')
+  const big = sessions.filter((b) => b.plenary).length
+  const off = sessions.filter((b) => !b.plenary && b.rest).length
+  const planned = sessions.filter((b) => !b.plenary && !b.rest && b.options.length).length
+  const parts = [`${planned} ${planned === 1 ? 'slot' : 'slots'} planned`]
+  if (off) parts.push(`${off} off`)
+  if (big) parts.push(`${big} ${big === 1 ? 'plenary' : 'plenaries'}`)
+  return parts.join(' · ')
+}
+
+function Slot({ b, prefs, isNow, change }: { b: PlannedBlock; prefs: Prefs; isNow: boolean; change: Change }) {
   return (
     <li className="slot">
       <p className="slot-time">
         {b.block.start} <span className="to">to {b.block.end}</span>
         {isNow && <span className="now">Now</span>}
       </p>
-      {b.block.kind === 'session' ? <SessionBlock b={b} onChange={onChange} /> : <PauseBlock b={b} />}
+      {b.block.kind === 'session' ? <SessionBlock b={b} prefs={prefs} change={change} /> : <PauseBlock b={b} />}
     </li>
   )
 }
@@ -213,10 +260,9 @@ function ExtraCard({ s }: { s: Session }) {
   )
 }
 
-function SessionBlock({ b, onChange }: { b: PlannedBlock; onChange: (msg: string) => void }) {
-  const [editing, setEditing] = useState(false)
-  const [drag, setDrag] = useState<{ from: number; over: number } | null>(null)
-  const listRef = useRef<HTMLUListElement>(null)
+function SessionBlock({ b, prefs, change }: { b: PlannedBlock; prefs: Prefs; change: Change }) {
+  const [open, setOpen] = useState(false)
+  const [picking, setPicking] = useState(false)
 
   if (b.plenary) {
     const s = b.plenary
@@ -245,16 +291,10 @@ function SessionBlock({ b, onChange }: { b: PlannedBlock; onChange: (msg: string
             <Moon size={20} />
           </span>
         </div>
-        <h3>{b.autoRest ? 'A break, planned for you' : 'Time to rest'}</h3>
+        <h3>{b.autoRest ? 'A break, planned for you' : 'Slot off. Enjoy the rest.'}</h3>
         <p className="meta">Resting is part of CHI. We&rsquo;ll send you a 2-minute summary of what you skip.</p>
         <div>
-          <button
-            className="btn btn-soft btn-sm"
-            onClick={() => {
-              editBlock(b.key, (e) => ({ ...e, rest: false }))
-              onChange(`Sessions are back at ${b.block.start}.`)
-            }}
-          >
+          <button className="btn btn-soft btn-sm" onClick={() => change(b.key, (e) => ({ ...e, rest: false }), `Sessions are back at ${b.block.start}.`)}>
             <Undo2 size={16} aria-hidden="true" /> Show sessions again
           </button>
         </div>
@@ -263,120 +303,182 @@ function SessionBlock({ b, onChange }: { b: PlannedBlock; onChange: (msg: string
   }
 
   const ids = b.options.map((o) => o.session.id)
-  const mustStay = b.options.some((o) => o.locked)
+  const lockedId = b.options.find((o) => o.locked)?.session.id
+  const [first, ...backups] = b.options
 
-  const move = (from: number, to: number) => {
-    if (to < 0 || to >= ids.length || from === to) return
+  const setOrder = (next: string[], msg: string) => change(b.key, (e) => ({ ...e, order: next }), msg)
+  const makeFirst = (id: string, title: string) => setOrder([id, ...ids.filter((x) => x !== id)], `“${title}” is now your 1st choice.`)
+  const moveUp = (i: number) => {
     const next = [...ids]
-    const [x] = next.splice(from, 1)
-    next.splice(to, 0, x)
-    editBlock(b.key, (e) => ({ ...e, order: next }))
-    onChange(`${b.options[from].session.title} is now your ${ordinal(to)} choice.`)
+    const [x] = next.splice(i, 1)
+    next.splice(i - 1, 0, x)
+    setOrder(next, `“${b.options[i].session.title}” is now your ${ordinal(i - 1)} choice.`)
   }
-  const remove = (i: number) => {
-    const s = b.options[i].session
-    editBlock(b.key, (e) => ({ ...e, removed: [...(e.removed ?? []), s.id], order: (e.order ?? ids).filter((x) => x !== s.id) }))
-    onChange(`Removed ${s.title}. The next best option moved up.`)
-  }
+  const remove = (id: string, title: string) =>
+    change(b.key, (e) => ({ ...e, order: ids.filter((x) => x !== id), removed: [...(e.removed ?? []), id] }), `Removed “${title}”.`)
 
-  // Pointer drag on the handle. Buttons in the menu do the same without dragging.
-  const onDown = (e: PointerEvent, i: number) => {
-    ;(e.target as HTMLElement).setPointerCapture(e.pointerId)
-    setDrag({ from: i, over: i })
-  }
-  const onMove = (e: PointerEvent) => {
-    if (!drag || !listRef.current) return
-    const items = [...listRef.current.children] as HTMLElement[]
-    let over = items.length - 1
-    for (let i = 0; i < items.length; i++) {
-      const r = items[i].getBoundingClientRect()
-      if (e.clientY < r.top + r.height / 2) {
-        over = i
-        break
-      }
-    }
-    if (over !== drag.over) setDrag({ ...drag, over })
-  }
-  const onUp = () => {
-    if (drag) move(drag.from, drag.over)
-    setDrag(null)
+  // "Suggest one" fills a gap with the next best session the user has not removed.
+  const removed = getState().plan[b.key]?.removed ?? []
+  const pool = b.ranked.filter((s) => !ids.includes(s.id))
+  const next = pool.find((s) => !removed.includes(s.id)) ?? pool[0]
+  const suggest = () => next && setOrder([...ids, next.id], `Added “${next.title}” as ${ids.length ? 'a backup' : 'your 1st choice'}.`)
+
+  const add = (id: string, title: string) => {
+    // A session the user picks becomes the 1st choice (2nd if a must-stay session holds 1st). Only 3 picks fit.
+    const rest = ids.filter((x) => x !== lockedId)
+    const next = (lockedId ? [lockedId, id, ...rest] : [id, ...rest]).slice(0, 3)
+    const out = ids.find((x) => !next.includes(x))
+    const outTitle = out && b.ranked.find((s) => s.id === out)?.title
+    setPicking(false)
+    change(b.key, (e) => ({ ...e, order: next, rest: false }), `Added “${title}” as your ${lockedId ? '2nd' : '1st'} choice.${outTitle ? ` “${outTitle}” moved out.` : ''}`)
   }
 
   return (
-    <div className="card">
-      <ul className="option-list" ref={listRef} aria-label={`Options at ${b.block.start}`}>
-        {b.options.map((o, i) => {
-          const s = o.session
-          return (
-            <li
-              key={s.id}
-              className={`option tap-card${drag?.from === i ? ' dragging' : ''}${drag && drag.over === i && drag.from !== i ? ' drop-target' : ''}`}
-            >
-              <div className="opt-head">
-                <span className="rank">{ordinal(i)} choice</span>
-                <Tags s={s} />
-                {editing && (
-                  <span className="opt-tools">
-                    <span
-                      className="icon-btn plain handle"
-                      aria-hidden="true"
-                      title="Drag to reorder"
-                      onPointerDown={(e) => onDown(e, i)}
-                      onPointerMove={onMove}
-                      onPointerUp={onUp}
-                      onPointerCancel={() => setDrag(null)}
-                    >
-                      <GripVertical size={20} />
-                    </span>
-                  </span>
-                )}
-              </div>
-              <a className="opt-title" href={`#/session/${s.id}`}>
-                {s.title}
-              </a>
-              <VenueLine s={s} />
-              <span className="reason">
-                {o.locked ? <Lock size={14} aria-hidden="true" /> : <Sparkles size={14} aria-hidden="true" />}
-                {o.reason}
+    <div className="card plan-card">
+      {first ? (
+        <div className="option first-opt">
+          <div className="opt-head">
+            <span className="rank">1st choice</span>
+            <Tags s={first.session} />
+            {!first.locked && (
+              <span className="opt-tools">
+                <button className="icon-btn plain" aria-label={`Remove ${first.session.title}`} onClick={() => remove(first.session.id, first.session.title)}>
+                  <Trash2 size={18} aria-hidden="true" />
+                </button>
               </span>
-              {editing && (
-                <div className="menu" role="group" aria-label={`Change ${s.title}`}>
-                  <button className="btn btn-soft btn-sm" disabled={i === 0} onClick={() => move(i, i - 1)}>
-                    <ArrowUp size={16} aria-hidden="true" /> Up
-                  </button>
-                  <button className="btn btn-soft btn-sm" disabled={i === b.options.length - 1} onClick={() => move(i, i + 1)}>
-                    <ArrowDown size={16} aria-hidden="true" /> Down
-                  </button>
-                  {o.locked ? (
-                    <span className="meta" style={{ fontSize: '0.875rem', alignSelf: 'center' }}>Stays in your plan</span>
-                  ) : (
-                    <button className="btn btn-soft btn-sm" onClick={() => remove(i)}>
-                      <Trash2 size={16} aria-hidden="true" /> Remove
-                    </button>
-                  )}
-                </div>
+            )}
+          </div>
+          <a className="opt-title" href={`#/session/${first.session.id}`}>
+            {first.session.title}
+          </a>
+          <VenueLine s={first.session} />
+          <span className="reason">
+            {first.locked ? <Lock size={14} aria-hidden="true" /> : <Sparkles size={14} aria-hidden="true" />}
+            {first.reason}
+          </span>
+        </div>
+      ) : (
+        <div className="no-picks">
+          <p>
+            <strong>Nothing picked for this slot</strong>
+          </p>
+          <p className="meta">Get a suggestion, pick a session yourself, or take the slot off.</p>
+        </div>
+      )}
+
+      {backups.length > 0 && (
+        <>
+          <button className="backup-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+            <strong>{backups.length === 1 ? '1 backup' : `${backups.length} backups`}</strong>
+            <span className="backup-names">{backups.map((o) => o.session.title).join(' · ')}</span>
+            <ChevronDown size={18} aria-hidden="true" className="chev" />
+            <span className="sr-only">{open ? ', hide' : ', show'}</span>
+          </button>
+          {open && (
+            <ul className="option-list backups" aria-label={`Backups at ${b.block.start}`}>
+              {backups.map((o, j) => {
+                const i = j + 1
+                const s = o.session
+                return (
+                  <li key={s.id} className="option">
+                    <div className="opt-head">
+                      <span className="rank">{ordinal(i)} choice</span>
+                      <Tags s={s} />
+                    </div>
+                    <a className="opt-title" href={`#/session/${s.id}`}>
+                      {s.title}
+                    </a>
+                    <VenueLine s={s} />
+                    <span className="reason">
+                      <Sparkles size={14} aria-hidden="true" />
+                      {o.reason}
+                    </span>
+                    <div className="menu" role="group" aria-label={`Change ${s.title}`}>
+                      {!lockedId && (
+                        <button className="btn btn-soft btn-sm" aria-label={`Make ${s.title} your 1st choice`} onClick={() => makeFirst(s.id, s.title)}>
+                          Make 1st choice
+                        </button>
+                      )}
+                      {i === 2 && !lockedId && (
+                        <button className="icon-btn" aria-label={`Move ${s.title} up to 2nd choice`} onClick={() => moveUp(i)}>
+                          <ArrowUp size={18} aria-hidden="true" />
+                        </button>
+                      )}
+                      <button className="icon-btn" style={{ marginLeft: 'auto' }} aria-label={`Remove ${s.title}`} onClick={() => remove(s.id, s.title)}>
+                        <Trash2 size={18} aria-hidden="true" />
+                      </button>
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+        </>
+      )}
+
+      <div className="block-foot">
+        {ids.length < 3 && next && (
+          <button className="link-btn" onClick={suggest}>
+            <Sparkles size={16} aria-hidden="true" /> Suggest one
+          </button>
+        )}
+        <button className="link-btn" onClick={() => setPicking(true)}>
+          <Plus size={16} aria-hidden="true" /> Pick from this slot
+        </button>
+        {!lockedId && (
+          <button className="link-btn" onClick={() => change(b.key, (e) => ({ ...e, rest: true }), `${b.block.start} slot is off. Resting is part of CHI.`)}>
+            <Moon size={16} aria-hidden="true" /> Take slot off
+          </button>
+        )}
+      </div>
+
+      {picking && <PickSheet b={b} prefs={prefs} ids={ids} onAdd={add} onClose={() => setPicking(false)} />}
+    </div>
+  )
+}
+
+/** Every session running at this time, best fit first, with search. */
+function PickSheet({ b, prefs, ids, onAdd, onClose }: { b: PlannedBlock; prefs: Prefs; ids: string[]; onAdd: (id: string, title: string) => void; onClose: () => void }) {
+  const [q, setQ] = useState('')
+  const needle = q.trim().toLowerCase()
+  const list = b.ranked.filter(
+    (s) => !needle || [s.title, s.type, s.room, ...s.topics.map(topicName)].join(' ').toLowerCase().includes(needle),
+  )
+  return (
+    <Sheet title="Pick a session" onClose={onClose}>
+      <p className="meta">
+        {b.day.label}, {b.block.start} to {b.block.end} · {b.ranked.length} sessions
+      </p>
+      <label className="search-field">
+        <span className="sr-only">Search sessions at this time</span>
+        <Search size={18} aria-hidden="true" />
+        <input className="input" type="search" placeholder="Title, topic or room" value={q} onChange={(e) => setQ(e.target.value)} />
+      </label>
+      <ul className="pick-list">
+        {list.map((s) => {
+          const i = ids.indexOf(s.id)
+          const { reason } = reasonFor(s, prefs)
+          return (
+            <li key={s.id}>
+              <div className="pick-body">
+                <span className="opt-title">{s.title}</span>
+                <span className="meta">
+                  {s.type} · {s.room} · {s.seats.toLocaleString('en-US')} seats
+                </span>
+                {/Matches|new here|presenting|Drop in/.test(reason) && <span className="reason">{reason}</span>}
+              </div>
+              {i >= 0 ? (
+                <span className="rank">{i === 0 ? '1st choice' : 'Backup'}</span>
+              ) : (
+                <button className="btn btn-soft btn-sm" aria-label={`Add ${s.title}`} onClick={() => onAdd(s.id, s.title)}>
+                  Add
+                </button>
               )}
             </li>
           )
         })}
+        {!list.length && <li className="meta">No sessions match. Try another word.</li>}
       </ul>
-      <div className="block-foot">
-        <button className="link-btn" aria-expanded={editing} aria-label={editing ? `Done reordering ${b.block.start}` : `Reorder options at ${b.block.start}`} onClick={() => setEditing(!editing)}>
-          {editing ? <Check size={16} aria-hidden="true" /> : <ArrowUpDown size={16} aria-hidden="true" />}
-          {editing ? 'Done' : 'Reorder'}
-        </button>
-        {!mustStay && !editing && (
-          <button
-            className="link-btn"
-            onClick={() => {
-              editBlock(b.key, (e) => ({ ...e, rest: true }))
-              onChange(`${b.block.start} is now a break. Resting is part of CHI.`)
-            }}
-          >
-            <Moon size={16} aria-hidden="true" /> Make it a break
-          </button>
-        )}
-      </div>
-    </div>
+    </Sheet>
   )
 }
