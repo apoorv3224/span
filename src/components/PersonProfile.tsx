@@ -9,7 +9,7 @@ export function PersonProfile({ c, showName = false }: { c: Card; showName?: boo
   const linkedinLabel = c.linkedin?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
   return (
     <>
-      <section className="id-card dark person-id" aria-label={`${c.name}'s card`}>
+      <section className="id-card person-id" aria-label={`${c.name}'s card`}>
         {c.photo ? <img className="avatar avatar-photo person-photo" src={c.photo} alt={`Photo of ${c.name}`} /> : <span className="person-photo-wrap"><Avatar name={c.name} /></span>}
         <div>
           {showName && <p className="person-name">{c.name}</p>}

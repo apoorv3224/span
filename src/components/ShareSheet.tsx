@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { CalendarPlus, Download, Share2 } from 'lucide-react'
+import { CalendarPlus, ChevronDown, Download, ExternalLink, Share2 } from 'lucide-react'
 import { Sheet } from './Sheet'
 import { days } from '../lib/data'
 import { planDay, type PlannedBlock } from '../lib/planner'
@@ -192,6 +192,7 @@ async function drawDay(dayLabel: string, rows: Row[]): Promise<Blob | null> {
 }
 
 const isIOS = typeof navigator !== 'undefined' && /iP(hone|ad|od)/.test(navigator.userAgent)
+const notSafari = typeof navigator !== 'undefined' && /CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(navigator.userAgent)
 const pad = (n: number) => String(n).padStart(2, '0')
 /** Pittsburgh in May is UTC-4 (EDT). Writes a UTC time for the calendar file. */
 function utc(date: string, hhmm: string) {
@@ -201,6 +202,18 @@ function utc(date: string, hhmm: string) {
   return `${t.getUTCFullYear()}${pad(t.getUTCMonth() + 1)}${pad(t.getUTCDate())}T${pad(t.getUTCHours())}${pad(t.getUTCMinutes())}00Z`
 }
 const esc = (v: string) => v.replace(/\\/g, '\\\\').replace(/[,;]/g, (c) => `\\${c}`).replace(/\n/g, '\\n')
+
+/** A Google Calendar "add event" link for one session. Opens only when the user taps it. */
+function gcalUrl(date: string, r: Row): string {
+  const q = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: r.title,
+    dates: `${utc(date, r.time)}/${utc(date, r.end)}`,
+    location: `${r.sub}, David L. Lawrence Convention Center, Pittsburgh`,
+    details: [r.alt?.length ? `Backups: ${r.alt.join(', ')}` : '', 'Planned with Span'].filter(Boolean).join('\n'),
+  })
+  return `https://calendar.google.com/calendar/render?${q.toString()}`
+}
 
 /** A calendar file (.ics) with one event per planned session. Phones open it in Apple Calendar or Google Calendar. */
 function icsFor(date: string, dayId: string, rows: Row[]): string {
@@ -311,6 +324,28 @@ export function ShareSheet({ dayId, onClose }: { dayId: string; onClose: () => v
         </button>
       </div>
 
+      {/* iPhone Chrome and other non-Safari browsers on iPhone can only save the file to Files, not open it in Calendar. */}
+      {isIOS && notSafari && <p className="meta share-status warn">In Chrome on iPhone the file only saves to Files. Open Span in Safari to add it to Calendar, or use Google Calendar below.</p>}
+      <details className="gcal" open={isIOS && notSafari}>
+        <summary>
+          <CalendarPlus size={16} aria-hidden="true" /> Add to Google Calendar, one by one
+          <ChevronDown size={18} aria-hidden="true" className="chev" />
+        </summary>
+        <ul>
+          {rows
+            .filter((r) => r.kind === 'pick' || r.kind === 'plenary')
+            .map((r) => (
+              <li key={r.time + r.title}>
+                <a href={gcalUrl(day.date, r)} target="_blank" rel="noopener noreferrer">
+                  <span className="gcal-time">{r.time}</span>
+                  <span className="gcal-title">{r.title}</span>
+                  <ExternalLink size={14} aria-hidden="true" />
+                  <span className="sr-only">(opens Google Calendar in a new tab)</span>
+                </a>
+              </li>
+            ))}
+        </ul>
+      </details>
       <p className={msg ? 'meta share-status' : 'sr-only'} role="status">
         {msg}
       </p>

@@ -338,10 +338,10 @@ function DuringChi({ now }: { now: Now }) {
       {yesterday && yesterday.highlights.length > 0 && (
         <section className="section" aria-labelledby="hl-title">
           <h2 id="hl-title">Yesterday&rsquo;s highlights</h2>
-          <ul className="hl-cards">
+          <ul className="card hl-cards">
             {yesterday.highlights.map((h) => (
               <li key={h.title}>
-                <button className="card hl-card" onClick={() => setHl(h)} aria-haspopup="dialog">
+                <button className="hl-card" onClick={() => setHl(h)} aria-haspopup="dialog">
                   <span className="hl-text">
                     <strong>{h.title}</strong>
                     <span className="hl-body">{h.body}</span>

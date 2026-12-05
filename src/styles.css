@@ -1432,3 +1432,25 @@ button.pause:hover { background: #f8e6c2; }
 .sheet > .card-head { flex-wrap: nowrap; align-items: flex-start; gap: var(--s3); }
 .sheet > .card-head h2 { flex: 1; min-width: 0; padding-top: 8px; }
 .sheet > .card-head .icon-btn { flex: none; }
+
+/* Profile cards (mine and saved people): soft lilac instead of near-black */
+.id-card { background: var(--accent-soft); color: var(--ink); border: 1px solid #dcd8fa; }
+.id-card .meta { color: var(--ink-2); }
+.id-card .chip-link { background: #fff; border-color: #d5d1f5; color: var(--accent-ink); }
+.id-card .tag-new, .id-card .tag-work { background: #fff; }
+/* Highlights: one card, rows split by dividers */
+.card.hl-cards { padding: 0 14px; gap: 0; display: block; }
+.hl-cards > li + li { border-top: 1px solid var(--line); }
+.hl-cards .hl-card { border: 0; border-radius: 0; background: transparent; padding: 12px 0; min-height: 56px; }
+.share-status.warn { color: var(--warn); }
+.gcal { border-top: 1px solid var(--line); }
+.gcal summary { list-style: none; display: flex; align-items: center; gap: var(--s2); min-height: 44px; font-size: 0.875rem; font-weight: 600; color: var(--accent-ink); cursor: pointer; }
+.gcal summary::-webkit-details-marker { display: none; }
+.gcal summary .chev { margin-left: auto; transition: transform 0.15s; }
+.gcal[open] summary .chev { transform: rotate(180deg); }
+.gcal ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.gcal li + li { border-top: 1px solid var(--line); }
+.gcal a { display: flex; align-items: center; gap: var(--s2); min-height: 44px; color: var(--ink); text-decoration: none; font-size: 0.875rem; }
+.gcal-time { flex: none; width: 44px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.gcal-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.gcal a > svg { flex: none; color: var(--accent-ink); }

@@ -45,7 +45,7 @@ export default function Me() {
         <span className="eyebrow">Me</span>
         <h1 tabIndex={-1}>My profile</h1>
       </div>
-      <section className="id-card dark" aria-label="My card, shared when people scan my code">
+      <section className="id-card" aria-label="My card, shared when people scan my code">
         <MyAvatar />
         <div>
           <h2 style={{ fontSize: '1.375rem' }}>{card.name || 'No name yet'}</h2>
