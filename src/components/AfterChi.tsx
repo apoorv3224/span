@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronRight, ExternalLink, MessageCircle, NotebookPen, Play, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, CalendarClock, Globe, HeartHandshake, Lightbulb, Check, ChevronRight, ExternalLink, MessageCircle, NotebookPen, Play, X } from 'lucide-react'
 import { Mascot, type Pose } from './Mascot'
 import { days, topics } from '../lib/data'
 import { firstChoice, planDay } from '../lib/planner'
@@ -12,16 +12,13 @@ const SIGCHI_UPCOMING = 'https://sigchi.org/conferences/upcoming'
 
 const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>
 
-/** Top of the post-CHI home: the mascot waves goodbye until next year. */
+/** Page title of the post-CHI home. */
 export function SeeYou2028() {
   return (
-    <section className="last-day see-you" aria-labelledby="see-you-h">
-      <Mascot pose="wave" size={84} className="last-mascot" />
-      <div className="last-bubble">
-        <h2 id="see-you-h">See you at CHI 2028!</h2>
-        <p>Cape Town, South Africa, 8 to 12 May 2028.</p>
-      </div>
-    </section>
+    <div className="see-you">
+      <h2>See you at CHI 2028</h2>
+      <p className="meta">Cape Town, South Africa · 8 to 12 May 2028</p>
+    </div>
   )
 }
 
@@ -63,8 +60,13 @@ export function ThanksRecap() {
   const close = useCallback(() => setOpen(false), [])
   return (
     <section className="recap-hero" aria-labelledby="recap-h">
-      <span className="kicker">Thanks for coming</span>
-      <h2 id="recap-h">Your week, in a minute</h2>
+      <div className="recap-head">
+        <div>
+          <span className="kicker">Thanks for coming</span>
+          <h2 id="recap-h">Your week, in a minute</h2>
+        </div>
+        <Mascot pose="wave" size={92} halo className="recap-hero-mascot" />
+      </div>
       <ul className="recap-stats">
         <li>
           <strong>{w.daysThere}</strong> {w.daysThere === 1 ? 'day' : 'days'}
@@ -97,7 +99,7 @@ const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1
 function RecapPlayer({ onClose }: { onClose: () => void }) {
   const w = useWeek()
   const slides: Slide[] = [
-    { tone: 'yellow', pose: 'cheer', big: String(w.daysThere), line: w.daysThere === 1 ? 'day at CHI 2027' : 'days at CHI 2027', sub: 'Pittsburgh, 10 to 14 May' },
+    { tone: 'berry', pose: 'cheer', big: String(w.daysThere), line: w.daysThere === 1 ? 'day at CHI 2027' : 'days at CHI 2027', sub: 'Pittsburgh, 10 to 14 May' },
     {
       tone: 'lilac',
       pose: 'think',
@@ -177,7 +179,7 @@ function RecapPlayer({ onClose }: { onClose: () => void }) {
       <button className="recap-tap left" onClick={back} tabIndex={-1} aria-hidden="true" />
       <button className="recap-tap right" onClick={next} tabIndex={-1} aria-hidden="true" />
       <div className="recap-slide" key={i} aria-live="polite">
-        <Mascot pose={s.pose} size={150} halo={s.tone === 'navy' || s.tone === 'purple'} className="recap-mascot" />
+        <Mascot pose={s.pose} size={150} halo={['berry', 'navy', 'purple'].includes(s.tone)} className="recap-mascot" />
         <p className={`recap-big${s.long ? ' long' : ''}`}>{s.big}</p>
         <p className="recap-line">{s.line}</p>
         {s.sub && <p className="recap-sub">{s.sub}</p>}
@@ -203,13 +205,12 @@ export function AfterTips() {
   const first = people[0]
   return (
     <section className="section" aria-labelledby="tips-h">
-      <div className="tips-head">
-        <Mascot pose="talk" size={88} className="tips-mascot" />
-        <div className="tips-bubble">
-          <h2 id="tips-h">A few tips for after CHI</h2>
-          <p>Small steps, while the week is still fresh.</p>
-        </div>
-      </div>
+      <h2 id="tips-h" className="h-ico">
+        <span className="h-ico-badge yellow" aria-hidden="true">
+          <Lightbulb size={18} />
+        </span>
+        A few tips for after CHI
+      </h2>
       <ul className="card bye-list">
         <li>
           <a className="bye-row" href="#/saved">
@@ -271,7 +272,12 @@ const MORE = [
 export function WhatsNext() {
   return (
     <section className="section" aria-labelledby="next-h">
-      <h2 id="next-h">What happens next</h2>
+      <h2 id="next-h" className="h-ico">
+        <span className="h-ico-badge violet" aria-hidden="true">
+          <CalendarClock size={18} />
+        </span>
+        What happens next
+      </h2>
       <div className="card road-card">
         <ol className="road">
           {ROAD.map((r) => (
@@ -289,7 +295,12 @@ export function WhatsNext() {
           <NewTab />
         </a>
       </div>
-      <h3 className="more-h">More conferences this year</h3>
+      <h3 className="more-h h-ico">
+        <span className="h-ico-badge pink" aria-hidden="true">
+          <Globe size={18} />
+        </span>
+        More conferences this year
+      </h3>
       <ul className="card bye-list">
         {MORE.map((c) => (
           <li key={c.name}>
@@ -326,9 +337,12 @@ export function BridgeTo2028() {
   const wasNew = useStore((s) => s.prefs.firstChi)
   return (
     <section className="card bridge-card" aria-labelledby="bridge-h">
-      <span className="kicker">Bridge to 2028</span>
-      <h2 id="bridge-h">{wasNew ? 'You were new this year. Next year, be someone’s first friend?' : 'Be a first-timer’s first friend next year?'}</h2>
-      <p className="meta">Before CHI 2028, Span can ask if you’d like to meet one newcomer who likes the same topics as you, for a coffee. Nothing is shared unless you say yes then.</p>
+      <span className="kicker">
+        <HeartHandshake size={16} aria-hidden="true" /> Bridge to 2028
+      </span>
+      <Mascot pose="sign" size={112} className="bridge-mascot" />
+      <h2 id="bridge-h">{wasNew ? 'You were new once. Be someone’s first friend?' : 'Be a first-timer’s first friend?'}</h2>
+      <p className="meta">Next year, Span can ask you to meet one newcomer for coffee. Nothing is shared until you say yes then.</p>
       <button className={`btn btn-block ${on ? 'btn-soft' : 'btn-dark'}`} aria-pressed={on} onClick={() => setState((s) => ({ ...s, bridge: !on }))}>
         {on ? (
           <>

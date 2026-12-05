@@ -4,7 +4,7 @@
  * No outline on the arch, as in the original. On dark backgrounds pass halo for a white edge round the navy parts.
  * The mascot is decorative (aria-hidden); its navy face, arms and deck carry the shape on light backgrounds.
  */
-export type Pose = 'idle' | 'wave' | 'cheer' | 'sleep' | 'write' | 'talk' | 'think' | 'search' | 'mic'
+export type Pose = 'idle' | 'wave' | 'cheer' | 'sleep' | 'write' | 'talk' | 'think' | 'search' | 'mic' | 'sign'
 
 const NAVY = '#10173a'
 const YELLOW = '#fdc52c'
@@ -25,6 +25,8 @@ const ARMS: Record<Pose, { l: string; r: string; lh: [number, number]; rh: [numb
   think: { l: 'M25 58 Q14 57 7 64', r: 'M95 58 Q108 54 100 42', lh: [7, 64], rh: [100, 42] },
   // Looking through a magnifying glass.
   search: { l: 'M25 58 Q14 57 7 64', r: 'M95 58 Q106 58 108 50', lh: [7, 64], rh: [108, 50] },
+  // Cheering with a little signboard.
+  sign: { l: 'M25 58 Q12 52 10 36', r: 'M95 58 Q107 58 108 46', lh: [10, 36], rh: [108, 46] },
   // Holding a microphone up.
   mic: { l: 'M25 58 Q14 57 7 64', r: 'M95 58 Q108 58 109 48', lh: [7, 64], rh: [109, 48] },
 }
@@ -69,7 +71,7 @@ export function Mascot({ pose = 'wave', size = 120, className = '', halo = false
               {/* Closed, happy eyes: the original look. */}
               <path d="M47 40 q4 -5 8 0" stroke={NAVY} strokeWidth="3" fill="none" strokeLinecap="round" />
               <path d="M65 40 q4 -5 8 0" stroke={NAVY} strokeWidth="3" fill="none" strokeLinecap="round" />
-              {pose === 'cheer' ? (
+              {pose === 'cheer' || pose === 'sign' ? (
                 <path d="M54 47 q6 7 12 0 Z" fill={NAVY} stroke={NAVY} strokeWidth="2" strokeLinejoin="round" />
               ) : (
                 <path d="M54 47 q6 5 12 0" stroke={NAVY} strokeWidth="3" fill="none" strokeLinecap="round" />
@@ -111,6 +113,16 @@ export function Mascot({ pose = 'wave', size = 120, className = '', halo = false
           <circle cx="114" cy="33" r="9" fill="#fff" fillOpacity=".7" stroke={NAVY} strokeWidth="3" />
           <path d="M110 30 q2 -3 5 -3" stroke={NAVY} strokeWidth="1.6" fill="none" strokeLinecap="round" opacity=".5" />
           <circle cx="108" cy="50" r="4" fill={NAVY} />
+        </g>
+      )}
+      {pose === 'sign' && (
+        <g className="m-prop">
+          <path d="M108 46 L108 26" stroke={NAVY} strokeWidth="3.5" strokeLinecap="round" />
+          <rect x="88" y="4" width="36" height="22" rx="5" fill="#fff" stroke={NAVY} strokeWidth="2.5" />
+          <text x="106" y="19" textAnchor="middle" fontSize="10" fontWeight="800" fill={NAVY} fontFamily="inherit">
+            2028
+          </text>
+          <circle cx="108" cy="46" r="4" fill={NAVY} />
         </g>
       )}
       {pose === 'mic' && (

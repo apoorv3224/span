@@ -1,4 +1,4 @@
-import { Sprout, Star, X, Award, CalendarRange, Map, MessagesSquare, RotateCcw, UserRound, UsersRound, ScanLine, QrCode, ArrowRight, Coffee, Sparkles, ChevronRight } from 'lucide-react'
+import { Compass, Sprout, Star, X, Award, CalendarRange, Map, MessagesSquare, RotateCcw, UserRound, UsersRound, ScanLine, QrCode, ArrowRight, Coffee, Sparkles, ChevronRight } from 'lucide-react'
 import { days, isSmall, sessions, type Highlight, type Session } from '../lib/data'
 import { dayById, firstChoice, planDay } from '../lib/planner'
 import { usePage } from '../lib/router'
@@ -147,7 +147,14 @@ function MiniCards({ after = false }: { after?: boolean }) {
   const close = useCallback(() => setOpen(null), [])
   return (
     <section className="section" aria-labelledby="mini-h">
-      <h2 id="mini-h">{after ? 'Keep exploring' : 'Around CHI'}</h2>
+      <h2 id="mini-h" className={after ? 'h-ico' : undefined}>
+        {after && (
+          <span className="h-ico-badge green" aria-hidden="true">
+            <Compass size={18} />
+          </span>
+        )}
+        {after ? 'Keep exploring' : 'Around CHI'}
+      </h2>
       <ul className="grid-2 mini-grid">
         <li className="mini-wide">
           <a className="tile tile-sm tile-row" href="#/attendees">

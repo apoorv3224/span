@@ -1522,7 +1522,7 @@ button.pause:hover { background: #f8e6c2; }
 .recap-actions { display: flex; gap: 10px; position: relative; z-index: 2; }
 .recap-actions .btn { flex: 1; }
 .recap-btn { background: var(--rc-ink); color: #14161b; }
-.recap-player:not(.tone-navy):not(.tone-purple) .recap-btn { color: #fff; }
+.recap-player:not(.tone-navy):not(.tone-purple):not(.tone-berry) .recap-btn { color: #fff; }
 .recap-btn-soft { background: var(--rc-soft); color: var(--rc-ink); }
 .recap-btn-soft:disabled { opacity: 0.45; }
 @media (prefers-reduced-motion: no-preference) {
@@ -1611,3 +1611,25 @@ button.pause:hover { background: #f8e6c2; }
 .id-card, .id-card.person-id { padding: 14px; }
 .id-card .chips .tag, .id-card .chips .chip { padding: 4px 9px; }
 .id-card .chips .tag, .id-card .chips .chip { padding: 4px 8px; font-size: 0.78rem; }
+
+/* ---------- After CHI, round 2 ---------- */
+.see-you { display: block; }
+.see-you h2 { margin: 0; font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.02em; }
+.see-you p { margin: 4px 0 0; }
+.recap-hero { background: radial-gradient(90% 75% at 100% 0%, rgba(124, 92, 255, 0.45), transparent 70%), radial-gradient(70% 60% at 0% 100%, rgba(106, 63, 208, 0.3), transparent 70%), #121118; }
+.recap-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
+.recap-hero-mascot { flex: none; }
+.recap-player.tone-berry { background: linear-gradient(165deg, #b0175f, #6d0f45); --rc-ink: #fff; --rc-soft: rgba(255, 255, 255, 0.18); }
+.recap-player.tone-berry .recap-btn { color: #14161b; }
+.h-ico { display: flex; align-items: center; gap: 10px; }
+.h-ico-badge { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; }
+.h-ico-badge.yellow { background: var(--chi-yellow); color: var(--ink); }
+.h-ico-badge.violet { background: var(--accent-soft); color: var(--accent-ink); }
+.h-ico-badge.green { background: var(--new-soft); color: var(--new); }
+.h-ico-badge.pink { background: #ffe0ee; color: #a3155c; }
+.more-h.h-ico { margin-top: var(--s3); font-size: 1rem; }
+.bridge-card { background: linear-gradient(180deg, #e4f4ea 0%, var(--surface) 65%); gap: var(--s2); }
+.bridge-card .kicker { display: flex; align-items: center; gap: 6px; }
+.bridge-card .bridge-mascot { align-self: center; }
+.bridge-card h2, .bridge-card p { text-align: center; }
+.bridge-card p { font-size: 0.875rem; margin: 0 0 var(--s1); }
