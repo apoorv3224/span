@@ -275,7 +275,7 @@ export default function Saved({ view }: { view?: string }) {
   const tab = view === 'summaries' ? 'summaries' : 'people'
   usePage(tab === 'summaries' ? 'Saved summaries' : 'Saved people')
   return (
-    <main id="main" className="page">
+    <main id="main" className="page page-saved">
       <div className="hello">
         <span className="eyebrow">Kept on this phone</span>
         <h1 tabIndex={-1}>Saved</h1>

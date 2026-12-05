@@ -1382,3 +1382,17 @@ button.pause:hover { background: #f8e6c2; }
 .home-head + * { margin-top: calc(-1 * var(--s3)); }
 /* Day N: plain, no yellow underline */
 .day-title-big { background: none; padding: 0; }
+/* Saved: tighter vertical rhythm */
+.page-saved { gap: var(--s4); }
+.page-saved .section { gap: var(--s2); }
+.page-saved .saved-list { gap: var(--s2); }
+.page-saved .saved-card { gap: 6px; padding: 12px 14px; }
+.page-saved .scanned-teaser { margin-top: 0; }
+.page-saved .sum-day { padding: 0; }
+.page-saved .sum-day summary { padding: 12px 16px; }
+.page-saved .sum-day summary::after { right: 18px; }
+.page-saved .sum-list { padding: 0 16px 12px; gap: var(--s3); }
+.page-saved .sum-list ul { gap: var(--s2); }
+.page-saved .sum-time { margin-bottom: 6px; }
+.page-saved .sum-item p { font-size: 0.875rem; }
+.page-saved .footnote { margin-top: 0; }
