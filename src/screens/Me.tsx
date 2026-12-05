@@ -1,3 +1,4 @@
+import { SettingsButton } from '../components/Settings'
 import { ExternalLink, FileText, Pencil, ShieldCheck, Sprout } from 'lucide-react'
 import { Mascot } from '../components/Mascot'
 import { usePage } from '../lib/router'
@@ -20,9 +21,12 @@ export default function Me() {
   if (!card.name && !filled)
     return (
       <main id="main" className="page">
-        <div>
-          <span className="eyebrow">Me</span>
-          <h1 tabIndex={-1}>My profile</h1>
+        <div className="me-head">
+          <div>
+            <span className="eyebrow">Me</span>
+            <h1 tabIndex={-1}>My profile</h1>
+          </div>
+          <SettingsButton />
         </div>
         <div className="card empty">
           <Mascot pose="write" size={124} className="empty-mascot" />
@@ -40,9 +44,12 @@ export default function Me() {
 
   return (
     <main id="main" className="page">
-      <div>
-        <span className="eyebrow">Me</span>
-        <h1 tabIndex={-1}>My profile</h1>
+      <div className="me-head">
+        <div>
+          <span className="eyebrow">Me</span>
+          <h1 tabIndex={-1}>My profile</h1>
+        </div>
+        <SettingsButton />
       </div>
       <section className="id-card" aria-label="My card, shared when people scan my code">
         <div className="id-top">

@@ -1657,3 +1657,9 @@ button.pause:hover { background: #f8e6c2; }
   @keyframes m-wave { 50% { transform: rotate(14deg); } }
   @keyframes m-sway { 50% { transform: rotate(-7deg); } }
 }
+
+.me-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s3); }
+.set-group { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+.set-group legend, .set-lang > span { font-weight: 600; margin-bottom: var(--s2); }
+.set-lang { grid-template-columns: 1fr; }
+.set-lang select { min-height: 48px; width: 100%; }
