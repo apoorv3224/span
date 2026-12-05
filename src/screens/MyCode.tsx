@@ -11,6 +11,7 @@ import { MyAvatar, OpenToWork } from '../components/ui'
 export default function MyCode() {
   usePage('My code')
   const card = useStore((s) => s.card)
+  const firstChi = useStore((s) => s.prefs.firstChi)
   const [svg, setSvg] = useState('')
   const [note, setNote] = useState('')
   const resume = useStore((s) => s.resume)
@@ -34,12 +35,12 @@ export default function MyCode() {
   }
 
   useEffect(() => {
-    QRCode.toString(encodeCard(card), { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#14161b', light: '#ffffff' } }).then(setSvg)
-  }, [card])
+    QRCode.toString(encodeCard(card, firstChi), { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#14161b', light: '#ffffff' } }).then(setSvg)
+  }, [card, firstChi])
 
   /** Share the QR as an image with the phone's share sheet, or download it where sharing files isn't supported. */
   const share = async () => {
-    const url = await QRCode.toDataURL(encodeCard(card), { width: 720, margin: 2, errorCorrectionLevel: 'M' })
+    const url = await QRCode.toDataURL(encodeCard(card, firstChi), { width: 720, margin: 2, errorCorrectionLevel: 'M' })
     const blob = await (await fetch(url)).blob()
     const file = new File([blob], `${card.name.replace(/\s+/g, '-')}-span-code.png`, { type: 'image/png' })
     const data = { files: [file], title: `${card.name} on Span`, text: 'Scan this in Span to save my card.' }

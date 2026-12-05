@@ -19,7 +19,7 @@ export type Prefs = {
   newcomerSessions: boolean
 }
 /** role is the position, org the university or company. */
-export type Card = { name: string; role: string; org?: string; from: string; askMeAbout: string; linkedin?: string; openToWork?: boolean; field?: string; languages?: string[] }
+export type Card = { name: string; role: string; org?: string; from: string; askMeAbout: string; linkedin?: string; openToWork?: boolean; field?: string; languages?: string[]; firstChi?: boolean; photo?: string }
 export type SavedPerson = Card & {
   id: string
   /** How we met: scanned their Span code, scanned their CHI badge, or they scanned mine. */

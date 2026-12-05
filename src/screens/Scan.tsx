@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Check, ExternalLink, MapPin, MessageCircle, Sparkles } from 'lucide-react'
+import { Check, Sparkles } from 'lucide-react'
 import jsQR from 'jsqr'
 import { decodeCode, demoBadgePerson } from '../lib/card-code'
 import { usePage } from '../lib/router'
 import { ScanBar } from '../components/ScanSwitch'
 import { savePerson, type SavedPerson } from '../lib/store'
-import { Avatar, OpenToWork } from '../components/ui'
+import { PersonProfile } from '../components/PersonProfile'
 
 type BarcodeDetectorLike = { detect: (src: CanvasImageSource) => Promise<{ rawValue: string }[]> }
 type Status = 'starting' | 'scanning' | 'denied' | 'nocamera' | 'found'
@@ -157,35 +157,8 @@ export default function Scan() {
             <h2 id="found-title" tabIndex={-1} ref={(el) => el?.focus()}>
               Saved {found.name}
             </h2>
-            <div className="found-card">
-              <Avatar name={found.name} />
-              <div>
-                <strong>{found.name}</strong>
-                <p className="meta">{[found.role, found.org].filter(Boolean).join(', ')}</p>
-                {(found.openToWork || found.linkedin) && (
-                  <div className="chips" style={{ marginTop: 6 }}>
-                    {found.openToWork && <OpenToWork />}
-                    {found.linkedin && (
-                      <a className="chip chip-link" href={found.linkedin} target="_blank" rel="noopener noreferrer">
-                        LinkedIn <ExternalLink size={13} aria-hidden="true" />
-                        <span className="sr-only">(opens in a new tab)</span>
-                      </a>
-                    )}
-                  </div>
-                )}
-                {found.from && (
-                  <p className="meta" style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                    <MapPin size={14} aria-hidden="true" /> {found.from}
-                  </p>
-                )}
-                {found.languages && found.languages.length > 0 && <p className="meta">Speaks {found.languages.join(', ')}</p>}
-                {found.askMeAbout && (
-                  <p style={{ display: 'flex', gap: 6, marginTop: 6, fontSize: '0.9375rem' }}>
-                    <MessageCircle size={16} aria-hidden="true" style={{ flex: 'none', marginTop: 3 }} />
-                    Ask about: {found.askMeAbout}
-                  </p>
-                )}
-              </div>
+            <div className="found-profile">
+              <PersonProfile c={found} />
             </div>
             <div className="sheet-actions">
               <button className="btn btn-soft" onClick={again}>

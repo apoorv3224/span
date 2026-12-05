@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { Check, ChevronRight, ExternalLink, Languages, MapPin, MessageCircle, NotebookPen, ScanLine, Search, Sparkles, Trash2, UserPlus, UsersRound, X } from 'lucide-react'
+import { Check, ChevronRight, MapPin, MessageCircle, NotebookPen, ScanLine, Search, Sparkles, Trash2, UserPlus, UsersRound, X } from 'lucide-react'
 import { Sheet } from '../components/Sheet'
 import { go, usePage } from '../lib/router'
 import { days } from '../lib/data'
@@ -7,11 +7,12 @@ import { ordinal, planDay } from '../lib/planner'
 import { resolveNow } from '../lib/time'
 import { savePerson, setState, useStore, type Card, type SavedPerson } from '../lib/store'
 import { Avatar, OpenToWork } from '../components/ui'
+import { PersonProfile } from '../components/PersonProfile'
 
 /** Demo: people who scanned my badge today. A real version needs the CHI badge system. */
 export const SCANNED_ME: Card[] = [
-  { name: 'Amara Okafor', role: 'UX researcher', org: 'Google', from: 'Nigeria', field: 'Voice interfaces', languages: ['English', 'Yoruba', 'Igbo'], askMeAbout: 'Voice interfaces in Yoruba and Igbo', linkedin: 'https://www.linkedin.com/in/amara-okafor-demo' },
-  { name: 'Lukas Becker', role: 'UX researcher', org: 'ETH Zürich', from: 'Switzerland', field: 'Haptics', languages: ['German', 'English'], askMeAbout: 'Haptics, VR for training', openToWork: true },
+  { name: 'Amara Okafor', role: 'UX researcher', org: 'Google', from: 'Nigeria', field: 'Voice interfaces', languages: ['English', 'Yoruba', 'Igbo'], askMeAbout: 'Voice interfaces in Yoruba and Igbo', linkedin: 'https://www.linkedin.com/in/amara-okafor-demo', firstChi: true },
+  { name: 'Lukas Becker', role: 'UX researcher', org: 'ETH Zürich', from: 'Switzerland', field: 'Haptics', languages: ['German', 'English'], askMeAbout: 'Haptics, VR for training', openToWork: true, firstChi: false },
   { name: 'Mei Chen', role: 'Recruiter', org: 'Microsoft Research', from: 'USA', field: 'Hiring', languages: ['English', 'Mandarin'], askMeAbout: 'Internships in accessibility research' },
 ]
 
@@ -181,56 +182,10 @@ function PersonSheet({ p, onClose }: { p: SavedPerson; onClose: () => void }) {
   const saveNote = (v: string) => setState((s) => ({ ...s, people: s.people.map((x) => (x.id === p.id ? { ...x, note: v.slice(0, 280) } : x)) }))
   return (
     <Sheet title={p.name} onClose={onClose}>
-      <div className="person-head">
-        <Avatar name={p.name} />
-        <span>
-          <strong style={{ display: 'block' }}>{[p.role, p.org].filter(Boolean).join(', ') || 'No details shared'}</strong>
-          <span className="meta">{SOURCE[p.source]}, {when(p.savedAt)}</span>
-        </span>
-      </div>
-      {(p.openToWork || p.linkedin) && (
-        <div className="chips">
-          {p.openToWork && <OpenToWork />}
-          {p.linkedin && (
-            <a className="chip chip-link" href={p.linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn <ExternalLink size={13} aria-hidden="true" />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          )}
-        </div>
-      )}
-      <dl className="person-facts">
-        {p.field && (
-          <div>
-            <dt>Field</dt>
-            <dd>{p.field}</dd>
-          </div>
-        )}
-        {p.from && (
-          <div>
-            <dt>
-              <MapPin size={14} aria-hidden="true" /> From
-            </dt>
-            <dd>{p.from}</dd>
-          </div>
-        )}
-        {p.languages && p.languages.length > 0 && (
-          <div>
-            <dt>
-              <Languages size={14} aria-hidden="true" /> Speaks
-            </dt>
-            <dd>{p.languages.join(', ')}</dd>
-          </div>
-        )}
-        {p.askMeAbout && (
-          <div>
-            <dt>
-              <MessageCircle size={14} aria-hidden="true" /> Ask about
-            </dt>
-            <dd>{p.askMeAbout}</dd>
-          </div>
-        )}
-      </dl>
+      <PersonProfile c={p} />
+      <p className="meta person-met">
+        <MapPin size={14} aria-hidden="true" /> {SOURCE[p.source]}, {when(p.savedAt)}
+      </p>
       <div className="field">
         <label htmlFor="p-note">Your note</label>
         <textarea
