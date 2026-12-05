@@ -1,9 +1,9 @@
-import { Sprout, Star, X, Award, CalendarRange, Map, MessagesSquare, RotateCcw, UserRound, UsersRound, ScanLine, QrCode, ArrowRight, Coffee, Sparkles, ChevronRight } from 'lucide-react'
+import { Award, CalendarRange, Map, MessagesSquare, RotateCcw, UserRound, UsersRound, ScanLine, QrCode, ArrowRight, Coffee, AlertTriangle, X } from 'lucide-react'
 import { days, isSmall, sessions, type Session } from '../lib/data'
 import { dayById, firstChoice, planDay } from '../lib/planner'
 import { usePage } from '../lib/router'
 import { resetAll, setState, useStore } from '../lib/store'
-import { useCallback, useState, type ReactNode } from 'react'
+import { useCallback, useState } from 'react'
 import { Sheet } from '../components/Sheet'
 import { inLabel, prettyDate, resolveNow, type Now } from '../lib/time'
 import { DemoClock } from '../components/DemoClock'
@@ -11,7 +11,8 @@ import BeforeChi, { DiscordSheet } from './HomeBefore'
 import { Stories } from '../components/Stories'
 import { usePendingScans } from './Saved'
 import { directoryCounts } from './Attendees'
-import { bigLabel, Avatar, SmallRoomWarning, Tags, VenueChips } from '../components/ui'
+import { bigLabel, Avatar } from '../components/ui'
+import { Button, Card, List, ListRow, PageHeader, Section, Tag } from '../components/kit'
 
 const blockOf = (s: Session) => dayById(s.day).blocks.find((b) => b.id === s.block)!
 
@@ -20,11 +21,228 @@ export const blockOfSession = blockOf
 export default function Home() {
   usePage('Home')
   const demoTime = useStore((s) => s.demoTime)
+  const now = resolveNow(demoTime)
+  if (now.phase === 'during') return <ConferenceDay now={now} />
+  return <OtherDays now={now} />
+}
+
+/* ---------------- Conference days (Day 1 to 5), built from the shared components ---------------- */
+
+function ConferenceDay({ now }: { now: Now }) {
+  return (
+    <main id="main" className="page">
+      <PageHeader title={`Day ${now.dayIndex + 1}`} back={false} />
+      <Stories />
+      <div className="scan-pair" role="group" aria-label="Scan to network">
+        <Button href="#/scan/camera" icon={<ScanLine size={20} />}>
+          Scan
+        </Button>
+        <Button href="#/scan/code" icon={<QrCode size={20} />}>
+          My code
+        </Button>
+      </div>
+      <BadgeAlert />
+      <DuringChi now={now} />
+      <Section title="Demo">
+        <div className="demo-tools">
+          <DemoClock now={now} />
+          <ResetDemo />
+        </div>
+        <p className="footnote">Demo data. The CHI 2027 programme isn&rsquo;t out yet.</p>
+      </Section>
+    </main>
+  )
+}
+
+function BadgeAlert() {
+  const closed = useStore((s) => s.badgeAlertClosed)
+  const pending = usePendingScans()
+  if (closed || pending.length === 0) return null
+  return (
+    <Card className="badge-alert">
+      <a className="badge-alert-main" href="#/saved">
+        <span className="avatars" aria-hidden="true">
+          {pending.map((c, i) => (
+            <Avatar key={c.name} name={c.name} i={i} />
+          ))}
+        </span>
+        <span>
+          {pending.length} {pending.length === 1 ? 'person' : 'people'} scanned your badge
+        </span>
+      </a>
+      <button type="button" className="icon-btn plain" onClick={() => setState((s) => ({ ...s, badgeAlertClosed: true }))} aria-label="Dismiss. They stay in Saved">
+        <X size={20} aria-hidden="true" />
+      </button>
+    </Card>
+  )
+}
+
+type Mini = 'awards' | 'discord' | null
+
+/** Shortcuts: attendees, site map, awards, full agenda, Discord. */
+function AroundChi() {
+  const [open, setOpen] = useState<Mini>(null)
+  const counts = directoryCounts()
+  const close = useCallback(() => setOpen(null), [])
+  return (
+    <Section title="Around CHI" id="around">
+      <List inCard>
+        <ListRow href="#/attendees" lead={<UsersRound size={20} />} title="Attendees" meta={`${counts.people} people, ${counts.orgs} organisations`} />
+        <ListRow href="#/map" lead={<Map size={20} />} title="Site map" />
+        <ListRow onClick={() => setOpen('awards')} lead={<Award size={20} />} title="Awards" />
+        <ListRow href="#/schedule" lead={<CalendarRange size={20} />} title="Full agenda" />
+        <ListRow onClick={() => setOpen('discord')} lead={<MessagesSquare size={20} />} title="Discord community" />
+      </List>
+      {open === 'awards' && <AwardsSheet onClose={close} />}
+      {open === 'discord' && <DiscordSheet onClose={close} />}
+    </Section>
+  )
+}
+
+function AwardsSheet({ onClose }: { onClose: () => void }) {
+  const awards = sessions.filter((s) => s.type === 'Awards')
+  return (
+    <Sheet title="Awards at CHI" onClose={onClose}>
+      <List inCard>
+        {awards.map((s) => (
+          <ListRow key={s.id} href={`#/session/${s.id}`} title={s.title} meta={`${prettyDate(dayById(s.day).date)}, ${blockOf(s).start} · ${s.room}`} />
+        ))}
+      </List>
+    </Sheet>
+  )
+}
+
+function DuringChi({ now }: { now: Now }) {
+  const prefs = useStore((s) => s.prefs)
+  const plan = useStore((s) => s.plan)
+  const day = days[now.dayIndex]
+  const blocks = planDay(day, prefs, plan)
+  const sessionBlocks = blocks.filter((b) => b.block.kind === 'session')
+
+  // The hero: the block on now, or else the next one. Skip blocks that are almost over.
+  const hero = sessionBlocks.find((b) => toMin(b.block.end) - 10 > now.minutes)
+  const heroSession = hero && firstChoice(hero)
+  const onNow = hero && toMin(hero.block.start) <= now.minutes
+  const yesterday = now.dayIndex > 0 ? day : undefined
+
+  // The day's highlights only: plenaries, special events and newcomer events. No breaks, at most 4.
+  type Row = { key: string; time: string; title: string; href: string; tag: 'special' | 'newcomer' | 'neutral'; label: string }
+  const rows: Row[] = []
+  for (const s of sessions) {
+    if (s.day !== day.id || heroSession?.id === s.id) continue
+    const blk = blockOf(s)
+    if (toMin(blk.end) <= now.minutes) continue
+    if (s.bigMoment) {
+      const label = bigLabel(s)
+      rows.push({ key: s.id, time: blk.start, title: s.title, href: `#/session/${s.id}`, tag: label === 'Special event' ? 'special' : 'neutral', label })
+    } else if (s.newcomer && prefs.firstChi) rows.push({ key: s.id, time: blk.start, title: s.title, href: `#/session/${s.id}`, tag: 'newcomer', label: 'For newcomers' })
+  }
+  rows.sort((x, y) => toMin(x.time) - toMin(y.time))
+  rows.splice(4)
+
+  return (
+    <>
+      {hero && heroSession && (
+        <Section title={onNow ? 'On now' : 'Up next'} id="next">
+          <Card>
+            <p className="hero-when">
+              {onNow && <Tag kind="now" />}
+              <span>
+                {hero.block.start} to {hero.block.end}
+                {!onNow && ` · ${inLabel(toMin(hero.block.start) - now.minutes)}`}
+              </span>
+            </p>
+            <h3 className="hero-name">
+              <a href={`#/session/${heroSession.id}`}>{heroSession.title}</a>
+            </h3>
+            <p className="small-meta">
+              {heroSession.room} · {heroSession.seats.toLocaleString('en-US')} seats · Your 1st choice
+            </p>
+            {(heroSession.newcomer || heroSession.bigMoment) && (
+              <div className="tag-row">
+                {heroSession.newcomer && <Tag kind="newcomer" />}
+                {heroSession.bigMoment && (bigLabel(heroSession) === 'Special event' ? <Tag kind="special" /> : <Tag>Plenary</Tag>)}
+              </div>
+            )}
+            {isSmall(heroSession) && (
+              <p className="small-meta with-icon">
+                <AlertTriangle size={16} aria-hidden="true" /> Small room. Arrive early.
+              </p>
+            )}
+            <div className="hero-buttons">
+              <Button variant="main" href={`#/session/${heroSession.id}`} icon={<ArrowRight size={20} />}>
+                Open session
+              </Button>
+              <Button variant="link" href={`#/agenda/${day.id}`}>
+                My plan
+              </Button>
+            </div>
+          </Card>
+        </Section>
+      )}
+
+      {hero && !heroSession && (
+        <Section title={`Free block at ${hero.block.start}`} id="free">
+          <p className="small-meta">Rest up. You&rsquo;ll get a short summary of what you skip.</p>
+        </Section>
+      )}
+
+      {rows.length > 0 && (
+        <Section title="Today&rsquo;s highlights" id="today">
+          <List inCard>
+            {rows.map((r) => (
+              <ListRow
+                key={r.key}
+                href={r.href}
+                title={r.title}
+                meta={
+                  <span className="meta-with-tag">
+                    {toMin(r.time) <= now.minutes ? 'On now' : r.time}
+                    <Tag kind={r.tag}>{r.label}</Tag>
+                  </span>
+                }
+              />
+            ))}
+          </List>
+        </Section>
+      )}
+
+      {!hero && rows.length === 0 && (
+        <Section title="That&rsquo;s it for today" id="done">
+          <p className="small-meta with-icon">
+            <Coffee size={16} aria-hidden="true" /> Tomorrow is in your agenda.
+          </p>
+        </Section>
+      )}
+
+      <AroundChi />
+
+      {yesterday && yesterday.highlights.length > 0 && (
+        <Section title="Yesterday&rsquo;s highlights" id="yday">
+          <Card>
+            <ol className="plain-numbered">
+              {yesterday.highlights.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ol>
+          </Card>
+        </Section>
+      )}
+    </>
+  )
+}
+
+function toMin(hhmm: string) {
+  const [h, m] = hhmm.split(':').map(Number)
+  return h * 60 + m
+}
+
+/* ---------------- Day 0 and after CHI: unchanged for now ---------------- */
+
+function OtherDays({ now }: { now: Now }) {
   const card = useStore((s) => s.card)
   const photo = useStore((s) => s.photo)
-  const now = resolveNow(demoTime)
   const firstName = card.name.trim().split(' ')[0] || 'there'
-
   return (
     <main id="main" className="page">
       <p className="brand" aria-label="Span">
@@ -48,14 +266,8 @@ export default function Home() {
           <DemoClock now={now} />
         </span>
       </header>
-
-      {now.phase === 'during' && <DayTitle now={now} />}
-      {now.phase === 'during' && <Stories />}
-      {now.phase !== 'before' && <ScanHero />}
-      {now.phase === 'during' && <BadgeAlert />}
-
+      {now.phase === 'after' && <ScanHero />}
       {now.phase === 'before' && <BeforeChi />}
-      {now.phase === 'during' && <DuringChi now={now} />}
       {now.phase === 'after' && (
         <section className="card">
           <h2>Thanks for coming to CHI 2027</h2>
@@ -89,286 +301,22 @@ function ScanHero() {
   )
 }
 
-function BadgeAlert() {
-  const closed = useStore((s) => s.badgeAlertClosed)
-  const pending = usePendingScans()
-  if (closed || pending.length === 0) return null
-  return (
-    <div className="alert">
-      <a className="alert-main" href="#/saved">
-        <span className="avatars">
-          {pending.map((c, i) => (
-            <Avatar key={c.name} name={c.name} i={i} />
-          ))}
-        </span>
-        <p>
-          {pending.length} {pending.length === 1 ? 'person' : 'people'} scanned your badge. Take a look
-        </p>
-        <ChevronRight size={20} aria-hidden="true" />
-      </a>
-      <button className="alert-x" onClick={() => setState((s) => ({ ...s, badgeAlertClosed: true }))} aria-label="Dismiss. You can still find them in Saved">
-        <X size={18} aria-hidden="true" />
-      </button>
-    </div>
-  )
-}
-
-/* ---------------- During CHI ---------------- */
-
-/** A plain welcome title for each conference day. */
-function DayTitle({ now }: { now: Now }) {
-  return (
-    <h2 className="day-title">
-      <span className="day-title-small">Welcome to</span>
-      <span className="day-title-big">Day {now.dayIndex + 1}</span>
-      <span className="day-title-small">of CHI 2027</span>
-    </h2>
-  )
-}
-
-type Mini = 'awards' | 'discord' | null
-
-/** Small shortcut cards: site map, awards, full agenda, Discord. */
-function MiniCards() {
-  const [open, setOpen] = useState<Mini>(null)
-  const counts = directoryCounts()
-  const close = useCallback(() => setOpen(null), [])
-  return (
-    <section className="section" aria-labelledby="mini-h">
-      <h2 id="mini-h">Around CHI</h2>
-      <ul className="grid-2 mini-grid">
-        <li className="mini-wide">
-          <a className="tile tile-sm tile-row" href="#/attendees">
-            <span className="tile-icon" aria-hidden="true">
-              <UsersRound size={20} />
-            </span>
-            <span className="info-text">
-              <strong>Attendees</strong>
-              <span className="meta">
-                {counts.people} people from {counts.orgs} organisations
-              </span>
-            </span>
-            <ChevronRight size={20} aria-hidden="true" />
-          </a>
-        </li>
-        <li>
-          <a className="tile tile-sm" href="#/map">
-            <span className="tile-icon" aria-hidden="true">
-              <Map size={20} />
-            </span>
-            <strong>Site map</strong>
-            <span className="meta">Rooms and floors</span>
-          </a>
-        </li>
-        <li>
-          <button className="tile tile-sm" onClick={() => setOpen('awards')} aria-haspopup="dialog">
-            <span className="tile-icon" aria-hidden="true">
-              <Award size={20} />
-            </span>
-            <strong>Awards</strong>
-            <span className="meta">When and where</span>
-          </button>
-        </li>
-        <li>
-          <a className="tile tile-sm" href="#/schedule">
-            <span className="tile-icon" aria-hidden="true">
-              <CalendarRange size={20} />
-            </span>
-            <strong>Full agenda</strong>
-            <span className="meta">Every session</span>
-          </a>
-        </li>
-        <li>
-          <button className="tile tile-sm" onClick={() => setOpen('discord')} aria-haspopup="dialog">
-            <span className="tile-icon" aria-hidden="true">
-              <MessagesSquare size={20} />
-            </span>
-            <strong>Discord community</strong>
-            <span className="meta">Chat with attendees</span>
-          </button>
-        </li>
-      </ul>
-      {open === 'awards' && <AwardsSheet onClose={close} />}
-      {open === 'discord' && <DiscordSheet onClose={close} />}
-    </section>
-  )
-}
-
-function AwardsSheet({ onClose }: { onClose: () => void }) {
-  const awards = sessions.filter((s) => s.type === 'Awards')
-  return (
-    <Sheet title="Awards at CHI" onClose={onClose}>
-      <p className="meta">CHI honours the year&rsquo;s best papers and the people who shaped the field.</p>
-      <ul className="info-list card">
-        {awards.map((s) => {
-          const b = blockOf(s)
-          return (
-            <li key={s.id}>
-              <a className="info-row" href={`#/session/${s.id}`} onClick={onClose}>
-                <span className="tile-icon" aria-hidden="true">
-                  <Award size={20} />
-                </span>
-                <span className="info-text">
-                  <strong>{s.title}</strong>
-                  <span className="meta">
-                    {prettyDate(dayById(s.day).date)}, {b.start} · {s.room}
-                  </span>
-                </span>
-                <ChevronRight size={20} aria-hidden="true" />
-              </a>
-            </li>
-          )
-        })}
-      </ul>
-    </Sheet>
-  )
-}
-
-function DuringChi({ now }: { now: Now }) {
-  const prefs = useStore((s) => s.prefs)
-  const plan = useStore((s) => s.plan)
-  const day = days[now.dayIndex]
-  const blocks = planDay(day, prefs, plan)
-  const sessionBlocks = blocks.filter((b) => b.block.kind === 'session')
-
-  // The hero: the block on now, or else the next one. Skip blocks that are almost over.
-  const hero = sessionBlocks.find((b) => toMin(b.block.end) - 10 > now.minutes)
-  const heroSession = hero && firstChoice(hero)
-  const onNow = hero && toMin(hero.block.start) <= now.minutes
-  const yesterday = now.dayIndex > 0 ? day : undefined
-
-  // The day's highlights only: plenaries, special events and newcomer events. No breaks, at most 4.
-  type Row = { key: string; time: string; title: string; href: string; icon: ReactNode; label: string }
-  const rows: Row[] = []
-  for (const s of sessions) {
-    if (s.day !== day.id || heroSession?.id === s.id) continue
-    const blk = blockOf(s)
-    if (toMin(blk.end) <= now.minutes) continue
-    if (s.bigMoment) rows.push({ key: s.id, time: blk.start, title: s.title, href: `#/session/${s.id}`, icon: <Star size={18} />, label: bigLabel(s) })
-    else if (s.newcomer && prefs.firstChi) rows.push({ key: s.id, time: blk.start, title: s.title, href: `#/session/${s.id}`, icon: <Sprout size={18} />, label: 'For newcomers' })
-  }
-  rows.sort((x, y) => toMin(x.time) - toMin(y.time))
-  rows.splice(4)
-
-  return (
-    <>
-      {hero && heroSession && (
-        <section className="card hero-next" aria-labelledby="soon-title">
-          <div className="card-head">
-            <span className={`kicker${onNow ? ' kicker-now' : ''}`} id="soon-title">
-              {onNow ? `On now, until ${hero.block.end}` : `Up next, ${inLabel(toMin(hero.block.start) - now.minutes)}`}
-            </span>
-            <span className="meta" style={{ fontWeight: 600, color: 'var(--ink)' }}>
-              {hero.block.start} to {hero.block.end}
-            </span>
-          </div>
-          <Tags s={heroSession} />
-          <a className="opt-title hero-title" href={`#/session/${heroSession.id}`}>
-            {heroSession.title}
-          </a>
-          <VenueChips s={heroSession} noWarn={isSmall(heroSession)} />
-          {isSmall(heroSession) && <SmallRoomWarning />}
-          {hero.options[0] && (
-            <p className="reason">
-              <Sparkles size={15} aria-hidden="true" /> Your 1st choice. {hero.options[0].reason}
-            </p>
-          )}
-          <div className="hero-actions">
-            <a className="btn btn-dark" href={`#/session/${heroSession.id}`}>
-              Open session <ArrowRight size={18} aria-hidden="true" />
-            </a>
-            <a className="btn btn-soft" href={`#/agenda/${day.id}`}>
-              My plan
-            </a>
-          </div>
-        </section>
-      )}
-
-      {hero && !heroSession && (
-        <section className="rest-card">
-          <h2>Free block at {hero.block.start}</h2>
-          <p className="meta">Resting is part of CHI. We&rsquo;ll send you a 2-minute summary of what you skip.</p>
-        </section>
-      )}
-
-      {rows.length > 0 && (
-        <section className="section" aria-labelledby="today-h">
-          <h2 id="today-h">Today&rsquo;s highlights</h2>
-          <ul className="info-list card">
-            {rows.map((r) => (
-              <li key={r.key}>
-                <a className="info-row" href={r.href}>
-                  <span className="tile-icon" aria-hidden="true">
-                    {r.icon}
-                  </span>
-                  <span className="info-text">
-                    <strong>{r.title}</strong>
-                    <span className="meta">
-                      {toMin(r.time) <= now.minutes ? 'On now' : r.time} · {r.label}
-                    </span>
-                  </span>
-                  <ChevronRight size={20} aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {!hero && rows.length === 0 && (
-        <section className="card">
-          <Coffee size={22} aria-hidden="true" />
-          <h2>That&rsquo;s it for today</h2>
-          <p className="meta">See tomorrow in your agenda, {prettyDate(day.date)}.</p>
-        </section>
-      )}
-
-      <MiniCards />
-
-      {yesterday && yesterday.highlights.length > 0 && (
-        <section className="section" aria-labelledby="hl-title">
-          <h2 id="hl-title">Yesterday&rsquo;s highlights</h2>
-          <div className="card">
-            <ol className="hl-list">
-              {yesterday.highlights.map((h, i) => (
-                <li key={h}>
-                  <span className="hl-num" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  <span>{h}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      )}
-    </>
-  )
-}
-
-function toMin(hhmm: string) {
-  const [h, m] = hhmm.split(':').map(Number)
-  return h * 60 + m
-}
-
 /** Clears everything and goes back to an empty Day 0, for demos. */
 function ResetDemo() {
   const [open, setOpen] = useState(false)
   const close = useCallback(() => setOpen(false), [])
   return (
     <>
-      <button className="btn btn-soft btn-block reset-btn" onClick={() => setOpen(true)} aria-haspopup="dialog">
-        <RotateCcw size={18} aria-hidden="true" /> Reset and start over
-      </button>
+      <Button block onClick={() => setOpen(true)} aria-haspopup="dialog" icon={<RotateCcw size={20} />}>
+        Reset and start over
+      </Button>
       {open && (
         <Sheet title="Start over?" onClose={close}>
-          <p className="meta">This clears your profile, photo, plan, contributions, checklist and saved people on this phone, and takes you back to Day 0.</p>
+          <p className="small-meta">Clears everything on this phone and goes back to Day 0.</p>
           <div className="sheet-actions">
-            <button className="btn btn-soft" onClick={close}>
-              Cancel
-            </button>
-            <button
-              className="btn btn-dark"
+            <Button onClick={close}>Cancel</Button>
+            <Button
+              variant="main"
               onClick={() => {
                 resetAll()
                 setState((s) => ({ ...s, demoTime: 'before' }))
@@ -378,7 +326,7 @@ function ResetDemo() {
               }}
             >
               Reset
-            </button>
+            </Button>
           </div>
         </Sheet>
       )}

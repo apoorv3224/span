@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowRight, Coffee, Landmark, Megaphone, Mic, Pause, Play, Sparkles, UsersRound, X } from 'lucide-react'
+import { ArrowRight, Coffee, Landmark, Megaphone, Mic, Pause, Play, Star, UsersRound, X } from 'lucide-react'
 import { createPortal } from 'react-dom'
 import { setState, useStore } from '../lib/store'
 
@@ -33,7 +33,7 @@ const GROUPS: Group[] = [
   {
     id: 'highlights',
     name: 'Highlights',
-    icon: <Sparkles size={26} />,
+    icon: <Star size={26} />,
     bg: 'var(--green)',
     stories: [
       { kicker: 'Yesterday', title: '3,200 people at the welcome reception', body: 'The river terrace was full until late. Photos go up on the CHI site.' },
@@ -92,7 +92,7 @@ export function Stories() {
               <li key={g.id}>
                 <button className={`story-dot${isSeen ? ' seen' : ''}`} onClick={() => setOpen(GROUPS.indexOf(g))} aria-haspopup="dialog">
                   <span className="story-ring" aria-hidden="true">
-                    <span className="story-face" style={{ background: g.bg, color: g.darkText ? 'var(--text)' : 'var(--white)' }}>
+                    <span className="story-face">
                       {g.icon}
                     </span>
                   </span>
