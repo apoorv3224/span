@@ -1192,3 +1192,4 @@ a.reward-step:hover strong { text-decoration: underline; }
   .art-mascot .m-arm-l { transform-origin: 100% 100%; animation: wave-l 0.5s 0.4s ease-in-out 4 alternate; }
   @keyframes art-in { from { opacity: 0; scale: 0.94; } }
 }
+.venue-sitemap { width: 100%; }

@@ -1,6 +1,6 @@
 import { useCallback, useState, type ReactNode } from 'react'
 import {
-  ArrowUpRight, Bus, CalendarCheck, CalendarDays, CalendarRange, Check, ChevronRight, Coffee, Footprints, Gift, PartyPopper, Info, Landmark, ListChecks, Lock, MapPin, MessagesSquare, Mic, Sprout, UsersRound, UserRoundPen, Utensils,
+  ArrowUpRight, Bus, CalendarCheck, CalendarRange, Check, ChevronRight, Coffee, Footprints, Gift, PartyPopper, Info, Landmark, ListChecks, Map as MapIcon, Lock, MapPin, MessagesSquare, Mic, Sprout, UsersRound, UserRoundPen, Utensils,
 } from 'lucide-react'
 import { OFFICIAL_ATTENDEES, OFFICIAL_SITE, VENUE } from '../lib/mine'
 import { useStore, type State } from '../lib/store'
@@ -99,14 +99,6 @@ function Countdown() {
           <span>until CHI 2027</span>
         </span>
       </div>
-      <div className="chips countdown-chips" aria-hidden="true">
-        <span className="chip">
-          <CalendarDays size={14} /> 10 to 14 May 2027
-        </span>
-        <span className="chip">
-          <MapPin size={14} /> Pittsburgh, USA
-        </span>
-      </div>
     </section>
   )
 }
@@ -116,24 +108,24 @@ function Countdown() {
 function QuickLinks({ onVenue, onDiscord }: { onVenue: () => void; onDiscord: () => void }) {
   return (
     <nav aria-label="Conference basics" className="grid-3">
-      <button className="tile tile-sm" onClick={onVenue} aria-haspopup="dialog">
-        <span className="tile-icon" aria-hidden="true">
-          <MapPin size={20} />
-        </span>
-        <strong>View Venue</strong>
-      </button>
-      <button className="tile tile-sm" onClick={onDiscord} aria-haspopup="dialog">
-        <span className="tile-icon" aria-hidden="true">
-          <MessagesSquare size={20} />
-        </span>
-        <strong>Find community</strong>
-      </button>
       <a className="tile tile-sm" href="#/schedule">
         <span className="tile-icon" aria-hidden="true">
           <CalendarRange size={20} />
         </span>
         <strong>Full agenda</strong>
       </a>
+      <button className="tile tile-sm" onClick={onDiscord} aria-haspopup="dialog">
+        <span className="tile-icon" aria-hidden="true">
+          <MessagesSquare size={20} />
+        </span>
+        <strong>Find community</strong>
+      </button>
+      <button className="tile tile-sm" onClick={onVenue} aria-haspopup="dialog">
+        <span className="tile-icon" aria-hidden="true">
+          <MapPin size={20} />
+        </span>
+        <strong>View Venue</strong>
+      </button>
     </nav>
   )
 }
@@ -322,6 +314,9 @@ export function VenueSheet({ onClose }: { onClose: () => void }) {
           <li className="meta">Conference runs Mon 10 to Fri 14 May</li>
         </ul>
       </div>
+      <a className="btn btn-soft venue-sitemap" href="#/map">
+        <MapIcon size={18} aria-hidden="true" /> Site map: halls, rooms and floors
+      </a>
       <div className="sheet-actions">
         <External href={VENUE.maps} className="btn btn-dark">
           Open in Maps
