@@ -25,6 +25,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # Also publish the saved backup at /backup/, so the two versions can be compared.
+      - uses: actions/checkout@v4
+        with:
+          ref: backup-v1
+          path: backup-src
+      - run: npm ci && npx vite build --outDir ../dist/backup
+        working-directory: backup-src
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
