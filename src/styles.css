@@ -1040,29 +1040,3 @@ button.list-row, a.list-row { cursor: pointer; }
 .k-tag-newcomer { background: var(--green-tint); color: var(--green); }
 .k-tag-special { background: var(--gold-tint); color: var(--gold); }
 .k-tag-now { background: var(--accent-tint); color: var(--accent); }
-
-/* ---------- Home on conference days (built from the shared components) ---------- */
-.scan-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
-.badge-alert { flex-direction: row; align-items: center; gap: var(--s2); padding: var(--s3) var(--s3) var(--s3) var(--s4); }
-.badge-alert-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--s3); min-height: 44px; color: var(--text); text-decoration: none; font-size: var(--text-body); }
-.badge-alert-main:hover span:last-child { text-decoration: underline; }
-.hero-when { display: flex; align-items: center; gap: var(--s2); font-size: var(--text-small); line-height: var(--lh-small); color: var(--text-2); }
-.hero-name { font-size: var(--text-heading); line-height: var(--lh-heading); }
-.hero-name a { color: var(--text); text-decoration: none; }
-.hero-name a:hover { text-decoration: underline; }
-.small-meta { font-size: var(--text-small); line-height: var(--lh-small); color: var(--text-2); }
-.with-icon { display: flex; align-items: center; gap: var(--s2); }
-.tag-row { display: flex; flex-wrap: wrap; gap: var(--s2); }
-.hero-buttons { display: flex; align-items: center; gap: var(--s6); margin-top: var(--s2); }
-.plain-numbered { margin: 0; padding: 0 0 0 var(--s6); display: flex; flex-direction: column; }
-.plain-numbered li { padding: var(--s3) 0; }
-.plain-numbered li + li { border-top: 1px solid var(--line); }
-.plain-numbered li::marker { color: var(--text-2); }
-.demo-tools { display: flex; flex-direction: column; align-items: stretch; gap: var(--s3); }
-.demo-tools .clock-pill-wrap { align-self: flex-start; }
-.meta-with-tag { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-top: var(--s1); }
-
-/* Story circles: plain, with a blue ring when there is something new */
-.story-ring { background: var(--accent); padding: 2px; }
-.story-face { background: var(--fill); color: var(--text); border: 3px solid var(--white); }
-.story-dot.seen .story-ring { background: var(--line); }
