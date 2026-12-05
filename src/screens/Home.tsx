@@ -2,7 +2,7 @@ import { Sprout, Star, X, Award, CalendarRange, Map, MessagesSquare, RotateCcw, 
 import { days, isSmall, sessions, type Session } from '../lib/data'
 import { dayById, firstChoice, planDay } from '../lib/planner'
 import { usePage } from '../lib/router'
-import { resetAll, setState, useStore } from '../lib/store'
+import { KENJI, resetAll, setState, useStore } from '../lib/store'
 import { useCallback, useState, type ReactNode } from 'react'
 import { Sheet } from '../components/Sheet'
 import { inLabel, prettyDate, resolveNow, type Now } from '../lib/time'
@@ -23,7 +23,7 @@ export default function Home() {
   const card = useStore((s) => s.card)
   const photo = useStore((s) => s.photo)
   const now = resolveNow(demoTime)
-  const firstName = card.name.trim().split(' ')[0] || 'there'
+  const firstName = card.name.trim().split(' ')[0] || KENJI.name.split(' ')[0]
 
   return (
     <main id="main" className="page">
@@ -119,9 +119,7 @@ function BadgeAlert() {
 function DayTitle({ now }: { now: Now }) {
   return (
     <h2 className="day-title">
-      <span className="day-title-small">Welcome to</span>
       <span className="day-title-big">Day {now.dayIndex + 1}</span>
-      <span className="day-title-small">of CHI 2027</span>
     </h2>
   )
 }
@@ -253,33 +251,35 @@ function DuringChi({ now }: { now: Now }) {
   return (
     <>
       {hero && heroSession && (
-        <section className="card hero-next" aria-labelledby="soon-title">
-          <div className="card-head">
-            <span className={`kicker${onNow ? ' kicker-now' : ''}`} id="soon-title">
-              {onNow ? `On now, until ${hero.block.end}` : `Up next, ${inLabel(toMin(hero.block.start) - now.minutes)}`}
-            </span>
-            <span className="meta" style={{ fontWeight: 600, color: 'var(--ink)' }}>
-              {hero.block.start} to {hero.block.end}
-            </span>
-          </div>
-          <Tags s={heroSession} />
-          <a className="opt-title hero-title" href={`#/session/${heroSession.id}`}>
-            {heroSession.title}
-          </a>
-          <VenueChips s={heroSession} noWarn={isSmall(heroSession)} />
-          {isSmall(heroSession) && <SmallRoomWarning />}
-          {hero.options[0] && (
-            <p className="reason">
-              <Sparkles size={15} aria-hidden="true" /> Your 1st choice. {hero.options[0].reason}
-            </p>
-          )}
-          <div className="hero-actions">
-            <a className="btn btn-dark" href={`#/session/${heroSession.id}`}>
-              Open session <ArrowRight size={18} aria-hidden="true" />
+        <section className="section" aria-labelledby="soon-title">
+          <h2 id="soon-title" className="hero-label">
+            {onNow ? `On now, until ${hero.block.end}` : `Up next, ${inLabel(toMin(hero.block.start) - now.minutes)}`}
+          </h2>
+          <div className="card hero-next">
+            <div className="card-head">
+              <span className="meta" style={{ fontWeight: 600, color: 'var(--ink)' }}>
+                {hero.block.start} to {hero.block.end}
+              </span>
+            </div>
+            <Tags s={heroSession} />
+            <a className="opt-title hero-title" href={`#/session/${heroSession.id}`}>
+              {heroSession.title}
             </a>
-            <a className="btn btn-soft" href={`#/agenda/${day.id}`}>
-              My plan
-            </a>
+            <VenueChips s={heroSession} noWarn={isSmall(heroSession)} />
+            {isSmall(heroSession) && <SmallRoomWarning />}
+            {hero.options[0] && (
+              <p className="reason">
+                <Sparkles size={15} aria-hidden="true" /> Your 1st choice. {hero.options[0].reason}
+              </p>
+            )}
+            <div className="hero-actions">
+              <a className="btn btn-dark" href={`#/session/${heroSession.id}`}>
+                Open session <ArrowRight size={18} aria-hidden="true" />
+              </a>
+              <a className="btn btn-soft" href={`#/agenda/${day.id}`}>
+                My plan
+              </a>
+            </div>
           </div>
         </section>
       )}
