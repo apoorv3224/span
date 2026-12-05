@@ -1000,3 +1000,17 @@ a.reward-step:hover strong { text-decoration: underline; }
 .step-start { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--s4); border-radius: var(--pill); background: var(--ink); color: #fff; font-weight: 600; font-size: 0.875rem; }
 .step-chev { flex: none; color: var(--ink-3); }
 @media (prefers-reduced-motion: reduce) { .ring-fill { transition: none; } }
+
+/* ---------- Plan setup: soft stacked pick cards ---------- */
+.pick-stack { display: flex; flex-direction: column; gap: var(--s2); }
+.pick-card { display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: 60px; padding: var(--s3) var(--s4); border: 0; border-radius: var(--r-md); background: var(--surface); box-shadow: 0 1px 2px rgba(20,22,27,0.05), 0 2px 8px rgba(20,22,27,0.04); font: inherit; color: var(--ink); text-align: left; cursor: pointer; transition: background 0.15s ease; }
+.pick-card[aria-pressed='true'] { background: var(--accent-soft); }
+.pick-card[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
+.pick-icon { flex: none; width: 40px; height: 40px; display: grid; place-items: center; color: var(--ink); }
+.pick-card[aria-pressed='true'] .pick-icon { color: var(--accent-ink); }
+.pick-day { font-weight: 700; font-size: 1.0625rem; border-radius: 50%; background: var(--surface-2); }
+.pick-label { flex: 1; min-width: 0; display: flex; flex-direction: column; font-weight: 550; }
+.pick-sub { font-size: 0.875rem; font-weight: 400; color: var(--ink-3); }
+.pick-check { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--ink-3); }
+.pick-card[aria-pressed='true'] .pick-check { background: var(--accent); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .pick-card { transition: none; } }
