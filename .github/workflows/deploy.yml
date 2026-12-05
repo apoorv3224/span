@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, v2-visual]
   workflow_dispatch:
 
 permissions:
@@ -18,20 +18,23 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # The main link always shows the main version, whichever branch was pushed.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run build
-      # Also publish the saved backup at /backup/, so the two versions can be compared.
+      # Version 2 (the visual redesign) is published at /v2/.
       - uses: actions/checkout@v4
         with:
-          ref: backup-v1
-          path: backup-src
-      - run: npm ci && npx vite build --outDir ../dist/backup
-        working-directory: backup-src
+          ref: v2-visual
+          path: v2-src
+      - run: npm ci && npx vite build --outDir ../dist/v2
+        working-directory: v2-src
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
