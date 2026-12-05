@@ -1225,3 +1225,58 @@ a.reward-step:hover strong { text-decoration: underline; }
 .pause { background: #fcefd6; color: #5a4a2e; }
 .pause > svg { color: #b26b00; }
 .pause .pause-time, .pause .pause-sub { color: #5a4a2e; }
+
+/* Plan ready: a light info box with the mascot, replacing the black banner */
+.plan-ready { display: flex; flex-direction: column; gap: var(--s3); background: #fff7dc; border: 1px solid #f1dfa3; border-radius: var(--r-md); padding: var(--s4); }
+.plan-ready-top { display: flex; gap: var(--s3); align-items: center; }
+.plan-ready-top .mascot { flex: none; }
+.plan-ready h2 { margin: 0 0 2px; font-size: 1.0625rem; font-weight: 650; letter-spacing: -0.01em; }
+.plan-ready p { margin: 0; font-size: 0.875rem; color: var(--ink-2); line-height: 1.45; }
+.plan-ready-actions { display: flex; gap: var(--s2); }
+.plan-ready-actions .btn { flex: 1; min-height: 44px; font-size: 0.9375rem; gap: 6px; padding: 0 var(--s3); }
+.plan-ready-actions .btn-soft { background: #fff; border: 1px solid #f1dfa3; color: var(--ink); }
+
+/* Timeline as a wizard: a circle on each time, joined by a dotted line on the left */
+.timeline .slot { position: relative; padding-left: 30px; }
+.timeline .slot::after { content: ''; position: absolute; left: 0; top: 7px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: var(--surface); border: 2.5px solid var(--ink-3); z-index: 1; }
+.timeline .slot::before { content: ''; position: absolute; left: 7px; top: 23px; bottom: -21px; border-left: 2px dashed var(--line-strong); }
+.timeline .slot:last-child::before { display: none; }
+.timeline .slot-pause::after { top: 20px; background: #fcefd6; border-color: #b26b00; }
+.timeline .slot-pause::before { top: 36px; }
+.timeline .slot.is-now::after { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.timeline .slot-time { margin-top: 3px; }
+
+/* Breaks open a drawer */
+button.pause { width: 100%; text-align: left; font: inherit; font-size: 0.875rem; min-height: 56px; cursor: pointer; }
+button.pause:hover { background: #f8e6c2; }
+.pause-chev { flex: none; color: #b26b00; }
+.break-info { list-style: none; margin: var(--s3) 0 var(--s4); padding: 0; display: flex; flex-direction: column; gap: var(--s2); }
+.break-info li { display: flex; gap: var(--s3); align-items: flex-start; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: var(--s3); font-size: 0.9375rem; }
+.break-info li > svg { flex: none; margin-top: 2px; color: #b26b00; }
+.break-info li > span { display: flex; flex-direction: column; gap: 2px; }
+.break-info li > span > span { color: var(--ink-2); font-size: 0.875rem; }
+.sheet-body > .btn { width: 100%; }
+
+/* Slot actions: a thin divider between pick and take off */
+.foot-divider { width: 1px; height: 20px; background: var(--line-strong); margin: 0 2px; }
+.plenary-card .block-foot { border-top: 1px solid var(--line); padding-top: var(--s2); }
+
+/* Breather: mascot beside the text */
+.rest-top { display: flex; gap: var(--s3); align-items: center; }
+.rest-top .rest-mascot { flex: none; margin: 0; }
+.rest-top h3 { margin: 0 0 2px; }
+.rest-top .meta { margin: 0; }
+
+/* Share drawer */
+.share-days { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--s3) 0; }
+.share-days .chip { min-height: 44px; padding: 0 16px; cursor: pointer; font-weight: 600; }
+.share-days .chip[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.share-preview { display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s3); min-height: 200px; max-height: 46vh; overflow: auto; }
+.share-preview img { width: 100%; max-width: 320px; height: auto; border-radius: 12px; box-shadow: 0 4px 16px rgba(20,22,27,.12); }
+.share-actions { display: flex; gap: var(--s2); margin-top: var(--s4); }
+.share-actions .btn { flex: 1; gap: 6px; }
+.share-actions a[aria-disabled='true'] { opacity: .5; pointer-events: none; }
+.plan-card .block-foot { flex-wrap: wrap; gap: 0; justify-content: space-between; }
+.plan-card .block-foot .link-btn { flex: 1 1 0; justify-content: center; white-space: nowrap; padding: 0 4px; }
+.plan-card .block-foot .foot-suggest { flex-basis: 100%; justify-content: flex-start; border-bottom: 1px solid var(--line); }
+.plan-card .block-foot .foot-divider { align-self: center; }

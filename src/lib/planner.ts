@@ -80,8 +80,10 @@ export function planDay(day: Day, prefs: Prefs, plan: Record<string, BlockEdit>)
 
     const plenary = all.find((s) => s.plenary)
     if (plenary) {
-      busyRun++
-      return { ...base, plenary }
+      // A plenary can be taken off too; it is never rested automatically.
+      const rest = edit.rest === true
+      busyRun = rest ? 0 : busyRun + 1
+      return { ...base, plenary, rest }
     }
 
     const removed = edit.removed ?? []
