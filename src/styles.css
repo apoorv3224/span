@@ -1027,3 +1027,44 @@ a.reward-step:hover strong { text-decoration: underline; }
 .mini-pick .pick-sub { font-size: 0.8125rem; line-height: 1.3; }
 .mini-pick[aria-pressed='true'] .pick-check { background: var(--accent); color: #fff; }
 .search-picker { display: flex; flex-direction: column; gap: var(--s2); }
+
+/* ---------- Agenda planner v2: 1st choice + folded backups, pick sheet, undo toast ---------- */
+.day-summary { font-size: 0.875rem; color: var(--ink-2); margin-bottom: var(--s3); }
+.day-summary strong { color: var(--ink); }
+.plan-card { padding-bottom: var(--s2); gap: 0; }
+.plan-card .first-opt { padding-bottom: var(--s4); }
+.first-opt .opt-tools { margin-top: -8px; margin-bottom: -8px; }
+.no-picks { display: flex; flex-direction: column; gap: 4px; padding-bottom: var(--s3); }
+.backup-toggle {
+  display: flex; align-items: center; gap: var(--s2); width: calc(100% + 2 * var(--s5)); margin: 0 calc(-1 * var(--s5));
+  min-height: 48px; padding: var(--s2) var(--s5); border: 0; border-top: 1px solid var(--line); background: var(--surface-2);
+  text-align: left; font-size: 0.875rem; color: var(--ink);
+}
+.backup-toggle strong { flex: none; font-weight: 650; }
+.backup-names { flex: 1; min-width: 0; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.backup-toggle .chev { flex: none; color: var(--accent); transition: transform 0.15s; }
+.backup-toggle[aria-expanded='true'] .chev { transform: rotate(180deg); }
+.backups { margin: 0 calc(-1 * var(--s5)); padding: 0 var(--s5); background: var(--surface-2); gap: 0; }
+.backups .option:first-child .rank { background: var(--surface); color: var(--ink-2); border-color: var(--line); }
+.backups .option:first-child .opt-title { font-size: 1rem; }
+.backups .option { background: transparent; }
+.backups .option:first-child { border-top: 1px solid var(--line); padding-top: var(--s3); }
+.backups .menu { align-items: center; }
+.plan-card .block-foot { flex-wrap: wrap; justify-content: flex-start; gap: 2px var(--s2); margin-top: 0; padding-top: var(--s2); }
+.plan-card .backups + .block-foot, .plan-card .backup-toggle + .block-foot { margin: 0 calc(-1 * var(--s5)); padding-left: var(--s5); padding-right: var(--s5); }
+.plan-card .no-picks + .block-foot { margin-top: 0; }
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--nav-h) + 16px); z-index: 30;
+  width: min(408px, calc(100% - 24px)); display: flex; align-items: center; gap: var(--s2);
+  background: var(--ink); color: #fff; border-radius: var(--r-md); padding: 6px 6px 6px var(--s4); box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+.toast p { flex: 1; font-size: 0.875rem; }
+.toast-undo { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 var(--s3); border: 0; border-radius: var(--pill); background: transparent; color: var(--chi-yellow); font-weight: 650; }
+.toast-undo:focus-visible { outline-color: #fff; }
+@media (prefers-reduced-motion: no-preference) { .toast { animation: toast-in 0.18s ease-out; } @keyframes toast-in { from { opacity: 0; translate: 0 12px; } } }
+.search-field { position: relative; display: block; }
+.search-field svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
+.search-field .input { width: 100%; padding-left: 42px; }
+.pick-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.pick-list li { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) 0; border-top: 1px solid var(--line); }
+.pick-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }

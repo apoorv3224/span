@@ -9,6 +9,8 @@ export type PlannedBlock = {
   /** A plenary item (keynote, awards) that is the whole block. */
   plenary?: Session
   options: Option[]
+  /** Every non-plenary session in the block, best fit first (for "Pick from this slot"). */
+  ranked: Session[]
   /** The block is a rest block (chosen by the user or planned for them). */
   rest: boolean
   autoRest: boolean
@@ -16,11 +18,15 @@ export type PlannedBlock = {
   extras: Session[]
 }
 
+/** The poster and demo hall is a place to wander, not a talk to pick. */
+export const isHall = (s: Session) => s.type === 'Posters and demos'
+
 const blockKey = (day: string, block: string) => `${day}.${block}`
 
 function score(s: Session, p: Prefs): number {
   if (s.presenting) return 1000
   if (s.newcomer && p.firstChi && p.newcomerSessions) return 900
+  if (isHall(s)) return 5
   let n = s.topics.filter((t) => p.topics.includes(t)).length * 10
   if (presenterMatch(s, p)) n += 15
   if (p.energy === 'low') n += s.seats >= 300 ? 3 : 0
@@ -41,6 +47,7 @@ function presenterMatch(s: Session, p: Prefs): string | undefined {
 
 export function reasonFor(s: Session, p: Prefs): { reason: string; locked: boolean } {
   if (s.presenting) return { reason: 'You’re presenting here', locked: true }
+  if (isHall(s)) return { reason: 'Drop in any time, no seat needed', locked: false }
   if (s.newcomer && p.firstChi && p.newcomerSessions) return { reason: 'Kept because you’re new here', locked: true }
   const who = presenterMatch(s, p)
   if (who) return { reason: `${who} is presenting here`, locked: false }
@@ -64,7 +71,7 @@ export function planDay(day: Day, prefs: Prefs, plan: Record<string, BlockEdit>)
     const key = blockKey(day.id, block.id)
     const edit = plan[key] ?? {}
     const all = sessionsIn(day.id, block.id)
-    const base: PlannedBlock = { key, day, block, options: [], rest: false, autoRest: false, extras: [] }
+    const base: PlannedBlock = { key, day, block, options: [], ranked: [], rest: false, autoRest: false, extras: [] }
 
     if (block.kind !== 'session') {
       base.extras = all.filter((s) => (s.newcomer && prefs.firstChi && prefs.newcomerSessions) || s.bigMoment)
@@ -77,13 +84,16 @@ export function planDay(day: Day, prefs: Prefs, plan: Record<string, BlockEdit>)
       return { ...base, plenary }
     }
 
-    const ranked = rank(day.id, block.id, prefs).filter((s) => !(edit.removed ?? []).includes(s.id))
-    let top = ranked.slice(0, 3)
-    if (edit.order) {
-      const ordered = edit.order.map((id) => top.find((s) => s.id === id) ?? ranked.find((s) => s.id === id)).filter(Boolean) as Session[]
-      const rest = top.filter((s) => !ordered.includes(s))
-      top = [...ordered, ...rest].slice(0, 3)
-    }
+    const removed = edit.removed ?? []
+    const ranked = rank(day.id, block.id, prefs)
+    // Once the user has edited a block, show exactly their picks: a removed option leaves a gap
+    // (the block offers "Suggest one") instead of a new suggestion sliding in.
+    let top = edit.order
+      ? (edit.order.map((id) => ranked.find((s) => s.id === id)).filter((s) => s && !removed.includes(s.id)) as Session[])
+      : ranked.filter((s) => !removed.includes(s.id)).slice(0, 3)
+    // Sessions that must stay (presenting, newcomer events for first-timers) are always the 1st choice.
+    const isLocked = (s: Session) => reasonFor(s, prefs).locked
+    top = [...top.filter(isLocked), ...top.filter((s) => !isLocked(s))]
     const options = top.map((s) => ({ session: s, ...reasonFor(s, prefs) }))
     const mustStay = options.some((o) => o.locked)
 
@@ -96,7 +106,7 @@ export function planDay(day: Day, prefs: Prefs, plan: Record<string, BlockEdit>)
     }
     if (rest && mustStay && edit.rest === undefined) rest = false
     busyRun = rest ? 0 : busyRun + 1
-    return { ...base, options, rest, autoRest }
+    return { ...base, options, ranked, rest, autoRest }
   })
 }
 

@@ -7284,6 +7284,126 @@
    },
    "summary": "An easy, informal lunch with people who share your interests. Bring your lunch box.",
    "talks": []
+  },
+  {
+   "id": "H1",
+   "day": "mon",
+   "block": "s3",
+   "title": "Posters and demos hall",
+   "type": "Posters and demos",
+   "topics": [],
+   "newcomer": false,
+   "bigMoment": false,
+   "room": "Hall A",
+   "level": "Level 1",
+   "seats": 3000,
+   "walkMin": 6,
+   "chair": {
+    "name": "Local organising team",
+    "email": "local@example.org"
+   },
+   "summary": "154 posters. Walk the hall at your own pace and talk to the authors by their work. Drop in any time.",
+   "talks": []
+  },
+  {
+   "id": "H2",
+   "day": "tue",
+   "block": "s3",
+   "title": "Posters and demos hall",
+   "type": "Posters and demos",
+   "topics": [],
+   "newcomer": false,
+   "bigMoment": false,
+   "room": "Hall A",
+   "level": "Level 1",
+   "seats": 3000,
+   "walkMin": 6,
+   "chair": {
+    "name": "Local organising team",
+    "email": "local@example.org"
+   },
+   "summary": "173 posters and 12 demos. Walk the hall at your own pace and talk to the authors by their work. Drop in any time.",
+   "talks": []
+  },
+  {
+   "id": "H3",
+   "day": "wed",
+   "block": "s3",
+   "title": "Posters and demos hall",
+   "type": "Posters and demos",
+   "topics": [],
+   "newcomer": false,
+   "bigMoment": false,
+   "room": "Hall A",
+   "level": "Level 1",
+   "seats": 3000,
+   "walkMin": 6,
+   "chair": {
+    "name": "Local organising team",
+    "email": "local@example.org"
+   },
+   "summary": "161 posters and 12 demos. Walk the hall at your own pace and talk to the authors by their work. Drop in any time.",
+   "talks": []
+  },
+  {
+   "id": "H4",
+   "day": "wed",
+   "block": "s4",
+   "title": "Posters and demos hall",
+   "type": "Posters and demos",
+   "topics": [],
+   "newcomer": false,
+   "bigMoment": false,
+   "room": "Hall A",
+   "level": "Level 1",
+   "seats": 3000,
+   "walkMin": 6,
+   "chair": {
+    "name": "Local organising team",
+    "email": "local@example.org"
+   },
+   "summary": "161 posters and 12 demos. Walk the hall at your own pace and talk to the authors by their work. Drop in any time.",
+   "talks": []
+  },
+  {
+   "id": "H5",
+   "day": "thu",
+   "block": "s3",
+   "title": "Posters and demos hall",
+   "type": "Posters and demos",
+   "topics": [],
+   "newcomer": false,
+   "bigMoment": false,
+   "room": "Hall A",
+   "level": "Level 1",
+   "seats": 3000,
+   "walkMin": 6,
+   "chair": {
+    "name": "Local organising team",
+    "email": "local@example.org"
+   },
+   "summary": "161 posters and 12 demos. Walk the hall at your own pace and talk to the authors by their work. Drop in any time.",
+   "talks": []
+  },
+  {
+   "id": "H6",
+   "day": "thu",
+   "block": "s4",
+   "title": "Posters and demos hall",
+   "type": "Posters and demos",
+   "topics": [],
+   "newcomer": false,
+   "bigMoment": false,
+   "room": "Hall A",
+   "level": "Level 1",
+   "seats": 3000,
+   "walkMin": 6,
+   "chair": {
+    "name": "Local organising team",
+    "email": "local@example.org"
+   },
+   "summary": "161 posters and 11 demos. Walk the hall at your own pace and talk to the authors by their work. Drop in any time.",
+   "talks": []
   }
  ]
 }
