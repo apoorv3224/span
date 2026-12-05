@@ -1068,3 +1068,45 @@ a.reward-step:hover strong { text-decoration: underline; }
 .pick-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .pick-list li { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) 0; border-top: 1px solid var(--line); }
 .pick-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+
+/* ---------- Agenda restyle (prototype look) ---------- */
+.agenda-top { align-items: flex-end; }
+.agenda-actions { display: flex; align-items: center; gap: var(--s2); flex: none; }
+.btn-redo { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: var(--pill); background: var(--accent-soft); color: var(--accent-ink); font-size: 0.875rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.btn-redo:hover { color: var(--accent-ink); background: #e0ddfb; }
+.tabs { display: flex; gap: 6px; background: none; box-shadow: none; padding: 0; border-radius: 0; }
+.tab { flex: 1; min-width: 0; min-height: 60px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); gap: 1px; padding: 6px 2px; }
+.tab[aria-selected='true'] { background: var(--ink); border-color: var(--ink); color: rgba(255,255,255,0.85); }
+.tab .tab-sub { font-size: 0.75rem; }
+.fresh-note { background: var(--ink); color: #fff; border: 0; border-radius: var(--r-md); padding: 14px 14px 14px var(--s4); gap: 10px; font-size: 0.875rem; }
+.btn-on-dark { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--pill); background: #fff; color: var(--ink); font-size: 0.875rem; font-weight: 600; }
+.btn-on-dark:focus-visible { outline-color: #fff; }
+.day-summary { margin-bottom: 10px; }
+.timeline { gap: 14px; }
+.slot-time { margin: 4px 2px 0; }
+.pause { background: #ebe9e3; border: 0; border-radius: 14px; padding: 10px 14px; gap: 10px; font-size: 0.875rem; }
+.pause-time { color: var(--ink-2); }
+.pause-sub { display: block; font-size: 0.8125rem; color: var(--ink-2); }
+.pause .pause-link { margin-top: 0; min-height: 32px; font-size: 0.8125rem; }
+.now-pill { margin-left: 6px; font-size: 0.75rem; font-weight: 650; color: var(--accent); }
+.plenary-card { background: var(--surface); border: 1.5px solid var(--big-line); border-radius: var(--r-md); padding: var(--s4); box-shadow: none; gap: var(--s2); }
+.plenary-title { font-size: 1.125rem; font-weight: 650; letter-spacing: -0.01em; }
+.slot .card-big, .slot .card-new { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; gap: 6px; box-shadow: none; margin-top: var(--s2); }
+.rest-card { background: var(--accent-soft); border: 0; border-radius: var(--r-md); padding: var(--s4); }
+.rest-card .icon-circle { color: var(--accent); }
+.rest-card .btn-soft { background: #fff; }
+.plan-card { --pad: var(--s4); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px var(--pad) 4px; box-shadow: 0 1px 2px rgba(20,22,27,.04), 0 4px 16px rgba(20,22,27,.05); overflow: hidden; }
+.plan-card .first-opt { padding-bottom: var(--s3); }
+.plan-card .first-opt .rank { background: var(--accent); color: #fff; border-color: var(--accent); padding: 3px 8px; font-size: 0.75rem; font-weight: 600; }
+.plan-card .first-opt .opt-title { font-size: 1.0625rem; font-weight: 650; letter-spacing: -0.01em; }
+.plan-card .backup-toggle, .plan-card .backups, .plan-card .backups + .block-foot, .plan-card .backup-toggle + .block-foot { margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad)); padding-left: var(--pad); padding-right: var(--pad); }
+.plan-card .backup-toggle { width: calc(100% + 2 * var(--pad)); }
+.backup-word { flex: none; font-size: 0.8125rem; font-weight: 600; color: var(--accent-ink); }
+.backups .option { border-top-color: #eeece6; }
+.backups .option .rank, .backups .option:first-child .rank { background: var(--line); color: var(--ink-2); border-color: var(--line); padding: 3px 8px; font-size: 0.75rem; font-weight: 600; }
+.backups .btn-soft { background: var(--accent-soft); color: var(--accent-ink); border-radius: var(--pill); }
+.plan-card .block-foot { padding-top: 4px; padding-bottom: 0; }
+.plan-card .block-foot .link-btn { color: var(--accent-ink); font-weight: 600; font-size: 0.875rem; }
+.plan-card .block-foot .link-btn.quiet { color: var(--ink-2); }
+.pick-list .rank { background: var(--accent-soft); color: var(--accent-ink); border-color: transparent; font-size: 0.75rem; font-weight: 600; }
+.pick-list .btn-soft { background: var(--accent-soft); color: var(--accent-ink); border-radius: var(--pill); }

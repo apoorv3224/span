@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { RotateCcw, CalendarCheck, CalendarX, ArrowUp, BatteryMedium, ChevronDown, Coffee, Lock, MapPin, Moon, Plus, Search, Share2, SlidersHorizontal, Sparkles, Trash2, Undo2, Utensils } from 'lucide-react'
-import { days, durationLabel, lunch, toMin, topicName, type Session } from '../lib/data'
+import { CalendarCheck, CalendarX, ArrowUp, Coffee, Lock, MapPin, Moon, Plus, Search, Share2, Sparkles, Trash2, Undo2, Utensils } from 'lucide-react'
+import { days, lunch, toMin, topicName, type Session } from '../lib/data'
 import { dayById, ordinal, planDay, reasonFor, type PlannedBlock } from '../lib/planner'
 import { go, usePage } from '../lib/router'
 import { editBlock, getState, setState, useStore, type BlockEdit, type Prefs } from '../lib/store'
@@ -50,7 +50,6 @@ export default function Agenda({ dayId }: { dayId?: string }) {
     tabRefs.current[n]?.focus()
   }
 
-  const energyLabel = { high: 'High', medium: 'Medium', low: 'Low' }[prefs.energy]
   const planned = useStore((s) => s.tasks.includes('plan'))
   const fresh = useStore((s) => s.planFresh)
   const attending = prefs.days.includes(day.id)
@@ -82,34 +81,20 @@ export default function Agenda({ dayId }: { dayId?: string }) {
 
   return (
     <main id="main" className="page">
-      <header className="topbar">
+      <header className="topbar agenda-top">
         <div className="hello">
           <span className="eyebrow">CHI 2027 · Pittsburgh</span>
           <h1 tabIndex={-1}>My agenda</h1>
         </div>
-        <a className="icon-btn" href="#/share" aria-label="Take your plan with you: image, link, WhatsApp, calendar">
-          <Share2 size={20} aria-hidden="true" />
-        </a>
+        <div className="agenda-actions">
+          <a className="btn-redo" href="#/plan">
+            Redo my plan
+          </a>
+          <a className="icon-btn" href="#/share" aria-label="Take your plan with you: image, link, WhatsApp, calendar">
+            <Share2 size={20} aria-hidden="true" />
+          </a>
+        </div>
       </header>
-
-      <div className="toolbar">
-        <a className="pref-pill pref-redo" href="#/plan">
-          <RotateCcw size={16} aria-hidden="true" />
-          Redo my plan
-        </a>
-        <a className="pref-pill" href="#/plan">
-          <SlidersHorizontal size={16} aria-hidden="true" />
-          {prefs.topics.length} topics
-        </a>
-        <a className="pref-pill" href="#/plan">
-          <BatteryMedium size={16} aria-hidden="true" />
-          {energyLabel}<span className="sr-only"> energy</span>
-        </a>
-        <a className="pref-pill" href="#/plan">
-          <Moon size={16} aria-hidden="true" />
-          Breaks {prefs.planBreak ? 'on' : 'off'}
-        </a>
-      </div>
 
       <div className="tabs" role="tablist" aria-label="Conference days">
         {days.map((d, i) => {
@@ -141,11 +126,10 @@ export default function Agenda({ dayId }: { dayId?: string }) {
 
       {fresh && (
         <div className="fresh-note" role="status">
-          <Sparkles size={18} aria-hidden="true" />
           <p>
             <strong>Your plan is ready.</strong> A 1st choice and 2 backups for each slot. Change anything; it saves as you go.
           </p>
-          <button className="btn btn-dark btn-sm" onClick={() => setState((s) => ({ ...s, planFresh: false }))}>
+          <button className="btn-on-dark" onClick={() => setState((s) => ({ ...s, planFresh: false }))}>
             Looks good
           </button>
         </div>
@@ -205,6 +189,13 @@ function daySummary(blocks: PlannedBlock[]) {
 }
 
 function Slot({ b, prefs, isNow, change }: { b: PlannedBlock; prefs: Prefs; isNow: boolean; change: Change }) {
+  const isPause = b.block.kind === 'lunch' || b.block.kind === 'break'
+  if (isPause)
+    return (
+      <li className="slot">
+        <PauseBlock b={b} isNow={isNow} />
+      </li>
+    )
   return (
     <li className="slot">
       <p className="slot-time">
@@ -216,7 +207,7 @@ function Slot({ b, prefs, isNow, change }: { b: PlannedBlock; prefs: Prefs; isNo
   )
 }
 
-function PauseBlock({ b }: { b: PlannedBlock }) {
+function PauseBlock({ b, isNow }: { b: PlannedBlock; isNow?: boolean }) {
   const isLunch = b.block.kind === 'lunch'
   const isEvening = b.block.kind === 'evening'
   return (
@@ -225,15 +216,18 @@ function PauseBlock({ b }: { b: PlannedBlock }) {
         <div className="pause">
           {isLunch ? <Utensils size={18} aria-hidden="true" /> : <Coffee size={18} aria-hidden="true" />}
           <span style={{ flex: 1 }}>
-            <span className="pause-title">{b.block.title}</span>
-            <span className="meta" style={{ display: 'block', fontSize: '0.875rem' }}>
+            <span className="pause-title">{b.block.title}</span>{' '}
+            <span className="pause-time">
+              {b.block.start} to {b.block.end}
+            </span>
+            {isNow && <span className="now-pill">Now</span>}
+            <span className="pause-sub">
               {isLunch ? `Lunch boxes at ${lunch.where}, or eat out` : 'Coffee and snacks in every hall'}
             </span>
             <a className="pause-link" href={isLunch ? '#/map/lunch' : '#/map/coffee'}>
               <MapPin size={14} aria-hidden="true" /> {isLunch ? 'Find the lunch desk' : 'Find coffee'} on the site map
             </a>
           </span>
-          <span className="chip">{durationLabel(b.block)}</span>
         </div>
       )}
       {b.extras.map((s) => (
@@ -267,14 +261,14 @@ function SessionBlock({ b, prefs, change }: { b: PlannedBlock; prefs: Prefs; cha
   if (b.plenary) {
     const s = b.plenary
     return (
-      <div className="card card-big tap-card">
+      <div className="card plenary-card tap-card">
         <div className="card-head">
           <BigTag s={s} />
           <span className="meta" style={{ display: 'inline-flex', gap: 4, alignItems: 'center', fontSize: '0.8125rem' }}>
             <Lock size={13} aria-hidden="true" /> Stays in your plan
           </span>
         </div>
-        <a className="opt-title" href={`#/session/${s.id}`} style={{ fontSize: '1.125rem' }}>
+        <a className="opt-title plenary-title" href={`#/session/${s.id}`}>
           {s.title}
         </a>
         <p className="meta">{s.type} · everyone together</p>
@@ -371,8 +365,9 @@ function SessionBlock({ b, prefs, change }: { b: PlannedBlock; prefs: Prefs; cha
           <button className="backup-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
             <strong>{backups.length === 1 ? '1 backup' : `${backups.length} backups`}</strong>
             <span className="backup-names">{backups.map((o) => o.session.title).join(' · ')}</span>
-            <ChevronDown size={18} aria-hidden="true" className="chev" />
-            <span className="sr-only">{open ? ', hide' : ', show'}</span>
+            <span className="backup-word" aria-hidden="true">
+              {open ? 'Hide' : 'Show'}
+            </span>
           </button>
           {open && (
             <ul className="option-list backups" aria-label={`Backups at ${b.block.start}`}>
@@ -426,7 +421,7 @@ function SessionBlock({ b, prefs, change }: { b: PlannedBlock; prefs: Prefs; cha
           <Plus size={16} aria-hidden="true" /> Pick from this slot
         </button>
         {!lockedId && (
-          <button className="link-btn" onClick={() => change(b.key, (e) => ({ ...e, rest: true }), `${b.block.start} slot is off. Resting is part of CHI.`)}>
+          <button className="link-btn quiet" onClick={() => change(b.key, (e) => ({ ...e, rest: true }), `${b.block.start} slot is off. Resting is part of CHI.`)}>
             <Moon size={16} aria-hidden="true" /> Take slot off
           </button>
         )}
