@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Check, ChevronLeft, PartyPopper } from 'lucide-react'
+import { Check, ChevronLeft } from 'lucide-react'
+import { Mascot } from '../components/Mascot'
 import { Success } from '../components/Stepper'
 import { OFFICIAL_SITE } from '../lib/mine'
 import { go, usePage } from '../lib/router'
@@ -56,7 +57,7 @@ export default function Checklist() {
       {all &&
         (ready ? (
           <div className="all-set" role="status">
-            <PartyPopper size={22} aria-hidden="true" />
+            <Mascot pose="cheer" size={64} className="all-set-mascot" />
             <p>
               <strong>You&rsquo;re all set for Day 1</strong>
               <span>See you in Pittsburgh</span>
@@ -83,7 +84,7 @@ export default function Checklist() {
       <External href={OFFICIAL_SITE}>More on the official site</External>
 
       {success && (
-        <Success title="You’re ready for Day 1" body={`That’s ${tasksDone(getState())} of 4 done toward your surprise at CHI.`}>
+        <Success title="You’re ready for Pittsburgh!" body="See you on Day 1." done={tasksDone(getState())}>
           <button className="btn btn-dark btn-block" onClick={() => go('/')}>
             Back to Home
           </button>

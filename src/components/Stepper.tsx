@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { Check, ChevronLeft, X } from 'lucide-react'
+import { Check, ChevronLeft, Gift, X } from 'lucide-react'
+import { Mascot } from './Mascot'
 
 /** Shared frame for step-by-step flows: back, progress, count, Skip, and a sticky Continue. */
 export function StepperShell({
@@ -69,17 +70,50 @@ export function Option({ on, onClick, icon, children }: { on: boolean; onClick: 
   )
 }
 
-export function Success({ title, body, children }: { title: string; body: string; children: ReactNode }) {
+/** A happy moment: the mascot cheers, and a 4-step bar shows how close the CHI surprise is. */
+export function Success({ title, body, done, children }: { title: string; body?: string; done?: number; children: ReactNode }) {
+  const total = 4
   return (
     <div className="sheet-backdrop center" role="presentation">
       <div className="success" role="dialog" aria-modal="true" aria-labelledby="success-title">
-        <span className="success-badge" aria-hidden="true">
-          <Check size={34} strokeWidth={3} />
-        </span>
+        <div className="success-hero" aria-hidden="true">
+          {Array.from({ length: 10 }, (_, i) => (
+            <i key={i} className={`confetti c${i}`} />
+          ))}
+          <Mascot pose="cheer" size={150} className="success-mascot" />
+        </div>
         <h2 id="success-title" tabIndex={-1} ref={(el) => el?.focus()}>
           {title}
         </h2>
-        <p className="meta">{body}</p>
+        {body && <p className="success-body">{body}</p>}
+        {done !== undefined && (
+          <div className="success-steps">
+            <div className="steps-bar" aria-hidden="true">
+              {Array.from({ length: total }, (_, i) => (
+                <span key={i} className={i < done ? 'on' : ''}>
+                  {i < done && <Check size={14} strokeWidth={3} />}
+                </span>
+              ))}
+              <span className={`steps-gift${done >= total ? ' on' : ''}`}>
+                <Gift size={18} />
+              </span>
+            </div>
+            <p className="success-steps-text">
+              {done >= total ? (
+                <>
+                  <strong>Surprise unlocked!</strong> Pick it up at the reception desk at CHI.
+                </>
+              ) : (
+                <>
+                  <strong>
+                    {done} of {total} steps done.
+                  </strong>{' '}
+                  {total - done === 1 ? 'One more' : `${total - done} more`} to unlock your CHI surprise.
+                </>
+              )}
+            </p>
+          </div>
+        )}
         <div className="success-actions">{children}</div>
       </div>
     </div>

@@ -176,7 +176,7 @@ export default function Presentations() {
 
       {adding && <AddSheet onClose={close} />}
       {success && (
-        <Success title="Presentations saved" body={`That’s ${tasksDone(getState())} of 4 done toward your surprise at CHI.`}>
+        <Success title="Got it, all saved!" done={tasksDone(getState())}>
           <button className="btn btn-dark btn-block" onClick={() => go('/')}>
             Back to Home
           </button>

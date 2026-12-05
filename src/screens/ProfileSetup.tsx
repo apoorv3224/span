@@ -135,7 +135,7 @@ export default function ProfileSetup() {
       </StepperShell>
 
       {done && (
-        <Success title="Your profile is ready" body={`That’s ${tasksDone(getState())} of 4 done toward your surprise at CHI.`}>
+        <Success title="Yay, your profile is ready!" body="People who scan your code will see it." done={tasksDone(getState())}>
           <button className="btn btn-dark btn-block" onClick={() => go('/')}>
             Back to Home
           </button>
