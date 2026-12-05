@@ -28,26 +28,26 @@ export default function Home() {
 
   return (
     <main id="main" className="page">
-      <p className="brand" aria-label="Span">
-        <Mascot pose="idle" size={48} className="brand-mascot" />
-        Span
-      </p>
       <header className="home-head">
+        <p className="brand" aria-label="Span">
+          <Mascot pose="idle" size={40} className="brand-mascot" />
+          <span aria-hidden="true">Span</span>
+        </p>
+        <span className="state-chip">
+          <DemoClock now={now} />
+        </span>
         <a className="me-link" href="#/me" aria-label={card.name ? `My profile, ${card.name}` : 'My profile'}>
+          <h1 tabIndex={-1} className="me-text">
+            Hello {firstName}
+          </h1>
           {photo ? (
             <img className="me-icon me-photo" src={photo} alt="" />
           ) : (
             <span className="me-icon" aria-hidden="true">
-              <UserRound size={20} />
+              <UserRound size={18} />
             </span>
           )}
         </a>
-        <h1 tabIndex={-1} className="me-text">
-          Hello {firstName}
-        </h1>
-        <span className="state-chip">
-          <DemoClock now={now} />
-        </span>
       </header>
 
       {now.phase === 'during' && <DayTitle now={now} />}

@@ -1370,3 +1370,15 @@ button.pause:hover { background: #f8e6c2; }
 .scan-who .scan-text .tag-work { align-self: flex-start; width: auto; margin-top: 4px; color: var(--new); font-size: 0.75rem; }
 .share-note { font-size: 0.8125rem; margin-top: var(--s2); }
 .share-actions .btn { white-space: nowrap; padding: 0 10px; font-size: 0.9375rem; }
+
+/* Home header in one row: Span logo, app state, Hello + profile */
+.home-head { display: flex; align-items: center; gap: var(--s2); }
+.home-head .brand { margin: 0; flex: none; font-size: 1.0625rem; gap: 4px; }
+.home-head .state-chip { margin-left: auto; }
+.home-head .clock-pill { gap: 4px; padding: 0 10px; min-height: 32px; font-size: 0.8125rem; font-weight: 600; }
+.home-head .me-link { display: inline-flex; align-items: center; gap: 6px; width: auto; height: auto; min-height: 44px; min-width: 0; border-radius: var(--pill); color: var(--ink); }
+.home-head .me-text { font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px; }
+.home-head .me-icon { flex: none; width: 32px; height: 32px; }
+.home-head + * { margin-top: calc(-1 * var(--s3)); }
+/* Day N: plain, no yellow underline */
+.day-title-big { background: none; padding: 0; }

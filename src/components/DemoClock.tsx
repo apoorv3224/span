@@ -16,7 +16,8 @@ export function DemoClock({ now }: { now: Now }) {
       <button className="clock-pill-wrap" onClick={() => setOpen(true)} aria-haspopup="dialog">
         <span className="clock-pill">
           <Clock size={14} aria-hidden="true" />
-          App state: {demoTimes.find((t) => t.id === current)?.label ?? 'Day 0'}
+          <span className="sr-only">App state: </span>
+          {demoTimes.find((t) => t.id === current)?.label ?? 'Day 0'}
         </span>
       </button>
       {open && (
