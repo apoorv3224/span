@@ -409,14 +409,11 @@ function SessionBlock({ b, prefs, change }: { b: PlannedBlock; prefs: Prefs; cha
     change(b.key, (e) => ({ ...e, order: ids.filter((x) => x !== id), removed: [...(e.removed ?? []), id] }), `Removed “${title}”.`)
 
   const add = (id: string, title: string) => {
-    // A session the user picks becomes the 1st choice (2nd if a must-stay session holds 1st). Only 3 picks fit.
-    const rest = ids.filter((x) => x !== lockedId)
-    const next = (lockedId ? [lockedId, id, ...rest] : [id, ...rest]).slice(0, 3)
-    const out = ids.find((x) => !next.includes(x))
-    const outTitle = out && b.ranked.find((s) => s.id === out)?.title
+    // A picked session fills the next empty choice. Only 3 picks fit, so the row is hidden at 3.
     setPicking(false)
-    change(b.key, (e) => ({ ...e, order: next, rest: false }), `Added “${title}” as your ${lockedId ? '2nd' : '1st'} choice.${outTitle ? ` “${outTitle}” moved out.` : ''}`)
+    change(b.key, (e) => ({ ...e, order: [...ids, id].slice(0, 3), rest: false }), `Added “${title}” as your ${ordinal(ids.length)} choice.`)
   }
+
 
   return (
     <div className="card plan-card">
@@ -525,13 +522,15 @@ function SessionBlock({ b, prefs, change }: { b: PlannedBlock; prefs: Prefs; cha
 function PickSheet({ b, prefs, ids, onAdd, onClose }: { b: PlannedBlock; prefs: Prefs; ids: string[]; onAdd: (id: string, title: string) => void; onClose: () => void }) {
   const [q, setQ] = useState('')
   const needle = q.trim().toLowerCase()
-  const list = b.ranked.filter(
+  // Only what is not already in the plan for this slot.
+  const left = b.ranked.filter((s) => !ids.includes(s.id))
+  const list = left.filter(
     (s) => !needle || [s.title, s.type, s.room, ...s.topics.map(topicName)].join(' ').toLowerCase().includes(needle),
   )
   return (
-    <Sheet title="Pick a session" onClose={onClose}>
+    <Sheet title={`Pick your ${ordinal(ids.length)} choice`} onClose={onClose}>
       <p className="meta">
-        {b.day.label}, {b.block.start} to {b.block.end} · {b.ranked.length} sessions
+        {b.day.label}, {b.block.start} to {b.block.end} · {left.length} more {left.length === 1 ? 'session' : 'sessions'}
       </p>
       <label className="search-field">
         <span className="sr-only">Search sessions at this time</span>
@@ -540,7 +539,6 @@ function PickSheet({ b, prefs, ids, onAdd, onClose }: { b: PlannedBlock; prefs: 
       </label>
       <ul className="pick-list">
         {list.map((s) => {
-          const i = ids.indexOf(s.id)
           const { reason } = reasonFor(s, prefs)
           return (
             <li key={s.id}>
@@ -551,13 +549,9 @@ function PickSheet({ b, prefs, ids, onAdd, onClose }: { b: PlannedBlock; prefs: 
                 </span>
                 {/Matches|new here|presenting|Drop in/.test(reason) && <span className="reason">{reason}</span>}
               </div>
-              {i >= 0 ? (
-                <span className="rank">{i === 0 ? '1st choice' : 'Backup'}</span>
-              ) : (
-                <button className="btn btn-soft btn-sm" aria-label={`Add ${s.title}`} onClick={() => onAdd(s.id, s.title)}>
-                  Add
-                </button>
-              )}
+              <button className="btn btn-soft btn-sm" aria-label={`Add ${s.title} as your ${ordinal(ids.length)} choice`} onClick={() => onAdd(s.id, s.title)}>
+                Add
+              </button>
             </li>
           )
         })}
