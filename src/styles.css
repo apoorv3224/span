@@ -1236,15 +1236,20 @@ a.reward-step:hover strong { text-decoration: underline; }
 .plan-ready-actions .btn { flex: 1; min-height: 44px; font-size: 0.9375rem; gap: 6px; padding: 0 var(--s3); }
 .plan-ready-actions .btn-soft { background: #fff; border: 1px solid #f1dfa3; color: var(--ink); }
 
-/* Timeline as a wizard: a circle on each time, joined by a dotted line on the left */
-.timeline .slot { position: relative; padding-left: 30px; }
-.timeline .slot::after { content: ''; position: absolute; left: 0; top: 7px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: var(--surface); border: 2.5px solid var(--ink-3); z-index: 1; }
-.timeline .slot::before { content: ''; position: absolute; left: 7px; top: 23px; bottom: -21px; border-left: 2px dashed var(--line-strong); }
+/* Timeline as a wizard (Airbnb trips style): the time sits in a circle in a left column, circles joined by a dotted line */
+.timeline .slot { position: relative; padding-left: 56px; }
+.timeline .slot > .slot-time { position: absolute; left: 0; top: 0; width: 46px; display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0; z-index: 1; }
+.slot-dot { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #ebe9e3; color: var(--ink); font-size: 0.8125rem; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.timeline .slot-time .to { font-size: 0.6875rem; font-weight: 500; color: var(--ink-2); white-space: nowrap; background: var(--bg); padding: 1px 0; }
+.timeline .slot-time .now { margin: 0; font-size: 0.75rem; background: var(--bg); padding: 1px 0; }
+.timeline .slot-time .now::before { display: none; }
+.timeline .slot::before { content: ''; position: absolute; left: 22px; top: 50px; bottom: -14px; border-left: 2px dashed var(--line-strong); }
 .timeline .slot:last-child::before { display: none; }
-.timeline .slot-pause::after { top: 20px; background: #fcefd6; border-color: #b26b00; }
-.timeline .slot-pause::before { top: 36px; }
-.timeline .slot.is-now::after { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-.timeline .slot-time { margin-top: 3px; }
+.timeline .slot-pause .slot-dot { background: #fcefd6; color: #5a4a2e; }
+.timeline .slot.is-now .slot-dot { background: var(--accent); color: #fff; box-shadow: 0 0 0 4px var(--accent-soft); }
+.timeline .slot > .slot-time + * { margin-top: 0; }
+.timeline .slot { min-height: 70px; }
+.plan-card .block-foot .link-btn { font-size: 0.8125rem; gap: 4px; padding: 0 2px; }
 
 /* Breaks open a drawer */
 button.pause { width: 100%; text-align: left; font: inherit; font-size: 0.875rem; min-height: 56px; cursor: pointer; }
@@ -1280,3 +1285,5 @@ button.pause:hover { background: #f8e6c2; }
 .plan-card .block-foot .link-btn { flex: 1 1 0; justify-content: center; white-space: nowrap; padding: 0 4px; }
 .plan-card .block-foot .foot-suggest { flex-basis: 100%; justify-content: flex-start; border-bottom: 1px solid var(--line); }
 .plan-card .block-foot .foot-divider { align-self: center; }
+.plan-card .block-foot .link-btn { padding: 0; min-width: max-content; }
+.plan-card .block-foot .foot-divider { margin: 0 4px; }

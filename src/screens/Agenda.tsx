@@ -209,13 +209,18 @@ function Slot({ b, prefs, isNow, change }: { b: PlannedBlock; prefs: Prefs; isNo
   if (isPause)
     return (
       <li className={`slot slot-pause${isNow ? ' is-now' : ''}`}>
-        <PauseBlock b={b} isNow={isNow} />
+        <p className="slot-time">
+          <span className="slot-dot">{b.block.start}</span>
+          {isNow && <span className="now">Now</span>}
+        </p>
+        <PauseBlock b={b} />
       </li>
     )
   return (
     <li className={`slot${isNow ? ' is-now' : ''}`}>
       <p className="slot-time">
-        {b.block.start} <span className="to">to {b.block.end}</span>
+        <span className="slot-dot">{b.block.start}</span>
+        <span className="to">to {b.block.end}</span>
         {isNow && <span className="now">Now</span>}
       </p>
       {b.block.kind === 'session' ? <SessionBlock b={b} prefs={prefs} change={change} /> : <PauseBlock b={b} />}
@@ -223,7 +228,7 @@ function Slot({ b, prefs, isNow, change }: { b: PlannedBlock; prefs: Prefs; isNo
   )
 }
 
-function PauseBlock({ b, isNow }: { b: PlannedBlock; isNow?: boolean }) {
+function PauseBlock({ b }: { b: PlannedBlock }) {
   const isLunch = b.block.kind === 'lunch'
   const isEvening = b.block.kind === 'evening'
   const [open, setOpen] = useState(false)
@@ -235,10 +240,7 @@ function PauseBlock({ b, isNow }: { b: PlannedBlock; isNow?: boolean }) {
           {isLunch ? <Utensils size={18} aria-hidden="true" /> : <Coffee size={18} aria-hidden="true" />}
           <span style={{ flex: 1 }}>
             <span className="pause-title">{b.block.title}</span>{' '}
-            <span className="pause-time">
-              {b.block.start} to {b.block.end}
-            </span>
-            {isNow && <span className="now-pill">Now</span>}
+            <span className="pause-time">to {b.block.end}</span>
             <span className="pause-sub">{isLunch ? `Lunch boxes at ${lunch.where}, or eat out` : 'Coffee and snacks in every hall'}</span>
           </span>
           <ChevronRight size={18} aria-hidden="true" className="pause-chev" />
