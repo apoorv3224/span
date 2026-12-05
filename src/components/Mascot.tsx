@@ -1,7 +1,8 @@
 /**
  * Span's mascot: a little bridge with a face.
  * One body, always two arms (they come out from behind the body) with round hands, always the same face parts. Only the arm angles and the expression change.
- * Navy outline gives 15:1 on light backgrounds (yellow alone is 1.4:1); a white halo outside it does the same on dark ones.
+ * No outline on the arch, as in the original. A white halo keeps the navy arms and deck visible on dark backgrounds.
+ * The mascot is decorative (aria-hidden); its navy face, arms and deck carry the shape on light backgrounds.
  */
 export type Pose = 'idle' | 'wave' | 'cheer' | 'sleep'
 
@@ -25,7 +26,7 @@ export function Mascot({ pose = 'wave', size = 120, className = '' }: { pose?: P
     <svg className={`mascot pose-${pose} ${className}`} width={size} height={size * 0.75} viewBox="-4 0 128 96" aria-hidden="true" focusable="false">
       {/* White halo under everything: keeps the mascot visible on dark backgrounds too. */}
       <g className="m-halo" fill="#fff" stroke="#fff" strokeLinejoin="round">
-        <path d={BODY} strokeWidth="9" />
+        <path d={BODY} strokeWidth="6" />
         <rect x="4" y="76" width="112" height="9" rx="4.5" strokeWidth="6" />
       </g>
       <g className="m-arm m-arm-l">
@@ -41,7 +42,8 @@ export function Mascot({ pose = 'wave', size = 120, className = '' }: { pose?: P
         <circle cx={a.rh[0]} cy={a.rh[1]} r="4" fill={NAVY} />
       </g>
       <g className="m-body">
-        <path d={BODY} fill={YELLOW} stroke={NAVY} strokeWidth="3" strokeLinejoin="round" />
+        <path d={BODY} fill={YELLOW} />
+        <path d="M32 78 Q60 34 88 78" fill="none" stroke="#e9a800" strokeWidth="3" opacity=".55" />
         <g className="m-face">
           {asleep ? (
             <>
