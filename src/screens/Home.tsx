@@ -1,5 +1,5 @@
 import { Sprout, Star, X, Award, CalendarRange, Map, MessagesSquare, RotateCcw, UserRound, UsersRound, ScanLine, QrCode, ArrowRight, Coffee, Sparkles, ChevronRight } from 'lucide-react'
-import { days, isSmall, sessions, type Session } from '../lib/data'
+import { days, isSmall, sessions, type Highlight, type Session } from '../lib/data'
 import { dayById, firstChoice, planDay } from '../lib/planner'
 import { usePage } from '../lib/router'
 import { KENJI, resetAll, setState, useStore } from '../lib/store'
@@ -242,6 +242,8 @@ function DuringChi({ now }: { now: Now }) {
   const heroSession = hero && firstChoice(hero)
   const onNow = hero && toMin(hero.block.start) <= now.minutes
   const yesterday = now.dayIndex > 0 ? day : undefined
+  const [hl, setHl] = useState<Highlight | null>(null)
+  const closeHl = useCallback(() => setHl(null), [])
 
   // The day's highlights only: plenaries, special events and newcomer events. No breaks, at most 4.
   type Row = { key: string; time: string; title: string; href: string; icon: ReactNode; label: string }
@@ -336,18 +338,25 @@ function DuringChi({ now }: { now: Now }) {
       {yesterday && yesterday.highlights.length > 0 && (
         <section className="section" aria-labelledby="hl-title">
           <h2 id="hl-title">Yesterday&rsquo;s highlights</h2>
-          <div className="card">
-            <ol className="hl-list">
-              {yesterday.highlights.map((h, i) => (
-                <li key={h}>
-                  <span className="hl-num" aria-hidden="true">
-                    {i + 1}
+          <ul className="hl-cards">
+            {yesterday.highlights.map((h) => (
+              <li key={h.title}>
+                <button className="card hl-card" onClick={() => setHl(h)} aria-haspopup="dialog">
+                  <span className="hl-text">
+                    <strong>{h.title}</strong>
+                    <span className="hl-body">{h.body}</span>
                   </span>
-                  <span>{h}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
+                  <ChevronRight size={18} aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ul>
+          {hl && (
+            <Sheet title={hl.title} onClose={closeHl}>
+              {hl.where && <p className="meta">{hl.where}</p>}
+              <p className="hl-full">{hl.body}</p>
+            </Sheet>
+          )}
         </section>
       )}
     </>

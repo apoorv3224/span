@@ -1419,3 +1419,16 @@ button.pause:hover { background: #f8e6c2; }
 .share-sheet .share-note { margin: 0; }
 .share-sheet .share-actions { margin-top: 0; }
 .share-status { font-size: 0.8125rem; color: var(--new); font-weight: 600; margin: 0; }
+
+/* Yesterday's highlights: tappable cards, two-line preview, full text in a drawer */
+.hl-cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s2); }
+.hl-card { display: flex; flex-direction: row; align-items: center; gap: var(--s3); width: 100%; padding: 12px 14px; text-align: left; font: inherit; color: var(--ink); border: 1px solid var(--line); box-shadow: none; cursor: pointer; }
+.hl-card > svg { flex: none; color: var(--ink-3); }
+.hl-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.hl-text strong { font-size: 0.9375rem; line-height: 1.3; }
+.hl-body { font-size: 0.875rem; color: var(--ink-2); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hl-full { margin: 0; font-size: 1rem; line-height: 1.55; }
+/* Sheet header: long titles wrap beside the close button, never push it down */
+.sheet > .card-head { flex-wrap: nowrap; align-items: flex-start; gap: var(--s3); }
+.sheet > .card-head h2 { flex: 1; min-width: 0; padding-top: 8px; }
+.sheet > .card-head .icon-btn { flex: none; }

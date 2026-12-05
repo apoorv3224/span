@@ -136,9 +136,21 @@
    "short": "Tue",
    "label": "Tuesday 11 May",
    "highlights": [
-    "The opening keynote asked us to measure care, not clicks.",
-    "Packed room for \"Writing with AI\". Slides are online.",
-    "The welcome reception ran out of pierogies by 20:00."
+    {
+     "title": "Keynote: measure care, not clicks",
+     "body": "The opening keynote argued that HCI should judge products by how well they look after people, not by engagement. The speaker showed three projects that dropped daily-active-user targets and tracked trust and time well spent instead. The room gave a standing ovation, and the slides are now on the CHI site.",
+     "where": "Opening keynote · Spirit of Pittsburgh Ballroom"
+    },
+    {
+     "title": "A packed room for \"Writing with AI\"",
+     "body": "People stood at the back of Room 302 for the Writing with AI session. The best-discussed paper looked at how students revise when an AI suggests edits, and found they accept more but learn less. The slides and a recording are online for anyone who missed it.",
+     "where": "Papers session · Room 302"
+    },
+    {
+     "title": "The welcome reception ran out of pierogies",
+     "body": "About 3,200 people came to the welcome reception on the river terrace. The local pierogies were gone by 20:00, and the organisers promise more at the poster reception. Photos from the evening go up on the CHI site this week.",
+     "where": "Welcome reception · River terrace"
+    }
    ],
    "blocks": [
     {
@@ -201,9 +213,21 @@
    "short": "Wed",
    "label": "Wednesday 12 May",
    "highlights": [
-    "A blind traveller demo of talking maps drew a crowd.",
-    "Best-voted question: \"Who checks the AI that checks the AI?\"",
-    "Poster reception: over 600 posters in Hall A."
+    {
+     "title": "Talking maps for blind travellers",
+     "body": "A demo of talking maps let blind and low-vision visitors explore the convention centre by touch and sound. The queue stayed long all afternoon. The team is looking for testers in other cities, so stop by Hall A if you know someone.",
+     "where": "Demo · Hall A"
+    },
+    {
+     "title": "\"Who checks the AI that checks the AI?\"",
+     "body": "That was the most voted question in the live Q&A of the AI evaluation panel. The panel agreed that people still need to review the checks, and that the papers should share how they did it.",
+     "where": "Panel · Room 301"
+    },
+    {
+     "title": "Over 600 posters in Hall A",
+     "body": "The poster reception filled all of Hall A with more than 600 posters. The most visited ones were on older adults and smart homes, and on accessible data charts. Many authors have put their posters online, linked from the session pages.",
+     "where": "Poster reception · Hall A"
+    }
    ],
    "blocks": [
     {
@@ -266,9 +290,21 @@
    "short": "Thu",
    "label": "Thursday 13 May",
    "highlights": [
-    "The Bridges keynote is already the most shared talk of the week.",
-    "Repair café demo fixed 40 phones in a day.",
-    "The CHI party shuttles ran until midnight."
+    {
+     "title": "The Bridges keynote is the talk of the week",
+     "body": "Yesterday's Bridges keynote on connecting research and practice is already the most shared talk of CHI 2027. The speaker asked every lab to share one result with a practitioner this year. The recording is online.",
+     "where": "Keynote · Spirit of Pittsburgh Ballroom"
+    },
+    {
+     "title": "A repair café fixed 40 phones",
+     "body": "The repair café demo showed how people learn to fix their own devices with step-by-step guides. In one day the volunteers fixed 40 phones brought by attendees. The guides are open for anyone to reuse.",
+     "where": "Demo · Hall B"
+    },
+    {
+     "title": "Party shuttles ran until midnight",
+     "body": "The CHI party at the Carnegie Science Center went on until late, and shuttles back to the hotels ran until midnight. If you left something on a shuttle, ask at the help desk on Level 1.",
+     "where": "Social event · Carnegie Science Center"
+    }
    ],
    "blocks": [
     {
@@ -324,9 +360,21 @@
    "short": "Fri",
    "label": "Friday 14 May",
    "highlights": [
-    "Best Paper winners announced: 3 of 12 are first-time authors.",
-    "Newcomer panel tip: \"Email one person a day after CHI.\"",
-    "Live Q&A had questions in 14 languages yesterday."
+    {
+     "title": "Best Paper winners announced",
+     "body": "The Best Paper awards went to 12 papers, and 3 of them have first-time CHI authors. The winners cover accessibility, health and sustainability. The full list is on the CHI site, and the papers are open to read.",
+     "where": "Awards · Spirit of Pittsburgh Ballroom"
+    },
+    {
+     "title": "Newcomer tip: one email a day",
+     "body": "At the newcomer panel, past first-timers said the best habit after CHI is to email one person you met each day. Span suggests one follow-up a day after the conference to help with that.",
+     "where": "Newcomer panel · Room 304"
+    },
+    {
+     "title": "Questions in 14 languages",
+     "body": "The live Q&A tool took questions in 14 languages yesterday, translated on screen for the speakers. Organisers say it doubled the number of questions from people who are new to CHI.",
+     "where": "Across all sessions"
+    }
    ],
    "blocks": [
     {
