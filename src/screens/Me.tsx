@@ -45,10 +45,13 @@ export default function Me() {
         <h1 tabIndex={-1}>My profile</h1>
       </div>
       <section className="id-card" aria-label="My card, shared when people scan my code">
-        <MyAvatar />
-        <div>
-          <h2 style={{ fontSize: '1.375rem' }}>{card.name || 'No name yet'}</h2>
-          <p className="meta">{[card.role, card.org].filter(Boolean).join(', ') || 'Add what you do'}</p>
+        <div className="id-top">
+          <MyAvatar />
+          <div className="id-text">
+            <h2 className="id-name">{card.name || 'No name yet'}</h2>
+            <p className="meta">{[card.role, card.org].filter(Boolean).join(', ') || 'Add what you do'}</p>
+            {card.from && <p className="meta id-from">{card.from}</p>}
+          </div>
         </div>
         {(card.openToWork || prefs.firstChi || card.linkedin) && (
           <div className="chips">

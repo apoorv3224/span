@@ -1593,3 +1593,21 @@ button.pause:hover { background: #f8e6c2; }
 .unlocked-mascot { flex: none; }
 .success-actions { width: auto; align-self: stretch; }
 .success-steps { align-self: stretch; width: auto; }
+
+/* Profile cards: soft yellow like the agenda's plan note. Avatar on the left, name and work beside it, chips below. */
+.id-card, .id-card.person-id { background: #fff7dc; border: 1px solid #f1dfa3; color: var(--ink); padding: var(--s4) var(--s4) var(--s4); gap: var(--s3); border-radius: 24px; }
+.id-card .meta { color: var(--ink-2); }
+.id-top { display: flex; align-items: center; gap: var(--s3); }
+.id-top .avatar, .id-card.person-id .person-photo, .id-card .person-photo-wrap .avatar { width: 72px; height: 72px; font-size: 1.375rem; flex: none; border-radius: 50%; border: 0; }
+.person-photo-wrap { flex: none; }
+.id-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.id-name { font-size: 1.25rem; font-weight: 650; line-height: 1.2; margin: 0; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.id-text .meta { margin: 0; font-size: 0.875rem; line-height: 1.35; }
+.id-card .chips { gap: 6px; }
+.id-card .chip-link { background: #fff; border-color: #f1dfa3; color: var(--accent-ink); }
+.id-card .tag-new, .id-card .tag-work { background: #fff; }
+.id-card .chips .tag, .id-card .chips .chip { font-size: 0.8125rem; padding: 4px 10px; min-height: 30px; gap: 4px; }
+.id-card .chips .tag svg { width: 14px; height: 14px; }
+.id-card, .id-card.person-id { padding: 14px; }
+.id-card .chips .tag, .id-card .chips .chip { padding: 4px 9px; }
+.id-card .chips .tag, .id-card .chips .chip { padding: 4px 8px; font-size: 0.78rem; }

@@ -5,15 +5,18 @@ import { Avatar, OpenToWork } from './ui'
 const DASH = <span className="meta" aria-label="Not shared">-</span>
 
 /** Someone else's card, laid out like My profile: a big photo or initials, then every profile field. Missing fields show a dash. */
-export function PersonProfile({ c, showName = false }: { c: Card; showName?: boolean }) {
+export function PersonProfile({ c, showName = true }: { c: Card; showName?: boolean }) {
   const linkedinLabel = c.linkedin?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
   return (
     <>
       <section className="id-card person-id" aria-label={`${c.name}'s card`}>
-        {c.photo ? <img className="avatar avatar-photo person-photo" src={c.photo} alt={`Photo of ${c.name}`} /> : <span className="person-photo-wrap"><Avatar name={c.name} /></span>}
-        <div>
-          {showName && <p className="person-name">{c.name}</p>}
-          <p className="meta">{[c.role, c.org].filter(Boolean).join(', ') || 'No details shared'}</p>
+        <div className="id-top">
+          {c.photo ? <img className="avatar avatar-photo person-photo" src={c.photo} alt={`Photo of ${c.name}`} /> : <span className="person-photo-wrap"><Avatar name={c.name} /></span>}
+          <div className="id-text">
+            {showName && <p className="id-name">{c.name}</p>}
+            <p className="meta">{[c.role, c.org].filter(Boolean).join(', ') || 'No details shared'}</p>
+            {c.from && <p className="meta id-from">{c.from}</p>}
+          </div>
         </div>
         {(c.openToWork || c.firstChi || c.linkedin) && (
           <div className="chips">
