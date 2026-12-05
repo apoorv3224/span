@@ -1326,3 +1326,9 @@ button.pause:hover { background: #f8e6c2; }
 .rest-card .reason { font-size: 0.8125rem; }
 .plenary-card .meta, .slot .card-big .meta, .slot .card-new .meta { font-size: 0.8125rem; }
 .plenary-card .block-foot .link-btn { color: var(--ink-2); font-size: 0.8125rem; font-weight: 600; }
+/* Narrower wizard column; the end time stays for screen readers only */
+.timeline .slot { padding-left: 48px; min-height: 48px; }
+.timeline .slot > .slot-time { width: 40px; }
+.slot-dot { width: 40px; height: 40px; font-size: 0.75rem; }
+.timeline .slot::before { left: 19px; top: 44px; }
+.timeline .slot-time .to { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
