@@ -1,6 +1,6 @@
 import { useCallback, useState, type ReactNode } from 'react'
 import {
-  ArrowUpRight, Bus, CalendarCheck, CalendarDays, CalendarRange, Check, ChevronRight, Coffee, Footprints, Gift, Info, Landmark, ListChecks, Lock, MapPin, MessagesSquare, Mic, Sprout, UsersRound, UserRoundPen, Utensils,
+  ArrowUpRight, Bus, CalendarCheck, CalendarDays, CalendarRange, Check, ChevronRight, Coffee, Footprints, Gift, PartyPopper, Info, Landmark, ListChecks, Lock, MapPin, MessagesSquare, Mic, Sprout, UsersRound, UserRoundPen, Utensils,
 } from 'lucide-react'
 import { OFFICIAL_ATTENDEES, OFFICIAL_SITE, VENUE } from '../lib/mine'
 import { useStore, type State } from '../lib/store'
@@ -189,7 +189,7 @@ export function SurpriseUnlocked({ onSeeTasks }: { onSeeTasks?: () => void }) {
   return (
     <section className="reward-unlocked" aria-labelledby="unlocked-title">
       <span className="reward-gift" aria-hidden="true">
-        <Gift size={24} />
+        <PartyPopper size={24} />
       </span>
       <div className="reward-text">
         <h2 id="unlocked-title">You&rsquo;ve unlocked a surprise at CHI</h2>
