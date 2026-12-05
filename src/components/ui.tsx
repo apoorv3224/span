@@ -66,7 +66,7 @@ export function SmallRoomWarning() {
   )
 }
 
-const avatarColours = ['var(--accent)', 'var(--green)', 'var(--text)', 'var(--text-2)', 'var(--gold)']
+const avatarColours = ['#4436c9', '#0b6b45', '#9c3215', '#5f6573', '#7a4e00']
 export function Avatar({ name, i = 0 }: { name: string; i?: number }) {
   const initials = name
     .split(' ')

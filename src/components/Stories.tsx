@@ -12,7 +12,7 @@ const GROUPS: Group[] = [
     id: 'news',
     name: 'Updates',
     icon: <Megaphone size={26} />,
-    bg: 'var(--gold-tint)',
+    bg: 'linear-gradient(160deg, #fdd65c 0%, #fdc52c 100%)',
     darkText: true,
     stories: [
       { kicker: 'Room change', title: 'Haptics papers move to Room 315', body: 'The 14:00 session moves one floor up. Same time, more seats.' },
@@ -24,7 +24,7 @@ const GROUPS: Group[] = [
     id: 'keynote',
     name: 'Keynote',
     icon: <Mic size={26} />,
-    bg: 'var(--accent)',
+    bg: 'linear-gradient(160deg, #4436c9 0%, #1d1670 100%)',
     stories: [
       { kicker: 'Today, 09:00', title: 'Opening keynote in the Ballroom', body: 'Doors open 08:30. Live captions on the big screens and in the app.', cta: { label: 'See today’s plan', href: '#/agenda' } },
       { kicker: 'Tip', title: 'Sit near the front left', body: 'That side has the reserved seats for wheelchair users and the sign language interpreters.' },
@@ -34,7 +34,7 @@ const GROUPS: Group[] = [
     id: 'highlights',
     name: 'Highlights',
     icon: <Sparkles size={26} />,
-    bg: 'var(--green)',
+    bg: 'linear-gradient(160deg, #0b6b45 0%, #06402a 100%)',
     stories: [
       { kicker: 'Yesterday', title: '3,200 people at the welcome reception', body: 'The river terrace was full until late. Photos go up on the CHI site.' },
       { kicker: 'Best paper', title: 'Talking maps for blind travellers', body: 'An honourable mention for route previews in busy stations. Talk on Wednesday at 14:34.' },
@@ -45,7 +45,7 @@ const GROUPS: Group[] = [
     id: 'meet',
     name: 'Networking',
     icon: <UsersRound size={26} />,
-    bg: 'var(--text)',
+    bg: 'linear-gradient(160deg, #c2410c 0%, #7c2d12 100%)',
     stories: [
       { kicker: 'Today, 12:45', title: 'Newcomer lunch meet-up', body: 'Room 306. Sit with a mentor and five other first-timers.' },
       { kicker: 'Scan to network', title: 'Met someone? Scan their badge', body: 'Save their card in a second and add a note so you remember them.', cta: { label: 'Open the scanner', href: '#/scan/camera' } },
@@ -55,7 +55,7 @@ const GROUPS: Group[] = [
     id: 'break',
     name: 'Breaks',
     icon: <Coffee size={26} />,
-    bg: 'var(--gold)',
+    bg: 'linear-gradient(160deg, #6b4f3a 0%, #3b2a1e 100%)',
     stories: [
       { kicker: '10:30 and 15:45', title: 'Coffee in every hall', body: 'Quiet room on Level 3 if you need a break from the crowd.' },
     ],
@@ -64,7 +64,7 @@ const GROUPS: Group[] = [
     id: 'pgh',
     name: 'Pittsburgh',
     icon: <Landmark size={26} />,
-    bg: 'var(--text)',
+    bg: 'linear-gradient(160deg, #14161b 0%, #3a3d47 100%)',
     stories: [
       { kicker: 'Tonight', title: 'Ride the Duquesne Incline at sunset', body: 'The best view of the three rivers. A 15 minute ride from the venue.' },
       { kicker: 'Photo walk', title: 'Share your CHI photos', body: 'Tag them #CHI2027. The best ones go in the closing slideshow.' },
@@ -92,7 +92,7 @@ export function Stories() {
               <li key={g.id}>
                 <button className={`story-dot${isSeen ? ' seen' : ''}`} onClick={() => setOpen(GROUPS.indexOf(g))} aria-haspopup="dialog">
                   <span className="story-ring" aria-hidden="true">
-                    <span className="story-face" style={{ background: g.bg, color: g.darkText ? 'var(--text)' : 'var(--white)' }}>
+                    <span className="story-face" style={{ background: g.bg, color: g.darkText ? '#14161b' : '#fff' }}>
                       {g.icon}
                     </span>
                   </span>

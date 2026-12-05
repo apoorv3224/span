@@ -8,9 +8,6 @@ import { RESUME_KEY, useStore } from '../lib/store'
 import { MyAvatar, OpenToWork } from '../components/ui'
 
 /** My code: a QR that carries only my small card. Drawn on the phone, never uploaded. */
-/** The QR library needs real colour values, so read them from the design tokens in styles.css. */
-const cssColour = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
-
 export default function MyCode() {
   usePage('My code')
   const card = useStore((s) => s.card)
@@ -37,7 +34,7 @@ export default function MyCode() {
   }
 
   useEffect(() => {
-    QRCode.toString(encodeCard(card), { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: cssColour('--text'), light: cssColour('--white') } }).then(setSvg)
+    QRCode.toString(encodeCard(card), { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#14161b', light: '#ffffff' } }).then(setSvg)
   }, [card])
 
   /** Share the QR as an image with the phone's share sheet, or download it where sharing files isn't supported. */
