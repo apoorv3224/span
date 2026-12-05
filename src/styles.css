@@ -1014,3 +1014,16 @@ a.reward-step:hover strong { text-decoration: underline; }
 .pick-check { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--ink-3); }
 .pick-card[aria-pressed='true'] .pick-check { background: var(--accent); color: #fff; }
 @media (prefers-reduced-motion: reduce) { .pick-card { transition: none; } }
+
+/* People and labs step: two-column suggestions, segmented switch with buttons */
+.seg button { min-height: 44px; border: 0; border-radius: var(--pill); background: none; font: inherit; font-weight: 600; font-size: 0.9375rem; color: var(--ink-2); cursor: pointer; }
+.seg button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.mini-pick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+.mini-pick { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; padding: var(--s3); border: 0; border-radius: var(--r-md); background: var(--surface); box-shadow: 0 1px 2px rgba(20,22,27,0.05), 0 2px 8px rgba(20,22,27,0.04); font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.mini-pick[aria-pressed='true'] { background: var(--accent-soft); }
+.mini-pick-top { display: flex; width: 100%; align-items: center; justify-content: space-between; margin-bottom: var(--s1); }
+.mini-pick .pick-icon { width: 32px; height: 32px; }
+.mini-pick strong { font-weight: 600; font-size: 0.9375rem; line-height: 1.25; overflow-wrap: anywhere; }
+.mini-pick .pick-sub { font-size: 0.8125rem; line-height: 1.3; }
+.mini-pick[aria-pressed='true'] .pick-check { background: var(--accent); color: #fff; }
+.search-picker { display: flex; flex-direction: column; gap: var(--s2); }
