@@ -1133,8 +1133,6 @@ a.reward-step:hover strong { text-decoration: underline; }
   .logo-tag { animation: rise-in 0.5s 1.4s ease-out both; }
   .logo-foot { animation: fade-in 0.6s 1.8s ease-out both; }
   .logo-mascot .m-arm-l { transform-origin: 100% 0%; animation: arm-in 0.2s 0.8s ease-out both; }
-  .logo-mascot .m-eyes { transform-origin: center; animation: blink 0.22s 2.2s ease-in-out; }
-  @keyframes blink { 50% { transform: scaleY(0.1); } }
   @keyframes wave-l { from { transform: rotate(0deg); } to { transform: rotate(28deg); } }
   @keyframes glow-in { from { opacity: 0; scale: 0.6; } }
   @keyframes deck-in { from { transform: scaleX(0); } }

@@ -1,7 +1,7 @@
 /**
  * Span's mascot: a little bridge with a face.
- * One body, always two arms (they come out from behind the body) with round hands, always the same face parts. Only the arm angles and the expression change.
- * No outline on the arch, as in the original. A white halo keeps the navy arms and deck visible on dark backgrounds.
+ * One body, always two arms (they come out from behind the body) with round hands, always the same face: closed happy eyes, smile, cheeks. Only the arm angles and the expression change.
+ * No outline on the arch, as in the original. On dark backgrounds pass halo for a white edge round the navy parts.
  * The mascot is decorative (aria-hidden); its navy face, arms and deck carry the shape on light backgrounds.
  */
 export type Pose = 'idle' | 'wave' | 'cheer' | 'sleep'
@@ -19,25 +19,28 @@ const ARMS: Record<Pose, { l: string; r: string; lh: [number, number]; rh: [numb
   sleep: { l: 'M25 58 Q13 60 9 69', r: 'M95 58 Q107 60 111 69', lh: [9, 69], rh: [111, 69] },
 }
 
-export function Mascot({ pose = 'wave', size = 120, className = '' }: { pose?: Pose; size?: number; className?: string }) {
+/** halo: a white edge for dark backgrounds. Off on light ones, to keep the original look. */
+export function Mascot({ pose = 'wave', size = 120, className = '', halo = false }: { pose?: Pose; size?: number; className?: string; halo?: boolean }) {
   const a = ARMS[pose]
   const asleep = pose === 'sleep'
   return (
     <svg className={`mascot pose-${pose} ${className}`} width={size} height={size * 0.75} viewBox="-4 0 128 96" aria-hidden="true" focusable="false">
       {/* White halo under everything: keeps the mascot visible on dark backgrounds too. */}
+      {halo && (
       <g className="m-halo" fill="#fff" stroke="#fff" strokeLinejoin="round">
         <path d={BODY} strokeWidth="6" />
         <rect x="4" y="76" width="112" height="9" rx="4.5" strokeWidth="6" />
       </g>
+      )}
       <g className="m-arm m-arm-l">
-        <path d={a.l} stroke="#fff" strokeWidth="10" fill="none" strokeLinecap="round" />
-        <circle cx={a.lh[0]} cy={a.lh[1]} r="7" fill="#fff" />
+        {halo && <path d={a.l} stroke="#fff" strokeWidth="10" fill="none" strokeLinecap="round" />}
+        {halo && <circle cx={a.lh[0]} cy={a.lh[1]} r="7" fill="#fff" />}
         <path d={a.l} stroke={NAVY} strokeWidth="4" fill="none" strokeLinecap="round" />
         <circle cx={a.lh[0]} cy={a.lh[1]} r="4" fill={NAVY} />
       </g>
       <g className="m-arm m-arm-r">
-        <path d={a.r} stroke="#fff" strokeWidth="10" fill="none" strokeLinecap="round" />
-        <circle cx={a.rh[0]} cy={a.rh[1]} r="7" fill="#fff" />
+        {halo && <path d={a.r} stroke="#fff" strokeWidth="10" fill="none" strokeLinecap="round" />}
+        {halo && <circle cx={a.rh[0]} cy={a.rh[1]} r="7" fill="#fff" />}
         <path d={a.r} stroke={NAVY} strokeWidth="4" fill="none" strokeLinecap="round" />
         <circle cx={a.rh[0]} cy={a.rh[1]} r="4" fill={NAVY} />
       </g>
@@ -53,26 +56,23 @@ export function Mascot({ pose = 'wave', size = 120, className = '' }: { pose?: P
             </>
           ) : (
             <>
-              <g className="m-eyes">
-                <ellipse cx="50" cy="42" rx="3.2" ry="4" fill={NAVY} />
-                <ellipse cx="70" cy="42" rx="3.2" ry="4" fill={NAVY} />
-                <circle cx="51.2" cy="40.4" r="1.2" fill="#fff" />
-                <circle cx="71.2" cy="40.4" r="1.2" fill="#fff" />
-              </g>
+              {/* Closed, happy eyes: the original look. */}
+              <path d="M47 40 q4 -5 8 0" stroke={NAVY} strokeWidth="3" fill="none" strokeLinecap="round" />
+              <path d="M65 40 q4 -5 8 0" stroke={NAVY} strokeWidth="3" fill="none" strokeLinecap="round" />
               {pose === 'cheer' ? (
-                <path d="M54 49 q6 7 12 0 Z" fill={NAVY} stroke={NAVY} strokeWidth="2" strokeLinejoin="round" />
+                <path d="M54 47 q6 7 12 0 Z" fill={NAVY} stroke={NAVY} strokeWidth="2" strokeLinejoin="round" />
               ) : (
-                <path d="M54 49 q6 5 12 0" stroke={NAVY} strokeWidth="3" fill="none" strokeLinecap="round" />
+                <path d="M54 47 q6 5 12 0" stroke={NAVY} strokeWidth="3" fill="none" strokeLinecap="round" />
               )}
             </>
           )}
-          <circle className="m-blush" cx="42" cy="49" r="3.5" fill={BLUSH} opacity=".85" />
-          <circle className="m-blush" cx="78" cy="49" r="3.5" fill={BLUSH} opacity=".85" />
+          <circle className="m-blush" cx="43" cy="47" r="3.5" fill={BLUSH} opacity=".85" />
+          <circle className="m-blush" cx="77" cy="47" r="3.5" fill={BLUSH} opacity=".85" />
         </g>
       </g>
       <rect className="m-deck" x="4" y="76" width="112" height="9" rx="4.5" fill={NAVY} />
       {asleep && (
-        <g fill={NAVY} stroke="#fff" strokeWidth="3" paintOrder="stroke" strokeLinejoin="round" fontWeight="800" fontFamily="inherit" className="m-z">
+        <g fill={NAVY} stroke={halo ? '#fff' : 'none'} strokeWidth="3" paintOrder="stroke" strokeLinejoin="round" fontWeight="800" fontFamily="inherit" className="m-z">
           <text x="84" y="30" fontSize="13">z</text>
           <text x="95" y="19" fontSize="10">z</text>
           <text x="103" y="10" fontSize="8">z</text>
