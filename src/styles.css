@@ -1633,3 +1633,6 @@ button.pause:hover { background: #f8e6c2; }
 .bridge-card .bridge-mascot { align-self: center; }
 .bridge-card h2, .bridge-card p { text-align: center; }
 .bridge-card p { font-size: 0.875rem; margin: 0 0 var(--s1); }
+
+.reward-mascot, .unlocked-mascot { flex: none; margin-left: -6px; }
+.reward-top { gap: var(--s2); }

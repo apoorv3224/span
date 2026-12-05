@@ -1,6 +1,6 @@
 import { useCallback, useState, type ReactNode } from 'react'
 import {
-  ArrowUpRight, Bus, CalendarCheck, CalendarRange, Check, ChevronRight, Coffee, Footprints, Gift, Info, Landmark, ListChecks, Map as MapIcon, Lock, MapPin, MessagesSquare, Mic, Sprout, UsersRound, UserRoundPen, Utensils,
+  ArrowUpRight, Bus, CalendarCheck, CalendarRange, Check, ChevronRight, Coffee, Footprints, Info, Landmark, ListChecks, Map as MapIcon, Lock, MapPin, MessagesSquare, Mic, Sprout, UsersRound, UserRoundPen, Utensils,
 } from 'lucide-react'
 import { OFFICIAL_ATTENDEES, OFFICIAL_SITE, VENUE } from '../lib/mine'
 import { useStore, type State } from '../lib/store'
@@ -181,7 +181,7 @@ function ProgressRing({ count, total }: { count: number; total: number }) {
 export function SurpriseUnlocked({ onSeeTasks }: { onSeeTasks?: () => void }) {
   return (
     <section className="reward-unlocked" aria-labelledby="unlocked-title">
-      <Mascot pose="cheer" size={72} className="unlocked-mascot" />
+      <Mascot pose="gift" size={84} className="unlocked-mascot" />
       <div className="reward-text">
         <h2 id="unlocked-title">You&rsquo;ve unlocked a surprise at CHI</h2>
         <p className="meta">Pick it up at the reception desk.</p>
@@ -204,9 +204,7 @@ function RewardTasks() {
   return (
     <section className="reward" aria-labelledby="reward-title">
       <div className="reward-top">
-        <span className="reward-gift" aria-hidden="true">
-          <Gift size={26} />
-        </span>
+        <Mascot pose="gift" size={84} className="reward-mascot" />
         <div className="reward-text">
           <h2 id="reward-title">Unlock a surprise at CHI</h2>
           <p className="meta">Finish 4 steps before CHI starts.</p>
