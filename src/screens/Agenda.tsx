@@ -93,7 +93,7 @@ export default function Agenda({ dayId }: { dayId?: string }) {
         <div className="agenda-actions">
           {!fresh && (
             <a className="btn-redo" href="#/plan">
-              Redo my plan
+              <RotateCcw size={16} aria-hidden="true" /> Redo plan
             </a>
           )}
           <button className="icon-btn" onClick={() => setSharing(true)} aria-haspopup="dialog" aria-label="Share or save your plan as an image">
