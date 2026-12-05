@@ -1,27 +1,28 @@
 import { useEffect, useState } from 'react'
-import { Download, Share2 } from 'lucide-react'
+import { CalendarPlus, Download, Share2 } from 'lucide-react'
 import { Sheet } from './Sheet'
 import { days } from '../lib/data'
 import { planDay, type PlannedBlock } from '../lib/planner'
 import { useStore } from '../lib/store'
 
-type Row = { time: string; title: string; sub: string; kind: 'pick' | 'plenary' | 'break' | 'rest' }
+type Row = { time: string; end: string; title: string; sub: string; alt?: string[]; kind: 'pick' | 'plenary' | 'break' | 'rest' }
 
 function rowsFor(blocks: PlannedBlock[]): Row[] {
   const out: Row[] = []
   for (const b of blocks) {
     const time = b.block.start
+    const end = b.block.end
     if (b.block.kind === 'break' || b.block.kind === 'lunch') {
-      out.push({ time, title: b.block.title ?? (b.block.kind === 'lunch' ? 'Lunch' : 'Coffee break'), sub: '', kind: 'break' })
+      out.push({ time, end, title: b.block.title ?? (b.block.kind === 'lunch' ? 'Lunch' : 'Coffee break'), sub: '', kind: 'break' })
       continue
     }
     if (b.block.kind === 'evening') {
-      for (const s of b.extras) out.push({ time, title: s.title, sub: s.room, kind: 'pick' })
+      for (const s of b.extras) out.push({ time, end, title: s.title, sub: s.room, kind: 'pick' })
       continue
     }
-    if (b.rest) out.push({ time, title: 'Slot off, a breather', sub: '', kind: 'rest' })
-    else if (b.plenary) out.push({ time, title: b.plenary.title, sub: b.plenary.room, kind: 'plenary' })
-    else if (b.options[0]) out.push({ time, title: b.options[0].session.title, sub: b.options[0].session.room, kind: 'pick' })
+    if (b.rest) out.push({ time, end, title: 'Slot off, a breather', sub: '', kind: 'rest' })
+    else if (b.plenary) out.push({ time, end, title: b.plenary.title, sub: b.plenary.room, kind: 'plenary' })
+    else if (b.options[0]) out.push({ time, end, title: b.options[0].session.title, sub: b.options[0].session.room, alt: b.options.slice(1).map((o) => o.session.title), kind: 'pick' })
   }
   return out
 }
@@ -102,7 +103,9 @@ async function drawDay(dayLabel: string, rows: Row[]): Promise<Blob | null> {
   const heights = rows.map((r) => {
     ctx.font = `700 38px ${font}`
     const n = wrap(ctx, r.title, W - P * 2 - 200, 2).length
-    return 40 + n * 48 + (r.sub ? 44 : 0) + 24
+    ctx.font = `500 28px ${font}`
+    const a = r.alt?.length ? wrap(ctx, `Backups: ${r.alt.join(' · ')}`, W - P * 2 - 200, 2).length : 0
+    return 40 + n * 48 + (r.sub ? 44 : 0) + a * 38 + (a ? 8 : 0) + 24
   })
   const H = 380 + heights.reduce((a, b) => a + b, 0) + 150
   c.width = W
@@ -161,10 +164,18 @@ async function drawDay(dayLabel: string, rows: Row[]): Promise<Blob | null> {
     ctx.font = `${r.kind === 'break' || r.kind === 'rest' ? 600 : 700} 38px ${font}`
     const lines = wrap(ctx, r.title, W - tx - P, 2)
     lines.forEach((l, n) => ctx.fillText(l, tx, y + 30 + n * 48))
+    let ly = y + 30 + lines.length * 48 + 4
     if (r.sub) {
       ctx.fillStyle = '#5f6573'
       ctx.font = `500 30px ${font}`
-      ctx.fillText(r.sub, tx, y + 30 + lines.length * 48 + 4)
+      ctx.fillText(r.sub, tx, ly)
+      ly += 44
+    }
+    if (r.alt?.length) {
+      // backups: quieter than the 1st choice
+      ctx.fillStyle = '#8a8f9a'
+      ctx.font = `500 28px ${font}`
+      wrap(ctx, `Backups: ${r.alt.join(' · ')}`, W - tx - P, 2).forEach((l, n) => ctx.fillText(l, tx, ly + 4 + n * 38))
     }
     y += h
   })
@@ -178,6 +189,39 @@ async function drawDay(dayLabel: string, rows: Row[]): Promise<Blob | null> {
   ctx.fillText(tag, W - P - ctx.measureText(tag).width, H - 60)
 
   return new Promise((res) => c.toBlob(res, 'image/png'))
+}
+
+const isIOS = typeof navigator !== 'undefined' && /iP(hone|ad|od)/.test(navigator.userAgent)
+const pad = (n: number) => String(n).padStart(2, '0')
+/** Pittsburgh in May is UTC-4 (EDT). Writes a UTC time for the calendar file. */
+function utc(date: string, hhmm: string) {
+  const [y, m, d] = date.split('-').map(Number)
+  const [h, mi] = hhmm.split(':').map(Number)
+  const t = new Date(Date.UTC(y, m - 1, d, h + 4, mi))
+  return `${t.getUTCFullYear()}${pad(t.getUTCMonth() + 1)}${pad(t.getUTCDate())}T${pad(t.getUTCHours())}${pad(t.getUTCMinutes())}00Z`
+}
+const esc = (v: string) => v.replace(/\\/g, '\\\\').replace(/[,;]/g, (c) => `\\${c}`).replace(/\n/g, '\\n')
+
+/** A calendar file (.ics) with one event per planned session. Phones open it in Apple Calendar or Google Calendar. */
+function icsFor(date: string, dayId: string, rows: Row[]): string {
+  const stamp = utc('2026-12-05', '00:00')
+  const ev = rows
+    .filter((r) => r.kind === 'pick' || r.kind === 'plenary')
+    .map((r, i) => {
+      const desc = [r.alt?.length ? `Backups: ${r.alt.join(', ')}` : '', 'Planned with Span'].filter(Boolean).join('\n')
+      return [
+        'BEGIN:VEVENT',
+        `UID:span-${dayId}-${r.time.replace(':', '')}-${i}@span.chi2027`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART:${utc(date, r.time)}`,
+        `DTEND:${utc(date, r.end)}`,
+        `SUMMARY:${esc(r.title)}`,
+        `LOCATION:${esc(`${r.sub}, David L. Lawrence Convention Center, Pittsburgh`)}`,
+        `DESCRIPTION:${esc(desc)}`,
+        'END:VEVENT',
+      ].join('\r\n')
+    })
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Span//CHI 2027//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:CHI 2027', ...ev, 'END:VCALENDAR'].join('\r\n')
 }
 
 /** Share or save one day of the plan as an image. Drawn on the phone; nothing is uploaded. */
@@ -225,7 +269,7 @@ export function ShareSheet({ dayId, onClose }: { dayId: string; onClose: () => v
 
   return (
     <Sheet title="Share your plan" onClose={onClose}>
-      <p className="meta">Pick a day. Span makes an image of it on your phone, ready to share or save.</p>
+      <p className="meta">Pick a day to share as an image or add to your calendar.</p>
       <div className="share-days" role="group" aria-label="Day to share">
         {list.map((d) => (
           <button key={d.id} className="chip" aria-pressed={d.id === day.id} onClick={() => setSel(d.id)}>
@@ -237,15 +281,26 @@ export function ShareSheet({ dayId, onClose }: { dayId: string; onClose: () => v
         {img ? <img src={img.url} alt={`Your plan for ${day.label}: ${summary}.`} /> : <p className="meta">Making the image…</p>}
       </div>
       <div className="share-actions">
-        {canShare && (
+        {canShare ? (
           <button className="btn btn-dark" onClick={share}>
             <Share2 size={18} aria-hidden="true" /> Share image
           </button>
+        ) : (
+          <a className="btn btn-dark" href={img?.url} download={name} aria-disabled={!img} onClick={() => setMsg(`Saved ${day.label} as an image.`)}>
+            <Download size={18} aria-hidden="true" /> Save image
+          </a>
         )}
-        <a className={`btn ${canShare ? 'btn-soft' : 'btn-dark'}`} href={img?.url} download={name} aria-disabled={!img} onClick={() => setMsg(`Saved ${day.label} as an image.`)}>
-          <Download size={18} aria-hidden="true" /> Download {day.short}
+        <a
+          className="btn btn-soft"
+          href={`data:text/calendar;charset=utf-8,${encodeURIComponent(icsFor(day.date, day.id, rows))}`}
+          // iPhone opens the file straight in Calendar; elsewhere it downloads and opens in the calendar app
+          download={isIOS ? undefined : `chi-2027-${day.id}.ics`}
+          onClick={() => setMsg(`Calendar file for ${day.label} ready. Open it to add the sessions.`)}
+        >
+          <CalendarPlus size={18} aria-hidden="true" /> Add to calendar
         </a>
       </div>
+      <p className="meta share-note">Add to calendar puts your 1st choices for {day.short} in your phone&rsquo;s calendar, with backups in the notes.</p>
       <p className="sr-only" role="status">
         {msg}
       </p>

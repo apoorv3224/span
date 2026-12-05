@@ -1368,3 +1368,5 @@ button.pause:hover { background: #f8e6c2; }
 .scanned-teaser { flex-direction: row; align-items: center; justify-content: flex-start; }
 .scan-who .scan-text .chip { align-self: flex-start; margin-top: 4px; }
 .scan-who .scan-text .tag-work { align-self: flex-start; width: auto; margin-top: 4px; color: var(--new); font-size: 0.75rem; }
+.share-note { font-size: 0.8125rem; margin-top: var(--s2); }
+.share-actions .btn { white-space: nowrap; padding: 0 10px; font-size: 0.9375rem; }
