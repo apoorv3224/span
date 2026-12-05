@@ -1221,3 +1221,7 @@ a.reward-step:hover strong { text-decoration: underline; }
 .explore a > span { display: flex; flex-direction: column; gap: 2px; }
 .explore a > span > span { color: var(--ink-2); }
 .brand-mascot { display: block; flex: none; margin: -4px 0; }
+/* Breaks: warm, open-for-business tint instead of grey (team meeting) */
+.pause { background: #fcefd6; color: #5a4a2e; }
+.pause > svg { color: #b26b00; }
+.pause .pause-time, .pause .pause-sub { color: #5a4a2e; }
