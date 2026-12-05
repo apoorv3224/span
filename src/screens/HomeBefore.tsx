@@ -382,10 +382,10 @@ function PittsburghSheet({ onClose }: { onClose: () => void }) {
 
 /* ---------- Discord and About CHI ---------- */
 
-export function DiscordSheet({ onClose }: { onClose: () => void }) {
+export function DiscordSheet({ onClose, after = false }: { onClose: () => void; after?: boolean }) {
   return (
-    <Sheet title="Discord groups to join" onClose={onClose}>
-      <p className="meta">Meet people before you land. Most CHI chat happens on the conference Discord.</p>
+    <Sheet title={after ? 'Your communities carry on' : 'Discord groups to join'} onClose={onClose}>
+      <p className="meta">{after ? 'The conference Discord stays open after CHI. Keep talking to the people and topics you found this week.' : 'Meet people before you land. Most CHI chat happens on the conference Discord.'}</p>
       <ul className="how-list">
         <Row icon={<MessagesSquare size={20} />} title="CHI 2027 conference server">
           Announcements, room changes and a channel for every track.
@@ -396,12 +396,18 @@ export function DiscordSheet({ onClose }: { onClose: () => void }) {
         <Row icon={<UsersRound size={20} />} title="Your topic channels">
           Accessibility, AI, health, games and more. Find people who work on what you do.
         </Row>
-        <Row icon={<MapPin size={20} />} title="Pittsburgh locals and roommates">
-          Share rides from the airport, find roommates and dinner plans.
-        </Row>
+        {after ? (
+          <Row icon={<MessagesSquare size={20} />} title="Jobs and collaborations">
+            Internships, postdocs and people looking for co-authors.
+          </Row>
+        ) : (
+          <Row icon={<MapPin size={20} />} title="Pittsburgh locals and roommates">
+            Share rides from the airport, find roommates and dinner plans.
+          </Row>
+        )}
       </ul>
       <p className="footnote" style={{ textAlign: 'left' }}>
-        Demo info. Invite links come from the organisers closer to May, on the official site.
+        {after ? 'Demo info. Invite links are on the official site.' : 'Demo info. Invite links come from the organisers closer to May, on the official site.'}
       </p>
       <External href={OFFICIAL_SITE} className="btn btn-dark">
         Get invite links on the CHI site

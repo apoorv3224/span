@@ -61,6 +61,8 @@ export type State = {
   words?: Record<string, string>
   /** Last day: speakers the user marked as thanked. */
   thanked?: string[]
+  /** After CHI: yes, ask me next year to meet a first-timer. */
+  bridge?: boolean
 }
 
 export const KENJI: Card = {
