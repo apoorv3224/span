@@ -152,11 +152,6 @@ export default function Agenda({ dayId }: { dayId?: string }) {
 
       <section id="day-panel" role="tabpanel" aria-labelledby={`tab-${day.id}`}>
         <h2 className="sr-only">{day.label}</h2>
-        {attending && (
-          <p className="day-summary">
-            <strong>{day.label}</strong> · {daySummary(blocks)}
-          </p>
-        )}
         {!attending ? (
           <div className="card empty">
             <CalendarX size={26} aria-hidden="true" />
@@ -192,17 +187,6 @@ export default function Agenda({ dayId }: { dayId?: string }) {
 }
 
 type Change = (key: string, fn: (e: BlockEdit) => BlockEdit, msg: string) => void
-
-function daySummary(blocks: PlannedBlock[]) {
-  const sessions = blocks.filter((b) => b.block.kind === 'session')
-  const big = sessions.filter((b) => b.plenary).length
-  const off = sessions.filter((b) => !b.plenary && b.rest).length
-  const planned = sessions.filter((b) => !b.plenary && !b.rest && b.options.length).length
-  const parts = [`${planned} ${planned === 1 ? 'slot' : 'slots'} planned`]
-  if (off) parts.push(`${off} off`)
-  if (big) parts.push(`${big} ${big === 1 ? 'plenary' : 'plenaries'}`)
-  return parts.join(' · ')
-}
 
 function Slot({ b, prefs, isNow, change }: { b: PlannedBlock; prefs: Prefs; isNow: boolean; change: Change }) {
   const isPause = b.block.kind === 'lunch' || b.block.kind === 'break'
@@ -315,7 +299,7 @@ function ExtraCard({ s }: { s: Session }) {
 }
 
 function SessionBlock({ b, prefs, change }: { b: PlannedBlock; prefs: Prefs; change: Change }) {
-  const [open, setOpen] = useState<string | null>(null)
+  const [open, setOpen] = useState(false)
   const [picking, setPicking] = useState(false)
 
   if (b.rest) {
@@ -325,7 +309,14 @@ function SessionBlock({ b, prefs, change }: { b: PlannedBlock; prefs: Prefs; cha
           <Mascot pose="sleep" size={76} className="rest-mascot" />
           <div>
             <h3>{b.autoRest ? 'We saved you a breather' : 'Slot off. Enjoy the rest.'}</h3>
-            <p className="meta">We&rsquo;ll send a 2-minute summary of what you skip.</p>
+            {b.restWhy ? (
+              <span className="reason">
+                <Sparkles size={14} aria-hidden="true" />
+                {b.restWhy === 'nomatch' ? 'Nothing at this time matches your topics' : 'You have back-to-back sessions before this'}
+              </span>
+            ) : (
+              <p className="meta">We&rsquo;ll send a 2-minute summary of what you skip.</p>
+            )}
           </div>
         </div>
         <details className="explore">
@@ -417,12 +408,6 @@ function SessionBlock({ b, prefs, change }: { b: PlannedBlock; prefs: Prefs; cha
   const remove = (id: string, title: string) =>
     change(b.key, (e) => ({ ...e, order: ids.filter((x) => x !== id), removed: [...(e.removed ?? []), id] }), `Removed “${title}”.`)
 
-  // "Suggest one" fills a gap with the next best session the user has not removed.
-  const removed = getState().plan[b.key]?.removed ?? []
-  const pool = b.ranked.filter((s) => !ids.includes(s.id))
-  const next = pool.find((s) => !removed.includes(s.id)) ?? pool[0]
-  const suggest = () => next && setOrder([...ids, next.id], `Added “${next.title}” as ${ids.length ? 'a backup' : 'your 1st choice'}.`)
-
   const add = (id: string, title: string) => {
     // A session the user picks becomes the 1st choice (2nd if a must-stay session holds 1st). Only 3 picks fit.
     const rest = ids.filter((x) => x !== lockedId)
@@ -462,75 +447,74 @@ function SessionBlock({ b, prefs, change }: { b: PlannedBlock; prefs: Prefs; cha
           <p>
             <strong>Nothing picked for this slot</strong>
           </p>
-          <p className="meta">Get a suggestion, pick a session yourself, or take the slot off.</p>
+          <p className="meta">Pick a session below, or take the slot off.</p>
         </div>
       )}
 
       {backups.length > 0 && (
-        <ul className="backups" aria-label={`Backups at ${b.block.start}`}>
+        <button className="backup-toggle" aria-expanded={open} aria-controls={`bk-${b.key}`} onClick={() => setOpen(!open)}>
+          <span className="backup-count">{backups.length === 1 ? '1 backup' : `${backups.length} backups`}</span>
+          <span className="backup-names">{backups.map((o) => o.session.title).join(' · ')}</span>
+          <span className="backup-word">{open ? 'Hide' : 'Show'}</span>
+          <ChevronDown size={18} aria-hidden="true" className="chev" />
+        </button>
+      )}
+      {backups.length > 0 && open && (
+        <ul className="backups" id={`bk-${b.key}`} aria-label={`Backups at ${b.block.start}`}>
           {backups.map((o, j) => {
             const i = j + 1
             const s = o.session
-            const isOpen = open === s.id
             return (
-              <li key={s.id} className={`backup${isOpen ? ' open' : ''}`}>
-                <button className="backup-row" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : s.id)}>
+              <li key={s.id} className="backup">
+                <div className="opt-head">
                   <span className="rank">{ordinal(i)} choice</span>
-                  <span className="backup-title">{s.title}</span>
-                  <ChevronDown size={18} aria-hidden="true" className="chev" />
-                </button>
-                {isOpen && (
-                  <div className="backup-body">
-                    <div className="opt-head">
-                      <Tags s={s} />
-                    </div>
-                    <VenueLine s={s} />
-                    <span className="reason">
-                      <Sparkles size={14} aria-hidden="true" />
-                      {o.reason}
-                    </span>
-                    <div className="menu" role="group" aria-label={`Change ${s.title}`}>
-                      {!lockedId && (
-                        <button className="btn btn-soft btn-sm" aria-label={`Make ${s.title} your 1st choice`} onClick={() => makeFirst(s.id, s.title)}>
-                          Make 1st choice
-                        </button>
-                      )}
-                      {i === 2 && !lockedId && (
-                        <button className="icon-btn" aria-label={`Move ${s.title} up to 2nd choice`} onClick={() => moveUp(i)}>
-                          <ArrowUp size={18} aria-hidden="true" />
-                        </button>
-                      )}
-                      <a className="link-btn" href={`#/session/${s.id}`}>
-                        Details
-                      </a>
-                      <button className="icon-btn" style={{ marginLeft: 'auto' }} aria-label={`Remove ${s.title}`} onClick={() => remove(s.id, s.title)}>
-                        <Trash2 size={18} aria-hidden="true" />
-                      </button>
-                    </div>
-                  </div>
-                )}
+                  <Tags s={s} />
+                </div>
+                <a className="backup-title" href={`#/session/${s.id}`}>
+                  {s.title}
+                </a>
+                <VenueLine s={s} />
+                <span className="reason">
+                  <Sparkles size={14} aria-hidden="true" />
+                  {o.reason}
+                </span>
+                <div className="backup-actions" role="group" aria-label={`Change ${s.title}`}>
+                  {!lockedId && (
+                    <button className="btn btn-soft btn-sm" aria-label={`Make ${s.title} your 1st choice`} onClick={() => makeFirst(s.id, s.title)}>
+                      Make 1st choice
+                    </button>
+                  )}
+                  {i === 2 && !lockedId && (
+                    <button className="icon-btn" aria-label={`Move ${s.title} up to 2nd choice`} onClick={() => moveUp(i)}>
+                      <ArrowUp size={18} aria-hidden="true" />
+                    </button>
+                  )}
+                  <button className="icon-btn" style={{ marginLeft: 'auto' }} aria-label={`Remove ${s.title}`} onClick={() => remove(s.id, s.title)}>
+                    <Trash2 size={18} aria-hidden="true" />
+                  </button>
+                </div>
               </li>
             )
           })}
         </ul>
       )}
 
-      <div className="block-foot">
-        {ids.length < 3 && next && (
-          <button className="link-btn foot-suggest" onClick={suggest}>
-            <Sparkles size={16} aria-hidden="true" /> Suggest one
-          </button>
-        )}
-        <button className="link-btn" onClick={() => setPicking(true)}>
-          <Plus size={16} aria-hidden="true" /> Pick from this slot
+      {ids.length < 3 && (
+        <button className="add-choice" onClick={() => setPicking(true)}>
+          <span className="rank">{ordinal(ids.length)} choice</span>
+          <span className="add-choice-label">
+            <Plus size={16} aria-hidden="true" /> {ids.length ? 'Pick something else' : 'Pick a session'}
+          </span>
         </button>
-        {!lockedId && <span className="foot-divider" aria-hidden="true" />}
-        {!lockedId && (
+      )}
+
+      {!lockedId && (
+        <div className="block-foot">
           <button className="link-btn quiet" onClick={() => change(b.key, (e) => ({ ...e, rest: true }), `${b.block.start} slot is off. Resting is part of CHI.`)}>
             <Moon size={16} aria-hidden="true" /> Take slot off
           </button>
-        )}
-      </div>
+        </div>
+      )}
 
       {picking && <PickSheet b={b} prefs={prefs} ids={ids} onAdd={add} onClose={() => setPicking(false)} />}
     </div>

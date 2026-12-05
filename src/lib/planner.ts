@@ -14,6 +14,8 @@ export type PlannedBlock = {
   /** The block is a rest block (chosen by the user or planned for them). */
   rest: boolean
   autoRest: boolean
+  /** Why Span kept the slot free: after a run of sessions, or nothing here matches the user's interests. */
+  restWhy?: 'busy' | 'nomatch'
   /** Newcomer meet-ups and big shared moments in breaks, lunch and evenings. */
   extras: Session[]
 }
@@ -89,7 +91,7 @@ export function planDay(day: Day, prefs: Prefs, plan: Record<string, BlockEdit>)
     const removed = edit.removed ?? []
     const ranked = rank(day.id, block.id, prefs)
     // Once the user has edited a block, show exactly their picks: a removed option leaves a gap
-    // (the block offers "Suggest one") instead of a new suggestion sliding in.
+    // (the block offers "Pick something else") instead of a new suggestion sliding in.
     let top = edit.order
       ? (edit.order.map((id) => ranked.find((s) => s.id === id)).filter((s) => s && !removed.includes(s.id)) as Session[])
       : ranked.filter((s) => !removed.includes(s.id)).slice(0, 3)
@@ -101,14 +103,23 @@ export function planDay(day: Day, prefs: Prefs, plan: Record<string, BlockEdit>)
 
     let rest = edit.rest === true
     let autoRest = false
+    let restWhy: PlannedBlock['restWhy']
     const limit = prefs.energy === 'high' ? 3 : 2
-    if (edit.rest === undefined && prefs.planBreak && busyRun >= limit && !mustStay) {
+    // Nothing in the slot matches the user's topics or people: suggest a break instead of filler.
+    const matches = (s: Session) => s.topics.some((t) => prefs.topics.includes(t)) || !!presenterMatch(s, prefs)
+    const noMatch = (prefs.topics.length > 0 || prefs.people.length > 0) && !ranked.some(matches)
+    if (edit.rest === undefined && !mustStay && !edit.order && noMatch) {
       rest = true
       autoRest = true
+      restWhy = 'nomatch'
+    } else if (edit.rest === undefined && prefs.planBreak && busyRun >= limit && !mustStay) {
+      rest = true
+      autoRest = true
+      restWhy = 'busy'
     }
     if (rest && mustStay && edit.rest === undefined) rest = false
     busyRun = rest ? 0 : busyRun + 1
-    return { ...base, options, ranked, rest, autoRest }
+    return { ...base, options, ranked, rest, autoRest, restWhy: autoRest ? restWhy : undefined }
   })
 }
 

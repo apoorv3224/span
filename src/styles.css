@@ -1287,3 +1287,42 @@ button.pause:hover { background: #f8e6c2; }
 .plan-card .block-foot .foot-divider { align-self: center; }
 .plan-card .block-foot .link-btn { padding: 0; min-width: max-content; }
 .plan-card .block-foot .foot-divider { margin: 0 4px; }
+
+/* Slot card, calmer (after Harshita's prototype): one backups toggle, backups listed in full, an empty next-choice row */
+.plan-card { --pad: 14px; padding: 12px var(--pad) 0; }
+.plan-card .first-opt { padding-bottom: var(--s3); gap: 6px; }
+.plan-card .opt-title, .plan-card .option:first-child .opt-title { font-size: 1rem; line-height: 1.3; }
+.plan-card .venue-line, .plan-card .reason { font-size: 0.8125rem; }
+.plan-card .rank { font-size: 0.75rem; padding: 2px 8px; }
+.plenary-card { padding: 12px 14px 0; }
+.plenary-card .plenary-title { font-size: 1.0625rem; }
+.plenary-card .venue-line { font-size: 0.8125rem; }
+.plenary-card .block-foot { margin: 0 -14px; padding: 2px 14px; }
+.slot .card-big, .slot .card-new { padding: 10px 14px; }
+.slot .card-big .opt-title, .slot .card-new .opt-title { font-size: 0.9375rem; }
+
+.plan-card .backup-toggle { display: flex; align-items: center; gap: var(--s2); width: calc(100% + 2 * var(--pad)); min-height: 48px; margin: 0 calc(-1 * var(--pad)); padding: 8px var(--pad); border: 0; border-top: 1px solid var(--line); background: var(--surface-2); text-align: left; font: inherit; color: var(--ink); cursor: pointer; }
+.backup-count { flex: none; font-size: 0.875rem; font-weight: 650; }
+.backup-names { flex: 1; min-width: 0; font-size: 0.8125rem; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.backup-word { flex: none; font-size: 0.8125rem; font-weight: 600; color: var(--accent-ink); }
+.plan-card .backup-toggle .chev { margin-left: -4px; color: var(--accent-ink); }
+
+.plan-card .backups { list-style: none; margin: 0 calc(-1 * var(--pad)); padding: 0; background: var(--surface-2); display: block; }
+.plan-card .backup { display: flex; flex-direction: column; gap: 6px; padding: 12px var(--pad) 8px; border-top: 1px solid var(--line); }
+.plan-card .backup .rank { background: var(--line); color: var(--ink-2); border-color: var(--line); }
+.plan-card .backup-title { font-weight: 600; font-size: 0.9375rem; line-height: 1.3; color: var(--ink); text-decoration: none; white-space: normal; }
+.plan-card .backup-title:hover { text-decoration: underline; }
+.backup-actions { display: flex; align-items: center; gap: var(--s2); }
+.backup-actions .btn-soft { background: var(--accent-soft); color: var(--accent-ink); border-radius: var(--pill); min-height: 44px; font-size: 0.875rem; }
+.backup-actions .icon-btn { width: 44px; height: 44px; background: var(--surface); }
+
+.add-choice { display: flex; align-items: center; gap: var(--s2); width: calc(100% + 2 * var(--pad)); min-height: 52px; margin: 0 calc(-1 * var(--pad)); padding: 8px var(--pad); border: 0; border-top: 1px solid var(--line); background: var(--surface); text-align: left; font: inherit; cursor: pointer; }
+.add-choice .rank { flex: none; background: transparent; color: var(--ink-3); border: 1.5px dashed var(--line-strong); }
+.add-choice-label { display: inline-flex; align-items: center; gap: 4px; font-size: 0.875rem; font-weight: 600; color: var(--accent-ink); }
+.add-choice:hover .add-choice-label { text-decoration: underline; }
+
+.plan-card .block-foot { display: flex; justify-content: flex-start; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); border-top: 1px solid var(--line); }
+.plan-card .block-foot .link-btn { flex: none; font-size: 0.8125rem; }
+.rest-card .reason { font-size: 0.8125rem; }
+.plenary-card .meta, .slot .card-big .meta, .slot .card-new .meta { font-size: 0.8125rem; }
+.plenary-card .block-foot .link-btn { color: var(--ink-2); font-size: 0.8125rem; font-weight: 600; }
